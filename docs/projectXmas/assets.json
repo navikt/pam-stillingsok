@@ -1,0 +1,940 @@
+{
+    "version": 1,
+    "coordinateConvention": "SVG viewBox user units; character bottomCenter is the foot placement anchor; props anchor at bottom of full viewBox",
+    "assets": {
+        "tiny-door": {
+            "path": "assets/props/tiny-door.svg",
+            "kind": "prop",
+            "title": "Liten nissedør",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "handle": [101, 95]
+            },
+            "parts": {}
+        },
+        "crate": {
+            "path": "assets/props/crate.svg",
+            "kind": "prop",
+            "title": "Kasse med julepynt",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "checklist": {
+            "path": "assets/props/checklist.svg",
+            "kind": "prop",
+            "title": "Lange juleplaner",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {
+                "paper": "part-paper"
+            }
+        },
+        "pencil": {
+            "path": "assets/props/pencil.svg",
+            "kind": "prop",
+            "title": "Blyant",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "sticky-notes": {
+            "path": "assets/props/sticky-notes.svg",
+            "kind": "prop",
+            "title": "Tre løse huskelapper",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "garland": {
+            "path": "assets/props/garland.svg",
+            "kind": "prop",
+            "title": "Julelenke med jevnt lys",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "start": [8, 34],
+                "end": [152, 34]
+            },
+            "parts": {
+                "wire": "part-wire"
+            }
+        },
+        "table": {
+            "path": "assets/props/table.svg",
+            "kind": "prop",
+            "title": "Lite bakebord",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "surfaceLeft": [25, 64],
+                "surfaceRight": [135, 64]
+            },
+            "parts": {}
+        },
+        "tray": {
+            "path": "assets/props/tray.svg",
+            "kind": "prop",
+            "title": "Stekebrett",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "surface": [80, 62]
+            },
+            "parts": {
+                "tray": "part-tray"
+            }
+        },
+        "rolling-pin": {
+            "path": "assets/props/rolling-pin.svg",
+            "kind": "prop",
+            "title": "Kjevle",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "dough": {
+            "path": "assets/props/dough.svg",
+            "kind": "prop",
+            "title": "Pepperkakedeig",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "mixing-bowl": {
+            "path": "assets/props/mixing-bowl.svg",
+            "kind": "prop",
+            "title": "Bakebolle",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "flour-cloud": {
+            "path": "assets/props/flour-cloud.svg",
+            "kind": "prop",
+            "title": "En liten puff mel",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "cookie-pepperkake": {
+            "path": "assets/props/cookie-pepperkake.svg",
+            "kind": "prop",
+            "title": "Pepperkakemann",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "cookie-krumkake": {
+            "path": "assets/props/cookie-krumkake.svg",
+            "kind": "prop",
+            "title": "Krumkake som kjegle",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "cookie-sirupsnipp": {
+            "path": "assets/props/cookie-sirupsnipp.svg",
+            "kind": "prop",
+            "title": "Sirupsnipp med mandel",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "cookie-sandkake": {
+            "path": "assets/props/cookie-sandkake.svg",
+            "kind": "prop",
+            "title": "Sandkake med riflet kant",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "cookie-fattigmann": {
+            "path": "assets/props/cookie-fattigmann.svg",
+            "kind": "prop",
+            "title": "Fattigmann med snodd midtparti",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "cookie-berlinerkrans": {
+            "path": "assets/props/cookie-berlinerkrans.svg",
+            "kind": "prop",
+            "title": "Berlinerkrans med perlesukker",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "cookie-smultring": {
+            "path": "assets/props/cookie-smultring.svg",
+            "kind": "prop",
+            "title": "Gyllen smultring",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "cookie-tin": {
+            "path": "assets/props/cookie-tin.svg",
+            "kind": "prop",
+            "title": "Åpen kakeboks",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "inside": [80, 49]
+            },
+            "parts": {}
+        },
+        "tin-lid": {
+            "path": "assets/props/tin-lid.svg",
+            "kind": "prop",
+            "title": "Lokk til kakeboksen",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "crumbs": {
+            "path": "assets/props/crumbs.svg",
+            "kind": "prop",
+            "title": "Kakesmuler",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "shopping-bag": {
+            "path": "assets/props/shopping-bag.svg",
+            "kind": "prop",
+            "title": "Handlepose",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "handle": [80, 30]
+            },
+            "parts": {}
+        },
+        "shopping-cart": {
+            "path": "assets/props/shopping-cart.svg",
+            "kind": "prop",
+            "title": "Liten handlevogn",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "handle": [9, 18],
+                "basket": [93, 50]
+            },
+            "parts": {}
+        },
+        "gift": {
+            "path": "assets/props/gift.svg",
+            "kind": "prop",
+            "title": "Julegave",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "top": [80, 46]
+            },
+            "parts": {
+                "box": "part-box",
+                "bow": "part-bow"
+            }
+        },
+        "gift-wrap-body": {
+            "path": "assets/props/gift-wrap-body.svg",
+            "kind": "prop",
+            "title": "Gavepapir rundt nissens kropp",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "paper-roll": {
+            "path": "assets/props/paper-roll.svg",
+            "kind": "prop",
+            "title": "Rull med gavepapir",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "ribbon": {
+            "path": "assets/props/ribbon.svg",
+            "kind": "prop",
+            "title": "Løs gavebåndsløyfe",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "tape-roll": {
+            "path": "assets/props/tape-roll.svg",
+            "kind": "prop",
+            "title": "Teiprull",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "tape-strip": {
+            "path": "assets/props/tape-strip.svg",
+            "kind": "prop",
+            "title": "Teipstripe",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "sled": {
+            "path": "assets/props/sled.svg",
+            "kind": "prop",
+            "title": "Kjelke",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "tow": [18, 85],
+                "load": [80, 73]
+            },
+            "parts": {}
+        },
+        "sack": {
+            "path": "assets/props/sack.svg",
+            "kind": "prop",
+            "title": "Gavesekk",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "lucia-crown": {
+            "path": "assets/props/lucia-crown.svg",
+            "kind": "prop",
+            "title": "Luciakrone med fem elektriske lys",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "head": [80, 128]
+            },
+            "parts": {}
+        },
+        "lussekatt": {
+            "path": "assets/props/lussekatt.svg",
+            "kind": "prop",
+            "title": "Lussekatt",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "tree": {
+            "path": "assets/props/tree.svg",
+            "kind": "prop",
+            "title": "Lite juletre",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "top": [80, 7]
+            },
+            "parts": {}
+        },
+        "star": {
+            "path": "assets/props/star.svg",
+            "kind": "prop",
+            "title": "Toppstjerne",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "bauble": {
+            "path": "assets/props/bauble.svg",
+            "kind": "prop",
+            "title": "Julekule",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "ladder": {
+            "path": "assets/props/ladder.svg",
+            "kind": "prop",
+            "title": "Liten gardintrapp",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "broom": {
+            "path": "assets/props/broom.svg",
+            "kind": "prop",
+            "title": "Kost",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "sparkles": {
+            "path": "assets/props/sparkles.svg",
+            "kind": "prop",
+            "title": "Fem rolige glitterstjerner",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "camera": {
+            "path": "assets/props/camera.svg",
+            "kind": "prop",
+            "title": "Kamera på stativ",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "lens": [84, 70]
+            },
+            "parts": {}
+        },
+        "photo-red": {
+            "path": "assets/props/photo-red.svg",
+            "kind": "prop",
+            "title": "Familiebilde av en rød nisselue",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "porridge": {
+            "path": "assets/props/porridge.svg",
+            "kind": "prop",
+            "title": "Grøt med smørøye",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "spoon": {
+            "path": "assets/props/spoon.svg",
+            "kind": "prop",
+            "title": "Grøtskje",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "almond": {
+            "path": "assets/props/almond.svg",
+            "kind": "prop",
+            "title": "Mandel",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "armchair": {
+            "path": "assets/props/armchair.svg",
+            "kind": "prop",
+            "title": "Godstol",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "seat": [80, 96]
+            },
+            "parts": {}
+        },
+        "blanket": {
+            "path": "assets/props/blanket.svg",
+            "kind": "prop",
+            "title": "Ullpledd",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "mug": {
+            "path": "assets/props/mug.svg",
+            "kind": "prop",
+            "title": "Kopp med kakao",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {
+                "handle": [134, 70]
+            },
+            "parts": {}
+        },
+        "warm-glow": {
+            "path": "assets/props/warm-glow.svg",
+            "kind": "prop",
+            "title": "Varmt, stillestående lys",
+            "viewBox": [0, 0, 160, 160],
+            "anchor": {
+                "bottomCenter": [80.0, 160]
+            },
+            "attachments": {},
+            "parts": {}
+        },
+        "elf-front": {
+            "path": "assets/characters/elf-front.svg",
+            "kind": "character",
+            "title": "Rampenisse forfra",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "left-thigh": "px-elf-front-left-thigh",
+                "left-shin": "px-elf-front-left-shin",
+                "left-foot": "px-elf-front-left-foot",
+                "left-sole": "px-elf-front-left-sole",
+                "right-thigh": "px-elf-front-right-thigh",
+                "right-shin": "px-elf-front-right-shin",
+                "right-foot": "px-elf-front-right-foot",
+                "right-sole": "px-elf-front-right-sole",
+                "upper-body": "px-elf-front-upper-body",
+                "left-upper-arm": "px-elf-front-left-upper-arm",
+                "left-forearm": "px-elf-front-left-forearm",
+                "left-hand": "px-elf-front-left-hand",
+                "right-upper-arm": "px-elf-front-right-upper-arm",
+                "right-forearm": "px-elf-front-right-forearm",
+                "right-hand": "px-elf-front-right-hand",
+                "body": "px-elf-front-body",
+                "head": "px-elf-front-head",
+                "ears": "px-elf-front-ears",
+                "face": "px-elf-front-face",
+                "hat": "px-elf-front-hat",
+                "hat-tip": "px-elf-front-hat-tip",
+                "pompom": "px-elf-front-pompom"
+            },
+            "idPrefix": "px-elf-front-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "left-hand": [111.37, 325.97],
+                "right-hand": [202.04, 326.65]
+            }
+        },
+        "elf-back": {
+            "path": "assets/characters/elf-back.svg",
+            "kind": "character",
+            "title": "Rampenisse bakfra",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "left-thigh": "px-elf-back-left-thigh",
+                "left-shin": "px-elf-back-left-shin",
+                "left-foot": "px-elf-back-left-foot",
+                "left-sole": "px-elf-back-left-sole",
+                "right-thigh": "px-elf-back-right-thigh",
+                "right-shin": "px-elf-back-right-shin",
+                "right-foot": "px-elf-back-right-foot",
+                "right-sole": "px-elf-back-right-sole",
+                "upper-body": "px-elf-back-upper-body",
+                "left-upper-arm": "px-elf-back-left-upper-arm",
+                "left-forearm": "px-elf-back-left-forearm",
+                "left-hand": "px-elf-back-left-hand",
+                "right-upper-arm": "px-elf-back-right-upper-arm",
+                "right-forearm": "px-elf-back-right-forearm",
+                "right-hand": "px-elf-back-right-hand",
+                "body": "px-elf-back-body",
+                "head": "px-elf-back-head",
+                "hat": "px-elf-back-hat",
+                "hat-tip": "px-elf-back-hat-tip",
+                "pompom": "px-elf-back-pompom"
+            },
+            "idPrefix": "px-elf-back-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "left-hand": [111.37, 325.97],
+                "right-hand": [202.04, 326.65]
+            }
+        },
+        "elf-profile-right": {
+            "path": "assets/characters/elf-profile-right.svg",
+            "kind": "character",
+            "title": "Rampenisse mot høyre",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "far-thigh": "px-elf-profile-right-far-thigh",
+                "far-shin": "px-elf-profile-right-far-shin",
+                "far-foot": "px-elf-profile-right-far-foot",
+                "near-thigh": "px-elf-profile-right-near-thigh",
+                "near-shin": "px-elf-profile-right-near-shin",
+                "near-foot": "px-elf-profile-right-near-foot",
+                "upper-body": "px-elf-profile-right-upper-body",
+                "far-upper-arm": "px-elf-profile-right-far-upper-arm",
+                "far-forearm": "px-elf-profile-right-far-forearm",
+                "far-hand": "px-elf-profile-right-far-hand",
+                "torso": "px-elf-profile-right-torso",
+                "head": "px-elf-profile-right-head",
+                "face": "px-elf-profile-right-face",
+                "hat": "px-elf-profile-right-hat",
+                "pompom": "px-elf-profile-right-pompom",
+                "near-upper-arm": "px-elf-profile-right-near-upper-arm",
+                "near-forearm": "px-elf-profile-right-near-forearm",
+                "near-hand": "px-elf-profile-right-near-hand"
+            },
+            "idPrefix": "px-elf-profile-right-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "far-hand": [214.33, 312.25],
+                "near-hand": [129.03, 327.6]
+            }
+        },
+        "elf-profile-left": {
+            "path": "assets/characters/elf-profile-left.svg",
+            "kind": "character",
+            "title": "Rampenisse mot venstre",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "far-thigh": "px-elf-profile-left-far-thigh",
+                "far-shin": "px-elf-profile-left-far-shin",
+                "far-foot": "px-elf-profile-left-far-foot",
+                "near-thigh": "px-elf-profile-left-near-thigh",
+                "near-shin": "px-elf-profile-left-near-shin",
+                "near-foot": "px-elf-profile-left-near-foot",
+                "upper-body": "px-elf-profile-left-upper-body",
+                "far-upper-arm": "px-elf-profile-left-far-upper-arm",
+                "far-forearm": "px-elf-profile-left-far-forearm",
+                "far-hand": "px-elf-profile-left-far-hand",
+                "torso": "px-elf-profile-left-torso",
+                "head": "px-elf-profile-left-head",
+                "face": "px-elf-profile-left-face",
+                "hat": "px-elf-profile-left-hat",
+                "pompom": "px-elf-profile-left-pompom",
+                "near-upper-arm": "px-elf-profile-left-near-upper-arm",
+                "near-forearm": "px-elf-profile-left-near-forearm",
+                "near-hand": "px-elf-profile-left-near-hand"
+            },
+            "idPrefix": "px-elf-profile-left-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "far-hand": [105.67, 312.25],
+                "near-hand": [190.97, 327.6]
+            }
+        },
+        "elf-wave": {
+            "path": "assets/characters/elf-wave.svg",
+            "kind": "character",
+            "title": "Rampenisse vinker",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "left-leg": "px-elf-wave-left-leg",
+                "left-boot": "px-elf-wave-left-boot",
+                "right-leg": "px-elf-wave-right-leg",
+                "right-boot": "px-elf-wave-right-boot",
+                "right-arm": "px-elf-wave-right-arm",
+                "right-hand": "px-elf-wave-right-hand",
+                "body": "px-elf-wave-body",
+                "left-arm": "px-elf-wave-left-arm",
+                "left-hand": "px-elf-wave-left-hand",
+                "head": "px-elf-wave-head",
+                "ears": "px-elf-wave-ears",
+                "face": "px-elf-wave-face",
+                "hat": "px-elf-wave-hat",
+                "hat-tip": "px-elf-wave-hat-tip",
+                "pompom": "px-elf-wave-pompom"
+            },
+            "idPrefix": "px-elf-wave-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {}
+        },
+        "elf-carry": {
+            "path": "assets/characters/elf-carry.svg",
+            "kind": "character",
+            "title": "Nisse bærer foran seg",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "far-thigh": "px-elf-carry-far-thigh",
+                "far-shin": "px-elf-carry-far-shin",
+                "far-foot": "px-elf-carry-far-foot",
+                "near-thigh": "px-elf-carry-near-thigh",
+                "near-shin": "px-elf-carry-near-shin",
+                "near-foot": "px-elf-carry-near-foot",
+                "upper-body": "px-elf-carry-upper-body",
+                "far-upper-arm": "px-elf-carry-far-upper-arm",
+                "far-forearm": "px-elf-carry-far-forearm",
+                "far-hand": "px-elf-carry-far-hand",
+                "torso": "px-elf-carry-torso",
+                "head": "px-elf-carry-head",
+                "face": "px-elf-carry-face",
+                "hat": "px-elf-carry-hat",
+                "pompom": "px-elf-carry-pompom",
+                "near-upper-arm": "px-elf-carry-near-upper-arm",
+                "near-forearm": "px-elf-carry-near-forearm",
+                "near-hand": "px-elf-carry-near-hand"
+            },
+            "idPrefix": "px-elf-carry-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "far-hand": [242.49, 278.39],
+                "near-hand": [228.49, 278.39]
+            }
+        },
+        "elf-pull": {
+            "path": "assets/characters/elf-pull.svg",
+            "kind": "character",
+            "title": "Nisse lener seg bakover og drar",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "far-thigh": "px-elf-pull-far-thigh",
+                "far-shin": "px-elf-pull-far-shin",
+                "far-foot": "px-elf-pull-far-foot",
+                "near-thigh": "px-elf-pull-near-thigh",
+                "near-shin": "px-elf-pull-near-shin",
+                "near-foot": "px-elf-pull-near-foot",
+                "upper-body": "px-elf-pull-upper-body",
+                "far-upper-arm": "px-elf-pull-far-upper-arm",
+                "far-forearm": "px-elf-pull-far-forearm",
+                "far-hand": "px-elf-pull-far-hand",
+                "torso": "px-elf-pull-torso",
+                "head": "px-elf-pull-head",
+                "face": "px-elf-pull-face",
+                "hat": "px-elf-pull-hat",
+                "pompom": "px-elf-pull-pompom",
+                "near-upper-arm": "px-elf-pull-near-upper-arm",
+                "near-forearm": "px-elf-pull-near-forearm",
+                "near-hand": "px-elf-pull-near-hand"
+            },
+            "idPrefix": "px-elf-pull-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "far-hand": [229.2, 265.17],
+                "near-hand": [215.5, 268.08]
+            }
+        },
+        "elf-bake": {
+            "path": "assets/characters/elf-bake.svg",
+            "kind": "character",
+            "title": "Nisse arbeider ved bakebordet",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "far-thigh": "px-elf-bake-far-thigh",
+                "far-shin": "px-elf-bake-far-shin",
+                "far-foot": "px-elf-bake-far-foot",
+                "near-thigh": "px-elf-bake-near-thigh",
+                "near-shin": "px-elf-bake-near-shin",
+                "near-foot": "px-elf-bake-near-foot",
+                "upper-body": "px-elf-bake-upper-body",
+                "far-upper-arm": "px-elf-bake-far-upper-arm",
+                "far-forearm": "px-elf-bake-far-forearm",
+                "far-hand": "px-elf-bake-far-hand",
+                "torso": "px-elf-bake-torso",
+                "head": "px-elf-bake-head",
+                "face": "px-elf-bake-face",
+                "hat": "px-elf-bake-hat",
+                "pompom": "px-elf-bake-pompom",
+                "near-upper-arm": "px-elf-bake-near-upper-arm",
+                "near-forearm": "px-elf-bake-near-forearm",
+                "near-hand": "px-elf-bake-near-hand"
+            },
+            "idPrefix": "px-elf-bake-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "far-hand": [224.75, 305.45],
+                "near-hand": [210.75, 305.45]
+            }
+        },
+        "elf-reach": {
+            "path": "assets/characters/elf-reach.svg",
+            "kind": "character",
+            "title": "Nisse strekker begge hender opp",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "left-thigh": "px-elf-reach-left-thigh",
+                "left-shin": "px-elf-reach-left-shin",
+                "left-foot": "px-elf-reach-left-foot",
+                "left-sole": "px-elf-reach-left-sole",
+                "right-thigh": "px-elf-reach-right-thigh",
+                "right-shin": "px-elf-reach-right-shin",
+                "right-foot": "px-elf-reach-right-foot",
+                "right-sole": "px-elf-reach-right-sole",
+                "upper-body": "px-elf-reach-upper-body",
+                "left-upper-arm": "px-elf-reach-left-upper-arm",
+                "left-forearm": "px-elf-reach-left-forearm",
+                "left-hand": "px-elf-reach-left-hand",
+                "right-upper-arm": "px-elf-reach-right-upper-arm",
+                "right-forearm": "px-elf-reach-right-forearm",
+                "right-hand": "px-elf-reach-right-hand",
+                "body": "px-elf-reach-body",
+                "head": "px-elf-reach-head",
+                "ears": "px-elf-reach-ears",
+                "face": "px-elf-reach-face",
+                "hat": "px-elf-reach-hat",
+                "hat-tip": "px-elf-reach-hat-tip",
+                "pompom": "px-elf-reach-pompom"
+            },
+            "idPrefix": "px-elf-reach-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "left-hand": [82.0, 173.45],
+                "right-hand": [237.0, 173.45]
+            }
+        },
+        "elf-rest": {
+            "path": "assets/characters/elf-rest.svg",
+            "kind": "character",
+            "title": "Nisse sitter avslappet med lukkede øyne",
+            "viewBox": [0, 0, 320, 480],
+            "anchor": {
+                "bottomCenter": [160, 448]
+            },
+            "parts": {
+                "far-thigh": "px-elf-rest-far-thigh",
+                "far-shin": "px-elf-rest-far-shin",
+                "far-foot": "px-elf-rest-far-foot",
+                "near-thigh": "px-elf-rest-near-thigh",
+                "near-shin": "px-elf-rest-near-shin",
+                "near-foot": "px-elf-rest-near-foot",
+                "upper-body": "px-elf-rest-upper-body",
+                "far-upper-arm": "px-elf-rest-far-upper-arm",
+                "far-forearm": "px-elf-rest-far-forearm",
+                "far-hand": "px-elf-rest-far-hand",
+                "torso": "px-elf-rest-torso",
+                "head": "px-elf-rest-head",
+                "face": "px-elf-rest-face",
+                "hat": "px-elf-rest-hat",
+                "pompom": "px-elf-rest-pompom",
+                "near-upper-arm": "px-elf-rest-near-upper-arm",
+                "near-forearm": "px-elf-rest-near-forearm",
+                "near-hand": "px-elf-rest-near-hand"
+            },
+            "idPrefix": "px-elf-rest-",
+            "note": "Static rig. Animate outer placement separately from body parts. Use actor-scoped unique IDs when inlined.",
+            "attachments": {
+                "far-hand": [216.81, 331.77],
+                "near-hand": [202.81, 331.77]
+            }
+        }
+    }
+}

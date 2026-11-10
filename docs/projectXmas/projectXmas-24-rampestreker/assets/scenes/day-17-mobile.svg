@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" role="img"><title>Teipen vant – mobil</title><svg xmlns="http://www.w3.org/2000/svg" x="32.0" y="0.0" width="42.0" height="50.0" viewBox="80 16 200 234" overflow="visible"><title id="m17-0-pilot-title">Nissen titter over en kant</title><g stroke="#473A3B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g id="m17-0-rampenisse-head" data-part="head" data-pivot="160 228">
+      <g id="m17-0-rampenisse-ears" data-part="ears">
+        <path d="M114 165 Q104 157 88 153 Q87 175 106 187 L116 182 Z" fill="#F6C7A6" />
+        <path d="M105 177 L97 165 L109 170" fill="none" stroke="#C78170" stroke-width="2.5" />
+        <path d="M204 163 Q217 154 231 150 Q234 173 214 184 L204 180 Z" fill="#F6C7A6" />
+        <path d="M215 175 L223 162 L211 168" fill="none" stroke="#C78170" stroke-width="2.5" />
+      </g>
+      <path d="M110 149 Q112 126 158 125 Q205 123 210 151 L211 178 Q209 210 182 224 Q163 235 143 224 Q114 214 109 187 Z" fill="#F6C7A6" />
+      <path d="M201 148 Q215 183 193 209 Q176 230 150 225 Q167 235 184 224 Q212 211 214 180 L210 151 Z" fill="#E9AD90" stroke="none" />
+      <path d="M109 173 Q99 151 113 136 Q131 117 157 124 Q182 117 206 137 Q218 149 209 170 L202 152 Q191 159 181 144 Q173 158 159 151 Q146 162 137 149 Q126 158 119 151 L117 174 Z" fill="#875037" />
+      <path d="M128 140 Q140 134 147 139 M165 137 Q177 131 186 139" fill="none" stroke="#AE7050" stroke-width="3" />
+
+      <g id="m17-0-rampenisse-face" data-part="face">
+        <ellipse cx="126" cy="193" rx="12" ry="8" fill="#E88D82" stroke="none" />
+        <ellipse cx="196" cy="190" rx="11" ry="8" fill="#E88D82" stroke="none" />
+        <path d="M128 167 Q136 160 145 164" fill="none" stroke="#694332" stroke-width="4" />
+        <path d="M174 160 Q184 153 191 159" fill="none" stroke="#694332" stroke-width="4" />
+        <path d="M127 180 Q132 169 143 175 Q147 179 145 185 Q135 190 128 185 Z" fill="#FFFDF4" stroke-width="2.4" />
+        <path d="M174 176 Q182 167 191 173 Q195 177 193 183 Q183 188 176 182 Z" fill="#FFFDF4" stroke-width="2.4" />
+        <ellipse cx="140" cy="180" rx="3.4" ry="5" fill="#473A3B" stroke="none" />
+        <ellipse cx="188" cy="178" rx="3.4" ry="5" fill="#473A3B" stroke="none" />
+        <circle cx="141" cy="178" r="1.1" fill="#FFFFFF" stroke="none" />
+        <circle cx="189" cy="176" r="1.1" fill="#FFFFFF" stroke="none" />
+        <path d="M156 181 Q151 188 154 192 Q161 197 167 190" fill="#EDA98D" stroke="#C78170" stroke-width="2.5" />
+        <path d="M143 202 Q162 212 182 196 Q178 214 162 215 Q151 214 143 202 Z" fill="#7B4141" stroke-width="2.4" />
+        <path d="M146 203 Q163 210 179 199 L176 205 Q162 213 150 207 Z" fill="#FFFDF4" stroke="none" />
+        <path d="M140 203 Q141 199 144 199 M179 195 Q183 193 186 196" fill="none" stroke="#C78170" stroke-width="2" />
+        <g fill="#B96F60" stroke="none">
+          <circle cx="121" cy="189" r="1.4" />
+          <circle cx="127" cy="191" r="1.4" />
+          <circle cx="132" cy="188" r="1.3" />
+          <circle cx="191" cy="187" r="1.3" />
+          <circle cx="197" cy="190" r="1.4" />
+          <circle cx="202" cy="186" r="1.3" />
+        </g>
+      </g>
+
+      <g id="m17-0-rampenisse-hat" data-part="hat" data-pivot="160 138">
+        <g id="m17-0-rampenisse-hat-tip" data-part="hat-tip" data-pivot="175 83">
+          <path d="M108 135 Q106 96 129 58 Q148 23 182 24 Q222 23 245 54 Q265 80 254 111 L237 114 Q243 95 228 86 Q211 75 196 90 Q188 103 207 133 Z" fill="#D94B50" />
+          <path d="M182 24 Q219 37 222 61 Q222 75 211 82 Q223 80 233 90 Q241 100 237 114 L254 111 Q265 80 245 54 Q222 23 182 24 Z" fill="#B93040" stroke="none" />
+          <path d="M124 116 Q125 80 149 53 Q161 40 175 38" fill="none" stroke="#F17C75" stroke-width="7" />
+          <path d="M188 87 Q181 96 182 108" fill="none" stroke="#B93040" stroke-width="3" />
+          <g id="m17-0-rampenisse-pompom" data-part="pompom" data-pivot="247 111">
+            <path d="M237 108 Q241 102 247 106 Q255 102 259 109 Q267 109 266 117 Q271 123 265 129 Q264 137 256 137 Q250 143 244 138 Q234 140 233 131 Q226 127 230 120 Q227 112 237 108 Z" fill="#FFF4DF" />
+            <path d="M251 132 Q259 131 260 124" fill="none" stroke="#DECCB1" stroke-width="3" />
+          </g>
+        </g>
+        <path d="M110 128 Q158 115 208 128 Q214 130 213 138 L211 148 Q158 136 109 150 Q103 146 104 139 Q104 131 110 128 Z" fill="#FFF4DF" />
+        <path d="M114 141 Q157 131 202 139" fill="none" stroke="#E1CFB2" stroke-width="3" />
+      </g>
+    </g>
+  <g id="m17-0-edge-hands" fill="#F6C7A6" stroke="#473A3B" stroke-width="3.2"><path d="M108 237 Q106 227 114 228 Q119 220 124 228 Q133 225 135 235 L134 245 H110 Z" /><path d="M187 235 Q187 226 194 228 Q200 220 205 228 Q213 226 215 236 L213 245 H189 Z" /><path d="M118 233 V241 M125 233 V241 M196 233 V241 M204 233 V241" stroke="#C78170" stroke-width="2" /></g></g></svg><svg xmlns="http://www.w3.org/2000/svg" x="18.0" y="39.0" width="72.0" height="20.0" viewBox="0 0 160 160" overflow="visible"><title id="m17-1-px-tape-strip-title">Teipstripe</title><g stroke="#473A3B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 70 Q42 40 77 67 Q108 97 152 66 L152 88 Q108 119 77 89 Q40 63 8 91 Z" fill="#E8D6AE" /></g></svg></svg>

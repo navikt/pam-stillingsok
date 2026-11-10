@@ -1,0 +1,110 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e6] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e7]
+    - generic [ref=e11]:
+      - button "Open issues overlay" [ref=e12]:
+        - generic [ref=e13]:
+          - generic [aria-hidden] [ref=e14]: "0"
+          - generic [ref=e15]: "1"
+        - generic [ref=e16]: Issue
+      - button "Collapse issues badge" [ref=e17]
+  - generic [ref=e20]:
+    - link "Hopp til innhold" [ref=e21] [cursor=pointer]:
+      - /url: "#main-content"
+    - region [ref=e23]:
+      - generic [ref=e24]:
+        - heading "Cookies for en trygg og bedre tjeneste" [level=2] [ref=e25]
+        - paragraph [ref=e26]:
+          - text: Nødvendige cookies må til for at siden skal fungere. Godtar du alle, kan vi bruke anonymisert statistikk til å forbedre jobbsøket.
+          - strong [ref=e27]: Uansett valg deler vi aldri dine data med andre.
+          - text: Du kan endre valget senere.
+        - paragraph [ref=e28]:
+          - link "Mer om informasjonskapsler på arbeidsplassen.no" [ref=e29] [cursor=pointer]:
+            - /url: /informasjonskapsler
+        - generic [ref=e30]:
+          - button "Kun nødvendige" [ref=e31] [cursor=pointer]
+          - button "Godta alle informasjonskapsler" [ref=e33] [cursor=pointer]
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - banner [ref=e38]:
+          - navigation "Hovedmeny" [ref=e39]:
+            - generic [ref=e40]:
+              - link [ref=e41] [cursor=pointer]:
+                - /url: /
+                - img "Arbeidsplassen logo" [ref=e43]
+              - list [ref=e47]:
+                - listitem [ref=e48]:
+                  - link "Ledige stillinger" [ref=e49] [cursor=pointer]:
+                    - /url: /stillinger
+                - listitem [ref=e51]:
+                  - link "Ung" [ref=e52] [cursor=pointer]:
+                    - /url: /ung
+                - listitem [ref=e54]:
+                  - link "For bedrifter" [ref=e55] [cursor=pointer]:
+                    - /url: /bedrift
+        - main [ref=e57]:
+          - generic [ref=e59]:
+            - heading "Her gikk det dessverre galt" [level=1] [ref=e77]
+            - paragraph [ref=e78]: Vi beklager det inntrufne. Vennligst prøv å laste siden på nytt, eller prøv igjen senere.
+      - contentinfo [ref=e79]:
+        - generic [ref=e80]:
+          - navigation [ref=e81]:
+            - region [ref=e82]:
+              - heading "Om oss" [level=2] [ref=e83]
+              - list "Nyttige lenker" [ref=e84]:
+                - listitem [ref=e85]:
+                  - link "Kontakt oss" [ref=e86] [cursor=pointer]:
+                    - /url: /kontakt
+                - listitem [ref=e87]:
+                  - link "Personvern" [ref=e88] [cursor=pointer]:
+                    - /url: /personvern
+                - listitem [ref=e89]:
+                  - link "Informasjonskapsler" [ref=e90] [cursor=pointer]:
+                    - /url: /informasjonskapsler
+                - listitem [ref=e91]:
+                  - link "Tilgjengelighetserklæring" [ref=e92] [cursor=pointer]:
+                    - /url: https://uustatus.no/nb/erklaringer/publisert/9f7beaf9-ea64-4a93-8e20-8282f8fd1fce
+                - listitem [ref=e93]:
+                  - link "Om arbeidsplassen.no" [ref=e94] [cursor=pointer]:
+                    - /url: /om-arbeidsplassen
+                    - text: Om
+                    - generic [ref=e95]: arbeidsplassen.no
+                - listitem [ref=e96]:
+                  - link "Nettstedkart" [ref=e97] [cursor=pointer]:
+                    - /url: /nettstedkart
+            - region [ref=e98]:
+              - heading "For jobbsøkere" [level=2] [ref=e99]
+              - list "Nyttige lenker for jobbsøkere" [ref=e100]:
+                - listitem [ref=e101]:
+                  - link "Nyttige artikler for jobbsøkere" [ref=e102] [cursor=pointer]:
+                    - /url: /nyttige-artikler-for-jobbsokere
+                - listitem [ref=e103]:
+                  - link "Spørsmål og svar" [ref=e104] [cursor=pointer]:
+                    - /url: /sporsmal-og-svar
+                - listitem [ref=e105]:
+                  - link "Jobbe i utlandet (EURES)" [ref=e106] [cursor=pointer]:
+                    - /url: /jobbe-i-utlandet
+                - listitem [ref=e107]:
+                  - link "Information to refugees from Ukraine" [ref=e108] [cursor=pointer]:
+                    - /url: /en/work-in-norway
+            - region [ref=e109]:
+              - heading "For bedrifter" [level=2] [ref=e110]
+              - list "Nyttige lenker for bedrifter" [ref=e111]:
+                - listitem [ref=e112]:
+                  - link "Vilkår og retningslinjer" [ref=e113] [cursor=pointer]:
+                    - /url: /vilkar-og-retningslinjer
+                - listitem [ref=e114]:
+                  - link "Hjelp til innlogging" [ref=e115] [cursor=pointer]:
+                    - /url: /arbeidsgivertjenester
+                - listitem [ref=e116]:
+                  - link "Overføre annonser med API" [ref=e117] [cursor=pointer]:
+                    - /url: /overforing-av-stillingsannonser
+                - listitem [ref=e118]:
+                  - link "Nyttige artikler for bedrifter" [ref=e119] [cursor=pointer]:
+                    - /url: /nyttige-artikler-for-bedrifter
+          - generic [ref=e120]:
+            - link [ref=e121] [cursor=pointer]:
+              - /url: /
+              - img "Arbeidsplassen logo" [ref=e122]
+            - paragraph [ref=e125]: arbeidsplassen.no – en tjeneste fra Nav
+  - alert [ref=e126]

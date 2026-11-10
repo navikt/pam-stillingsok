@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 730" width="393" height="730" role="img"><title>wrap – mobil</title><g font-family="DejaVu Sans, sans-serif" fill="#00313D"><rect width="393" height="730" fill="white"/>
+<path d="M16 40 A24 24 0 1 1 64 40 V64 H40 A24 24 0 0 1 16 40" fill="#BAF2DA"/><text x="40" y="50" text-anchor="middle" font-size="40">a</text>
+<text x="269" y="47" font-size="22" fill="#2536B8">☰ Meny</text>
+<rect y="80" width="393" height="292" fill="#EEFBF4"/>
+<text x="16" y="128" font-size="28" font-weight="700">Søk etter jobber</text>
+<text x="16" y="166" font-size="18" font-weight="700">Sted, yrke eller søkeord</text>
+<rect x="16" y="182" width="361" height="48" rx="8" fill="white" stroke="#78848A"/>
+<path d="M350 202 l6 6 l6 -6" fill="none" stroke="#00313D" stroke-width="2"/>
+<rect x="16" y="246" width="99" height="36" rx="18" fill="none" stroke="#4657FF" stroke-width="2"/><text x="36" y="270" fill="#2536B8" font-size="17">☷ Filter</text>
+<rect x="16" y="302" width="145" height="36" rx="18" fill="none" stroke="#4657FF" stroke-width="2"/><text x="32" y="326" fill="#2536B8" font-size="17">❄ Julejobb +</text>
+<text x="16" y="413" font-size="20" font-weight="700">12 523 treff</text><text x="16" y="439" font-size="18">26 026 stillinger</text>
+<rect x="211" y="390" width="166" height="48" rx="7" fill="white" stroke="#78848A"/><text x="225" y="421" font-size="17">Mest relevant ⌄</text>
+<text x="16" y="483" font-size="15" fill="#596270" font-weight="700">Ny i dag</text>
+<text x="16" y="515" font-size="22" font-weight="700" fill="#2536B8">Tilbudsingeniør /</text><text x="16" y="543" font-size="22" font-weight="700" fill="#2536B8">Prosjektkalkulatør</text>
+<text x="16" y="583" font-size="18">Brødrene Gudbrandsen AS</text><text x="16" y="611" font-size="18">Lena</text><text x="16" y="646" font-size="15" fill="#596270" font-weight="700">Søk senest tirsdag 15. desember</text>
+<text x="16" y="703" font-size="15" fill="#596270" font-weight="700">Ny i dag</text></g><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="mobile-w-pilot-title" x="355" y="334" width="38" height="38"><title id="mobile-w-pilot-title">Et hjørne pakket inn i gavepapir</title><defs><clipPath id="mobile-w-paper-edge"><path d="M0 64 L64 0 V64 Z" /></clipPath></defs><g clip-path="url(#mobile-w-paper-edge)"><path d="M0 64 L64 0 V64 Z" fill="#C9434B" /><path d="M4 64 L64 4" stroke="#8F2F39" stroke-width="3" /><g fill="#F8E9CB"><circle cx="28" cy="58" r="2" /><circle cx="43" cy="58" r="2" /><circle cx="58" cy="58" r="2" /><circle cx="58" cy="28" r="2" /><circle cx="58" cy="43" r="2" /></g><path d="M17 63 L63 17" stroke="#E5B85E" stroke-width="8" /><path d="M43 43 Q18 22 25 43 Q32 53 43 43 Q36 15 50 27 Q59 38 43 43 Z" fill="#E5B85E" stroke="#8F6434" stroke-width="1.7" /><circle cx="43" cy="43" r="4" fill="#F6D58C" /></g></svg></svg>

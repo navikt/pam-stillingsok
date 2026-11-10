@@ -13,6 +13,7 @@ import {
     AuthenticationContext,
     AuthenticationStatus,
 } from "@/app/stillinger/_common/auth/contexts/AuthenticationProvider";
+import { useProjectXmas } from "@/features/projectXmas/ProjectXmasProvider";
 
 export function getActiveMenuItem(pathname: string): Active | undefined {
     if (pathname === "/sommerjobb") {
@@ -42,11 +43,12 @@ export function getHeaderVariant(currentPath: string) {
 }
 
 export default function Header() {
+    const xmas = useProjectXmas();
     const currentPath = usePathname();
     const { authenticationStatus, login, logout } = useContext(AuthenticationContext);
 
     return (
-        <PageBlock width="2xl" gutters>
+        <PageBlock width="2xl" gutters ref={xmas?.setHeader}>
             <ArbeidsplassenHeader
                 variant={getHeaderVariant(currentPath)}
                 active={getActiveMenuItem(currentPath)}
