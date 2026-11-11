@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SearchCombobox from "@/app/stillinger/(sok)/_components/searchBox/SearchCombobox";
 import { PREFERENCE_KEY } from "./config";
 import { ProjectXmasCard } from "./ProjectXmasCard";
-import { ProjectXmasProvider, useProjectXmas } from "./ProjectXmasProvider";
+import { ProjectXmasProvider } from "./ProjectXmasProvider";
 import { ProjectXmasSettings } from "./ProjectXmasSettings";
 
 const replace = vi.fn();
@@ -16,14 +16,15 @@ vi.mock("next/navigation", () => ({
 }));
 
 function SearchContent() {
-    const xmas = useProjectXmas();
     return (
         <>
-            <header ref={xmas?.setHeader} />
-            <ProjectXmasCard>
-                <SearchCombobox options={[]} />
-            </ProjectXmasCard>
-            <ProjectXmasSettings />
+            <header />
+            <main>
+                <ProjectXmasCard>
+                    <SearchCombobox options={[]} />
+                </ProjectXmasCard>
+                <ProjectXmasSettings />
+            </main>
         </>
     );
 }
@@ -54,6 +55,24 @@ afterEach(() => {
 });
 
 describe("the calendar in the existing search", () => {
+    it.each([1, 6, 15, 23])("keeps day %i decoration owned by the search card", async (day) => {
+        vi.setSystemTime(new Date(`2026-12-${String(day).padStart(2, "0")}T12:00:00Z`));
+        vi.stubGlobal(
+            "matchMedia",
+            vi.fn((query: string) => ({
+                matches: query === "(min-width: 1024px)",
+                addEventListener: vi.fn(),
+                removeEventListener: vi.fn(),
+            })),
+        );
+        const { container } = render(<Calendar />);
+        await waitFor(() => {
+            const decoration = container.querySelector("[data-project-xmas]");
+            expect(decoration).toHaveAttribute("data-project-xmas", String(day));
+            expect(decoration?.parentElement).toHaveClass("search-container");
+        });
+    });
+
     it.each([1, 6, 13, 24])("keeps keyboard search unchanged with day %i enabled", async (day) => {
         vi.setSystemTime(new Date(`2026-12-${String(day).padStart(2, "0")}T12:00:00Z`));
         const user = userEvent.setup();

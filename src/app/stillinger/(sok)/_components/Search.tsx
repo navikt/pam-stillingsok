@@ -7,7 +7,6 @@ import type FilterAggregations from "@/app/stillinger/_common/types/FilterAggreg
 import type { SearchResult as SearchResultType } from "@/app/stillinger/_common/types/SearchResult";
 import type { Postcode } from "@/app/stillinger/(sok)/_utils/fetchPostcodes";
 import { FETCH_SEARCH_WITHIN_DISTANCE_ERROR, type FetchError } from "@/app/stillinger/(sok)/_utils/fetchTypes";
-import { useProjectXmas } from "@/features/projectXmas/ProjectXmasProvider";
 import Feedback from "./feedback/Feedback";
 import FiltersDesktop from "./filters/FiltersDesktop";
 import DoYouWantToSaveSearch from "./howToPanels/DoYouWantToSaveSearch";
@@ -26,12 +25,11 @@ type SearchProps = {
 };
 
 const Search = ({ searchResult, aggregations, locations, postcodes, resultsPerPage, errors }: SearchProps) => {
-    const xmas = useProjectXmas();
     const failedToSearchForPostcodes =
         errors.length > 0 && errors.some((error) => error.type === FETCH_SEARCH_WITHIN_DISTANCE_ERROR);
 
     return (
-        <div ref={xmas?.setResults} className="mb-24" id="search-wrapper">
+        <div className="mb-24" id="search-wrapper">
             <SearchResultHeader searchResult={searchResult} />
 
             <PageBlock as="div" width="xl" gutters>

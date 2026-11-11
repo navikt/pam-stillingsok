@@ -3,8 +3,8 @@
 import { Box, Select } from "@navikt/ds-react";
 import { type ReactNode, useEffect } from "react";
 import { parseDay } from "./calendar";
-import { calendar } from "./calendar.generated";
 import { useProjectXmas } from "./ProjectXmasProvider";
+import { residentCalendar } from "./residentCalendar";
 
 export function ProjectXmasPreview({ children }: Readonly<{ children: ReactNode }>) {
     const xmas = useProjectXmas();
@@ -16,8 +16,12 @@ export function ProjectXmasPreview({ children }: Readonly<{ children: ReactNode 
 
     return (
         <>
-            {children}
-            <Box paddingInline="space-16" paddingBlock="space-8">
+            <Box
+                data-project-xmas-preview
+                paddingInline="space-16"
+                paddingBlock="space-12"
+                maxWidth={{ xs: "12rem", md: "24rem" }}
+            >
                 <Select
                     label="Julepynt (kun forhåndsvisning)"
                     size="small"
@@ -27,7 +31,7 @@ export function ProjectXmasPreview({ children }: Readonly<{ children: ReactNode 
                     }}
                 >
                     <option value="off">Av</option>
-                    {calendar.map(({ day }) => (
+                    {residentCalendar.map(({ day }) => (
                         <option key={day} value={day}>
                             {day}. desember
                         </option>
@@ -42,6 +46,7 @@ export function ProjectXmasPreview({ children }: Readonly<{ children: ReactNode 
                     <option value="reduced">Redusert bevegelse</option>
                 </Select>
             </Box>
+            {children}
         </>
     );
 }

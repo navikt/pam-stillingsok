@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { calendar } from "./calendar.generated";
+import { type ResidentScene, residentCalendar } from "./residentCalendar";
 
 export const daySchema = z.union([
     z.literal(1),
@@ -28,11 +28,7 @@ export const daySchema = z.union([
     z.literal(24),
 ]);
 export type Day = z.infer<typeof daySchema>;
-export type Scene = Readonly<{
-    day: Day;
-    anchor: "input-end" | "card-top-end" | "card-bottom-end" | "ladder-corridor";
-}> &
-    (Readonly<{ kind: "static" }> | Readonly<{ kind: "ladder-once"; day: 6 }>);
+export type Scene = ResidentScene;
 
 export function parseDay(value: unknown): Day | null {
     const parsed = daySchema.safeParse(value);
@@ -40,9 +36,5 @@ export function parseDay(value: unknown): Day | null {
 }
 
 export function getScene(day: Day): Scene | null {
-    return calendar.find((scene) => scene.day === day) ?? null;
-}
-
-export function sceneAsset(day: Day, compact: boolean): string {
-    return `/projectXmas/scenes/day-${String(day).padStart(2, "0")}${compact ? "-mobile" : ""}.svg`;
+    return residentCalendar.find((scene) => scene.day === day) ?? null;
 }

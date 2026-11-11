@@ -1,0 +1,471 @@
+.surface {
+    position: relative;
+}
+
+.piece,
+.edge {
+    position: absolute;
+    left: var(--resident-x, 0px);
+    top: var(--resident-y, 0px);
+    width: var(--resident-width, 0px);
+    height: var(--resident-height, 0px);
+    display: none;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.piece[data-visible="true"],
+.edge[data-visible="true"] {
+    display: block;
+}
+
+.piece > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.checklist [data-part="checklist-window"] {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .piece[data-reduced-motion="false"][data-visible="true"][data-motion="work"] [data-motion-part="work"] {
+        animation: elf-work 900ms ease-in-out 200ms 4;
+    }
+
+    .piece[data-reduced-motion="false"][data-visible="true"][data-motion="carry"] [data-motion-part="body"] {
+        transform-origin: 159px 325px;
+        animation: elf-carry 1s ease-in-out 200ms 3;
+    }
+
+    .piece[data-reduced-motion="false"][data-visible="true"]:is(
+            [data-motion="work"],
+            [data-motion="carry"],
+            [data-motion="peek"]
+        )
+        [data-motion-part="head"] {
+        transform-origin: 160px 228px;
+        animation: elf-look 1s ease-in-out 200ms 3;
+    }
+
+    .piece[data-reduced-motion="false"][data-visible="true"][data-motion="rest"] [data-motion-part="breath"] {
+        animation: elf-breathe 1600ms ease-in-out 200ms 2;
+    }
+
+    .checklist[data-reduced-motion="false"][data-visible="true"] [data-part="checklist-upper"] {
+        animation: checklist-upper 4s linear 300ms backwards;
+    }
+
+    @keyframes elf-work {
+        0%,
+        100% {
+            transform: rotate(0deg);
+        }
+        35% {
+            transform: rotate(-4deg);
+        }
+        70% {
+            transform: rotate(3deg);
+        }
+    }
+
+    @keyframes elf-carry {
+        0%,
+        100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        50% {
+            transform: translateY(-4px) rotate(-1deg);
+        }
+    }
+
+    @keyframes elf-look {
+        0%,
+        100% {
+            transform: rotate(0deg);
+        }
+        50% {
+            transform: rotate(3deg);
+        }
+    }
+
+    @keyframes elf-breathe {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-0.7px);
+        }
+    }
+
+    .checklist[data-reduced-motion="false"][data-visible="true"] [data-part="checklist-forearm"] {
+        animation: checklist-forearm 4s linear 300ms backwards;
+    }
+
+    .checklist[data-reduced-motion="false"][data-visible="true"] [data-part="checklist-items"] {
+        animation: checklist-feed 4s linear 300ms backwards;
+    }
+
+    .checklist[data-reduced-motion="false"][data-visible="true"] [data-part="checklist-head"] {
+        transform-origin: 151px 228px;
+        animation: checklist-nod 4s ease-in-out 300ms backwards;
+    }
+
+    .checklist[data-reduced-motion="false"][data-visible="true"] [data-part="checklist-tick-1"] {
+        animation: checklist-tick 560ms linear 700ms backwards;
+    }
+
+    .checklist[data-reduced-motion="false"][data-visible="true"] [data-part="checklist-tick-2"] {
+        animation: checklist-tick 560ms linear 2060ms backwards;
+    }
+
+    .checklist[data-reduced-motion="false"][data-visible="true"] [data-part="checklist-tick-3"] {
+        animation: checklist-tick 560ms linear 3420ms backwards;
+    }
+
+    .chimney[data-reduced-motion="false"][data-visible="true"] [data-part="chimney-left-leg"] {
+        transform-origin: 0 0;
+        animation: chimney-left-kick 800ms ease-in-out 250ms 4;
+    }
+
+    @keyframes checklist-upper {
+        0%,
+        10%,
+        44%,
+        78% {
+            transform: rotate(15.905571deg);
+        }
+        16%,
+        50%,
+        84% {
+            transform: rotate(-6.792411deg);
+        }
+        24%,
+        58%,
+        92%,
+        100% {
+            transform: rotate(-23.675876deg);
+        }
+        28%,
+        36%,
+        62%,
+        70% {
+            transform: rotate(4.614093deg);
+        }
+    }
+
+    @keyframes checklist-forearm {
+        0%,
+        10%,
+        44%,
+        78% {
+            transform: rotate(-60.457893deg);
+        }
+        16%,
+        50%,
+        84% {
+            transform: rotate(-29.967076deg);
+        }
+        24%,
+        58%,
+        92%,
+        100% {
+            transform: rotate(-33.14773deg);
+        }
+        28%,
+        36%,
+        62%,
+        70% {
+            transform: rotate(-76.879992deg);
+        }
+    }
+
+    @keyframes checklist-feed {
+        0%,
+        30% {
+            transform: translateY(0);
+        }
+        40%,
+        64% {
+            transform: translateY(-10px);
+        }
+        74%,
+        100% {
+            transform: translateY(-20px);
+        }
+    }
+
+    @keyframes checklist-tick {
+        0% {
+            stroke-dashoffset: 1;
+        }
+        42.857% {
+            stroke-dashoffset: 0.702116;
+        }
+        100% {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    @keyframes checklist-nod {
+        0%,
+        10%,
+        24%,
+        44%,
+        58%,
+        78%,
+        100% {
+            transform: rotate(0deg);
+        }
+        16%,
+        50%,
+        84% {
+            transform: rotate(3deg);
+        }
+    }
+
+    .chimney[data-reduced-motion="false"][data-visible="true"] [data-part="chimney-right-leg"] {
+        transform-origin: 0 0;
+        animation: chimney-right-kick 800ms ease-in-out 250ms 4;
+    }
+
+    .tree[data-reduced-motion="false"][data-visible="true"] [data-part="tree-laugh"] {
+        transform-origin: 159px 325px;
+        animation: tree-laugh 350ms ease-in-out 350ms 6;
+    }
+
+    .sled[data-reduced-motion="false"][data-visible="true"] [data-part="sled-haul"] {
+        animation: sled-haul 4s linear 250ms backwards;
+    }
+
+    .sled[data-reduced-motion="false"][data-visible="true"] [data-part="sled-near-thigh"] {
+        animation: sled-near-step 2s linear 250ms 2;
+    }
+
+    .sled[data-reduced-motion="false"][data-visible="true"] [data-part="sled-far-thigh"] {
+        animation: sled-far-step 2s linear 250ms 2;
+    }
+
+    .sled[data-reduced-motion="false"][data-visible="true"] [data-part="sled-head"] {
+        transform-origin: 151px 228px;
+        animation: sled-strain 1s ease-in-out 250ms 4;
+    }
+
+    .sled[data-reduced-motion="false"][data-visible="true"] [data-part="sled-cargo"] {
+        transform-origin: 145px 90px;
+        animation: sled-load-settle 1s ease-in-out 250ms 4;
+    }
+}
+
+@keyframes sled-haul {
+    0%,
+    8% {
+        transform: translateX(30px);
+    }
+    18%,
+    33% {
+        transform: translateX(22.5px);
+    }
+    43%,
+    58% {
+        transform: translateX(15px);
+    }
+    68%,
+    83% {
+        transform: translateX(7.5px);
+    }
+    93%,
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes sled-near-step {
+    0%,
+    16% {
+        transform: translate(0, 0);
+    }
+    36%,
+    66% {
+        transform: translate(-32.6px, 0);
+    }
+    76% {
+        transform: translate(-16px, -18px);
+    }
+    86%,
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes sled-far-step {
+    0%,
+    16% {
+        transform: translate(0, 0);
+    }
+    26% {
+        transform: translate(16px, -18px);
+    }
+    36%,
+    66% {
+        transform: translate(32.6px, 0);
+    }
+    86%,
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes sled-strain {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    30% {
+        transform: rotate(4deg);
+    }
+    65% {
+        transform: rotate(-2deg);
+    }
+}
+
+@keyframes sled-load-settle {
+    0%,
+    32%,
+    100% {
+        transform: rotate(0deg);
+    }
+    60% {
+        transform: rotate(-1.5deg);
+    }
+    76% {
+        transform: rotate(1deg);
+    }
+}
+
+@keyframes tree-laugh {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(-2deg);
+    }
+}
+
+@keyframes chimney-left-kick {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(-14deg);
+    }
+    65% {
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes chimney-right-kick {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(12deg);
+    }
+    65% {
+        transform: rotate(-16deg);
+    }
+}
+
+.snowball {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.paper {
+    background: #fffaf0;
+    border: 1px solid #ded8c4;
+}
+
+.gift {
+    background: url("/projectXmas/props/wrapping-pattern.svg") center / 80px 50px;
+}
+
+.yarn {
+    background: #d94b50;
+}
+
+.lights {
+    background-image: radial-gradient(circle, #e5b85e 0 2px, transparent 3px), linear-gradient(#315b54, #315b54);
+    background-size:
+        28px 8px,
+        100% 1px;
+    background-repeat: repeat-x;
+    background-position: center;
+}
+
+.icing {
+    background: url("/projectXmas/props/icing-edge.svg") center / auto 100% repeat-x;
+}
+
+.filter-stack {
+    position: absolute;
+    left: var(--xmas-stack-x, 0px);
+    top: var(--xmas-stack-y, 0px);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ax-space-32);
+    width: max-content;
+    perspective: 600px;
+    visibility: hidden;
+}
+
+.filter-stack[data-visible="true"] {
+    visibility: visible;
+}
+
+.filter-stack > button {
+    background: var(--ax-bg-default);
+}
+
+.filter-stack > :first-child {
+    transform: rotateX(10deg) rotateY(-12deg) rotateZ(-8deg);
+}
+
+.filter-stack > :nth-child(2) {
+    margin-left: 24px;
+    transform: rotateX(-8deg) rotateY(10deg) rotateZ(7deg);
+}
+
+@media (width < 1024px) {
+    .filter-stack {
+        display: none;
+    }
+}
+
+.surface[data-xmas-wrapped="true"] {
+    isolation: isolate;
+    background: #d94b50 url("/projectXmas/props/wrapping-pattern.svg") center / 80px 50px;
+}
+
+.surface[data-xmas-wrapped="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: inherit;
+    background: var(--resident-window-color, #effcf4);
+    pointer-events: none;
+    z-index: -1;
+}

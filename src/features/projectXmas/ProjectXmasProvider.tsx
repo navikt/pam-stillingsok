@@ -11,12 +11,6 @@ type ProjectXmasContextValue = Readonly<{
     date: string | null;
     hidden: boolean;
     setHidden: (hidden: boolean) => void;
-    header: HTMLElement | null;
-    setHeader: (element: HTMLElement | null) => void;
-    inputAnchor: HTMLElement | null;
-    setInputAnchor: (element: HTMLElement | null) => void;
-    results: HTMLElement | null;
-    setResults: (element: HTMLElement | null) => void;
     preview: PreviewDay | null;
     setPreview: (day: PreviewDay | null) => void;
     reducedMotion: boolean;
@@ -57,9 +51,6 @@ export function ProjectXmasProvider({
 }>) {
     const [activeDate, setActiveDate] = useState<string | null>(null);
     const [hidden, updateHidden] = useState(true);
-    const [header, setHeader] = useState<HTMLElement | null>(null);
-    const [inputAnchor, setInputAnchor] = useState<HTMLElement | null>(null);
-    const [results, setResults] = useState<HTMLElement | null>(null);
     const [preview, setPreview] = useState<PreviewDay | null>(null);
     const [systemReducedMotion, setSystemReducedMotion] = useState(true);
     const [previewReducedMotion, setPreviewReducedMotion] = useState(false);
@@ -126,12 +117,6 @@ export function ProjectXmasProvider({
                 date: previewDay && previewDay !== "off" ? `preview-${previewDay}` : activeDate,
                 hidden,
                 setHidden,
-                header,
-                setHeader,
-                inputAnchor,
-                setInputAnchor,
-                results,
-                setResults,
                 preview: previewDay,
                 setPreview,
                 reducedMotion: systemReducedMotion || (allowPreview && previewReducedMotion),

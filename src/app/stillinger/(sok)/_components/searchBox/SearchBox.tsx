@@ -1,4 +1,4 @@
-import { Box, Heading, Hide, HStack, Show, Skeleton, VStack } from "@navikt/ds-react";
+import { Box, Heading, HStack, Show, Skeleton, VStack } from "@navikt/ds-react";
 import { Suspense } from "react";
 import type { SearchLocation } from "@/app/_common/geografi/locationsMapping";
 import type { SearchResult } from "@/app/stillinger/_common/types/SearchResult";
@@ -66,12 +66,8 @@ export default function SearchBox({
                 <VStack gap="space-12">
                     <SearchCombobox options={searchBoxOptions} />
 
-                    <Hide below="lg">
-                        <PromotedSearchFilters />
-                    </Hide>
-
-                    <Show below="lg">
-                        <VStack gap="space-28">
+                    <VStack gap={{ xs: "space-28", lg: "space-0" }}>
+                        <Show below="lg">
                             <HStack gap="space-4" justify="space-between" align="center">
                                 <Suspense fallback={<MobileFilterButtonSkeleton />}>
                                     <MobileFiltersLoader
@@ -87,13 +83,14 @@ export default function SearchBox({
                                     <SearchBoxSaveSearchButton searchParams={savedSearchParams} />
                                 </Show>
                             </HStack>
-
-                            <VStack gap="space-12">
+                        </Show>
+                        <VStack gap="space-12">
+                            <Show below="lg">
                                 <MobileActiveFilters />
-                                <PromotedSearchFilters />
-                            </VStack>
+                            </Show>
+                            <PromotedSearchFilters />
                         </VStack>
-                    </Show>
+                    </VStack>
 
                     <SearchBoxDrivingDistance searchParams={searchParams} postcodesResult={postcodesResult} />
                 </VStack>

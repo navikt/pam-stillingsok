@@ -17,8 +17,6 @@ import {
 import type { SearchComboboxOption } from "@/app/stillinger/(sok)/_components/searchBox/searchComboboxOptions";
 import type { ComboboxOption } from "@/app/stillinger/(sok)/_utils/comboboxTypes";
 import { QueryNames } from "@/app/stillinger/(sok)/_utils/QueryNames";
-import xmasStyles from "@/features/projectXmas/ProjectXmasDecoration.module.css";
-import { useProjectXmas } from "@/features/projectXmas/ProjectXmasProvider";
 
 const COMBOBOX_LABEL = "Sted, yrke eller søkeord";
 
@@ -77,7 +75,6 @@ function filterOptions(options: readonly ComboboxOption[], rawInputValue: string
 }
 
 function SearchCombobox({ options }: SearchComboboxProps) {
-    const xmas = useProjectXmas();
     const [showComboboxList, setShowComboboxList] = useState<boolean | undefined>(undefined);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [inputValue, setInputValue] = useState("");
@@ -266,7 +263,7 @@ function SearchCombobox({ options }: SearchComboboxProps) {
             {/** jeg har lagt til css klasser for å skjule chips med css istedenfor
             å bruke en hook som setter prop. dette for å unngå layout skift og blinking på mobil.
              Dette gjøres bare under 480 px fordi chipsene da vises separat i MobileActiveFilters*/}
-            <div ref={xmas?.setInputAnchor} className={xmasStyles["input-anchor"]}>
+            <div>
                 <Combobox
                     className="search-combobox"
                     inputClassName="search-combobox-input"
