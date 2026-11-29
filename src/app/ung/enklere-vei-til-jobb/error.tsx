@@ -1,8 +1,10 @@
 "use client";
 
+import { captureException } from "@nais/apm";
 import { BodyLong, Button, Heading, LocalAlert, VStack } from "@navikt/ds-react";
 import { LocalAlertContent, LocalAlertHeader, LocalAlertTitle } from "@navikt/ds-react/LocalAlert";
 import { PageBlock } from "@navikt/ds-react/Page";
+import { useEffect } from "react";
 import { AkselNextLink } from "@/app/_common/components/AkselNextLink";
 import { track } from "@/app/_common/umami";
 import { trackingEvent } from "@/app/_common/umami/trackingEvent";
@@ -12,7 +14,12 @@ type OnboardingErrorProps = Readonly<{
     reset: () => void;
 }>;
 
-export default function OnboardingError({ reset }: OnboardingErrorProps) {
+export default function OnboardingError({ error, reset }: OnboardingErrorProps) {
+    // Feil som fanges av denne grensen når ikke global-error, så de må rapporteres til APM her.
+    useEffect(() => {
+        captureException(error, error.digest ? { context: { digest: error.digest } } : undefined);
+    }, [error]);
+
     const retry = () => {
         track("Klikk - Enklere vei til jobb", {
             action: "prøv-igjen",
