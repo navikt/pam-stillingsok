@@ -406,6 +406,8 @@ describe("onboarding page loaders", () => {
                     type: "available",
                     href: "/ung/enklere-vei-til-jobb/artikkel/e8cbb6a9-8db5-487b-8738-02245a1e9a30?age=age%3A11111111-1111-4111-8111-111111111111",
                 },
+                aboutServiceHref:
+                    "/ung/enklere-vei-til-jobb/artikkel/3cae8466-c629-4d57-9b56-7addb82248f2?age=age%3A11111111-1111-4111-8111-111111111111",
             });
             expect(getSharedContentSource).toHaveBeenCalledTimes(1);
             expect(getOnboardingModule).toHaveBeenCalledTimes(1);

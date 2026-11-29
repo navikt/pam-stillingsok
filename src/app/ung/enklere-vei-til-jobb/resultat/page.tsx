@@ -96,7 +96,7 @@ export default async function Page({ searchParams }: ResultPageProps) {
                         )}
                     </ResultPendingContent>
                     <ImageLinkCard
-                        href="#"
+                        href={page.aboutServiceHref}
                         image={ungFemPaaGata}
                         alt=""
                         title="Om tjenesten"

@@ -43,6 +43,7 @@ type ResultsPageLoadResult =
           selection: Selection;
           result: OnboardingResult;
           jobQuizArticle: JobQuizArticle;
+          aboutServiceHref: string;
       };
 
 type ArticlePageLoadResult =
@@ -62,6 +63,8 @@ type ArticlePageLoadResult =
       };
 
 const START_PATH = "/ung/enklere-vei-til-jobb";
+// Drupal har ikke noe felt som markerer «Om tjenesten»-artikkelen, så bildekortet peker på den med fast ID.
+const ABOUT_SERVICE_ARTICLE_ID = "3cae8466-c629-4d57-9b56-7addb82248f2";
 const selectionParamNames = new Set(
     onboardingDefinition.steps.flatMap((step) => step.questions.map((question) => question.id)),
 );
@@ -196,6 +199,7 @@ export async function loadResultsPage(query: URLSearchParams): Promise<ResultsPa
             selection: parsedSelection.selection,
             result: result.data,
             jobQuizArticle,
+            aboutServiceHref: buildArticleHref(ABOUT_SERVICE_ARTICLE_ID, parsedSelection.selection, moduleResult.data),
         };
     });
 }
