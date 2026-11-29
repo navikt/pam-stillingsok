@@ -134,17 +134,17 @@ export async function buildOnboardingModule(
     };
 }
 
+// Drupal viser termene sortert på vekt og deretter navn, så lik vekt må gi alfabetisk rekkefølge her også.
+function compareTaxonomyTerms(left: TaxonomyTerm, right: TaxonomyTerm): number {
+    return left.weight - right.weight || left.name.localeCompare(right.name, "nb");
+}
+
 /**
  * Grupperer valgte svar etter filterfelt. Stoler ALDRI på `dimension`-feltet i Selection (som bare
  * er en bekvemmelighet for URL-koding): dimensjonen slås alltid opp i modulens egen validerte
  * spørsmål->dimensjon-mapping, og svar-ID-er som ikke finnes blant spørsmålets gyldige valg
  * (f.eks. etter en modulendring) faller bort i stedet for å sendes videre til Drupal.
  */
-// Drupal viser termene sortert på vekt og deretter navn, så lik vekt må gi alfabetisk rekkefølge her også.
-function compareTaxonomyTerms(left: TaxonomyTerm, right: TaxonomyTerm): number {
-    return left.weight - right.weight || left.name.localeCompare(right.name, "nb");
-}
-
 export function buildCollectionFilter(built: BuiltOnboardingModule, selection: Selection): CollectionFilter {
     const idsByDimension: Record<FilterDimension, string[]> = { age: [], experience: [], audiences: [] };
     const questionById = new Map(

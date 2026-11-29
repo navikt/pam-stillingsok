@@ -22,10 +22,9 @@ const COLLECTION_PATH = "/jsonapi/node/shared_content";
 const COLLECTION_PAGE_LIMIT = 50;
 const MAX_COLLECTION_PAGES = 5;
 const MAX_COLLECTION_RESOURCES = 100;
-// `fields` begrenser hvilke attributter Drupal returnerer for artikkellista. Filtrering på
-// metadata skjer nå hos Drupal (se getCollection-filteret), så metadata-feltene trengs ikke i lista.
-// field_sc_teaser_image/field_seo_image er med for listebildet (se field_sc_teaser_image/field_seo_image
-// i COLLECTION_INCLUDE). field_sc_audiences trengs for å sortere resultatlista på mål.
+// `fields` begrenser hvilke attributter Drupal returnerer for artikkellista. Drupal filtrerer på
+// metadata, så metadata-feltene trengs ikke her. Bildefeltene gir listebildet, og
+// field_sc_audiences trengs for å sortere resultatlista på mål.
 const COLLECTION_FIELDS = "title,field_sc_intro,field_sc_teaser_image,field_seo_image,field_sc_audiences";
 // Foretrukket listebilde er field_sc_teaser_image, med field_seo_image som reserve, se
 // feature-README-en. Mål-termene inkluderes for å få `weight` til sorteringen.

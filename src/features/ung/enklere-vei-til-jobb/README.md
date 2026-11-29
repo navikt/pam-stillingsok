@@ -37,6 +37,21 @@ Følgende deler fra spiken er fjernet:
 
 Rutene ligger i `src/app/ung/enklere-vei-til-jobb`.
 
+## Kom i gang
+
+1. Kjør appen med mock-data (se [Kjør lokalt](#kjør-lokalt)). Du trenger ingen API-nøkkel.
+2. Les en rute, for eksempel `resultat/page.tsx`. Rutene henter data bare gjennom
+   `server/onboardingPageLoaders.server.ts`.
+3. Les loaderne. De sjekker featureflagget, velger datakilde og returnerer et resultat der
+   `type` forteller ruta om den skal vise innhold, 404 eller feilside.
+4. Datakilden velges i `server/sharedContentSource.server.ts`. Mock-kilden ligger i `server/mock/`,
+   live-kilden i `server/liveSharedContentSource.server.ts` med Drupal-koden i `server/drupal/`.
+5. Domenetypene i `domain/` er det UI-et i `ui/` bygger på. UI-et kjenner ikke Drupal.
+
+Mock-kilden bruker den samme `buildOnboardingModule()` som live-kilden. Test-taxonomy ligger i
+`server/mock/mockOnboardingTaxonomy.ts`, resultatartikler i `mockResults.ts` og artikkelen med alle
+blokktyper i `mockArticle.ts`.
+
 ## Arkitektur og dataflyt
 
 ```text
@@ -67,7 +82,8 @@ Live-feil faller aldri skjult tilbake til mock.
 - Svaralternativene hentes fra taxonomy. UUID-en er svar-ID, `name` er etikett, og `weight`
   bestemmer rekkefølgen.
 - Alder og erfaring er enkeltvalg. Mål er flervalg.
-- Valgene lagres i URL-en som `<dimensjon>:<term-uuid>`.
+- Valgene lagres i URL-en som `<spørsmåls-id>=<dimensjon>:<term-uuid>`, for eksempel
+  `goals=audiences:<uuid>`. Kodingen ligger i `domain/selectionParams.ts`.
 - URL-parseren begrenser antall verdier og lengde, validerer formatet og kontrollerer ID-ene mot
   den hentede modulen.
 - URL-en kan deles. Spørsmålene skal derfor ikke inneholde fritekst eller sensitive opplysninger.
@@ -92,7 +108,8 @@ tilgangskontroll. API-nøkkelen og `field_sc_available_to` bestemmer hvilket inn
 
 ### Artikler og resultat
 
-- Resultatsida inneholder bare artikkelkort.
+- Resultatsida viser filtre, artikkelkort, jobbquiz-CTA og et hardkodet «Om tjenesten»-kort.
+  Kortet lenker foreløpig til `#` fordi målsida ikke finnes ennå.
 - Artiklene sorteres på mål: laveste `weight`, deretter `name`, blant valgte mål. Uten valgte mål
   brukes alle mål i modulen. Artikler uten mål havner sist, og lik plassering beholder Drupals
   rekkefølge. Mål-termene hentes med `include=field_sc_audiences` og
@@ -115,7 +132,7 @@ Støttede Paragraph-typer:
 |---|---|
 | `paragraph--lpp_html` | Sanitert riktekst |
 | `paragraph--tip_heading` | Nummerert overskrift |
-| `paragraph--accordion` | Aksel Accordion |
+| `paragraph--accordion` | Aksel ExpansionCard per element. `primary` nummereres, `secondary` vises i beige boks |
 | `paragraph--title_text_image` | Tittel, tekst og valgfritt bilde |
 | `paragraph--video` | Vimeo med klikk-for-å-laste |
 | `paragraph--lpp_spacer` | Vertikal avstand |
@@ -307,7 +324,7 @@ Les den første konkrete feilmeldingen over sluttsammendraget.
 ```text
 enklere-vei-til-jobb/
 ├── domain/            # Domenetyper, URL-koding og validering
-├── server/
+├── server/            # Loadere, valg av datakilde, config, HTML-sanitering og URL-sjekk
 │   ├── drupal/        # JSON:API-klient, Zod-kontrakter og adaptere
 │   ├── local/         # Lokal onboarding-struktur
 │   └── mock/          # Lokal datakilde for utvikling og tester
