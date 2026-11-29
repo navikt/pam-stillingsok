@@ -18,6 +18,10 @@ import { recordSharedContentRequest } from "@/metrics";
 
 const DEFAULT_TIMEOUT_MS = 5_000;
 const MAX_TIMEOUT_MS = 30_000;
+const TIMEOUT_ERROR = {
+    ok: false,
+    error: { type: "timeout", message: "Shared Content svarte ikke innen tidsgrensen" },
+} as const satisfies SharedContentResult<never>;
 const COLLECTION_PATH = "/jsonapi/node/shared_content";
 const COLLECTION_PAGE_LIMIT = 50;
 const MAX_COLLECTION_PAGES = 5;
@@ -186,14 +190,8 @@ export function createSharedContentClient(
                 signal: AbortSignal.timeout(timeoutMs),
             });
         } catch (error) {
-            if (error instanceof DOMException && error.name === "TimeoutError") {
-                return {
-                    ok: false,
-                    error: {
-                        type: "timeout",
-                        message: "Shared Content svarte ikke innen tidsgrensen",
-                    },
-                };
+            if (isTimeoutError(error)) {
+                return TIMEOUT_ERROR;
             }
             return {
                 ok: false,
@@ -237,7 +235,11 @@ export function createSharedContentClient(
 
         try {
             return { ok: true, data: await response.json() };
-        } catch {
+        } catch (error) {
+            // Tidsgrensen gjelder også bodylesingen, ikke bare til headerne er mottatt.
+            if (isTimeoutError(error)) {
+                return TIMEOUT_ERROR;
+            }
             return {
                 ok: false,
                 error: {
@@ -585,4 +587,8 @@ function invalidApiUrl(): SharedContentResult<URL> {
 function isJsonContentType(contentType: string | null): boolean {
     const mediaType = contentType?.split(";", 1)[0]?.trim().toLowerCase();
     return mediaType === "application/vnd.api+json" || mediaType === "application/json";
+}
+
+function isTimeoutError(error: unknown): boolean {
+    return error instanceof DOMException && error.name === "TimeoutError";
 }

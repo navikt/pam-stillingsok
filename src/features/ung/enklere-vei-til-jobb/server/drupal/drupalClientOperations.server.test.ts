@@ -420,6 +420,18 @@ describe("getWebformYaml", () => {
             error: { type: "timeout", message: "Shared Content svarte ikke innen tidsgrensen" },
         });
     });
+
+    it("rapporterer timeout når tidsgrensen utløper under lesing av bodyen", async () => {
+        const response = new Response("{}", { headers: { "content-type": "application/vnd.api+json" } });
+        vi.spyOn(response, "json").mockRejectedValue(new DOMException("The operation timed out.", "TimeoutError"));
+
+        expect(
+            await createClient(vi.fn<typeof fetch>().mockResolvedValue(response)).getWebformYaml(WEBFORM_ID),
+        ).toEqual({
+            ok: false,
+            error: { type: "timeout", message: "Shared Content svarte ikke innen tidsgrensen" },
+        });
+    });
 });
 
 describe("getTaxonomyTerms", () => {

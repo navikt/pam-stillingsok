@@ -109,7 +109,7 @@ tilgangskontroll. API-nøkkelen og `field_sc_available_to` bestemmer hvilket inn
 ### Artikler og resultat
 
 - Resultatsida viser filtre, artikkelkort, jobbquiz-CTA og et hardkodet «Om tjenesten»-kort.
-  Kortet lenker til artikkelen med ID `ABOUT_SERVICE_ARTICLE_ID` i `onboardingPageLoaders.server.ts`, med valgene i URL-en. Artikkelen vises også som vanlig kort i resultatlista.
+  Kortet lenker til artikkelen med ID `ABOUT_SERVICE_ARTICLE_ID` i `onboardingConfig.server.ts`, med valgene i URL-en. Artikkelen vises også som vanlig kort i resultatlista.
 - Artiklene sorteres på mål: laveste `weight`, deretter `name`, blant valgte mål. Uten valgte mål
   brukes alle mål i modulen. Artikler uten mål havner sist, og lik plassering beholder Drupals
   rekkefølge. Mål-termene hentes med `include=field_sc_audiences` og

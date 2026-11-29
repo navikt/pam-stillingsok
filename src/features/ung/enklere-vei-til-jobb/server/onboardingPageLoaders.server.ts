@@ -11,6 +11,7 @@ import {
 } from "@/features/ung/enklere-vei-til-jobb/domain/selectionParams";
 import { onboardingDefinition } from "@/features/ung/enklere-vei-til-jobb/server/local/onboardingDefinition";
 import {
+    ABOUT_SERVICE_ARTICLE_ID,
     getJobQuizArticleId,
     isOnboardingEnabled,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
@@ -63,8 +64,6 @@ type ArticlePageLoadResult =
       };
 
 const START_PATH = "/ung/enklere-vei-til-jobb";
-// Drupal har ikke noe felt som markerer «Om tjenesten»-artikkelen, så bildekortet peker på den med fast ID.
-const ABOUT_SERVICE_ARTICLE_ID = "3cae8466-c629-4d57-9b56-7addb82248f2";
 const selectionParamNames = new Set(
     onboardingDefinition.steps.flatMap((step) => step.questions.map((question) => question.id)),
 );

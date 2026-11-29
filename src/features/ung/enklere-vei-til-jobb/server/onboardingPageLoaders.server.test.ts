@@ -18,7 +18,8 @@ import {
     type SharedContentSource,
 } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentSource.server";
 
-vi.mock("@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server", () => ({
+vi.mock("@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server", async (importOriginal) => ({
+    ...(await importOriginal()),
     getJobQuizArticleId: vi.fn(),
     isOnboardingEnabled: vi.fn(),
 }));

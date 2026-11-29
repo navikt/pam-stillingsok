@@ -5,6 +5,7 @@ import {
     MOCK_GOAL_RIGHTS,
 } from "@/features/ung/enklere-vei-til-jobb/server/mock/mockOnboardingTaxonomy";
 import { mockSharedContentSource } from "@/features/ung/enklere-vei-til-jobb/server/mock/mockSharedContentSource.server";
+import { ABOUT_SERVICE_ARTICLE_ID } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
 
 const JOB_QUIZ_ARTICLE_ID = "e8cbb6a9-8db5-487b-8738-02245a1e9a30";
 
@@ -66,6 +67,13 @@ describe("mockSharedContentSource", () => {
         expect(await mockSharedContentSource.getArticle("8eb7f9d6-361c-4ac0-92c6-b272374e84d5")).toMatchObject({
             ok: false,
             error: { type: "not-found" },
+        });
+    });
+
+    it("returnerer «Om tjenesten»-artikkelen slik at bildekortet virker i mock-modus", async () => {
+        expect(await mockSharedContentSource.getArticle(ABOUT_SERVICE_ARTICLE_ID)).toMatchObject({
+            ok: true,
+            data: { id: ABOUT_SERVICE_ARTICLE_ID },
         });
     });
 
