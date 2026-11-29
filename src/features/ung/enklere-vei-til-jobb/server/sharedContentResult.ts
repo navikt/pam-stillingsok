@@ -1,6 +1,6 @@
 export type SharedContentError =
     | Readonly<{
-          type: "configuration" | "invalid-request" | "network" | "not-found" | "invalid-response";
+          type: "configuration" | "invalid-request" | "network" | "timeout" | "not-found" | "invalid-response";
           message: string;
       }>
     | Readonly<{

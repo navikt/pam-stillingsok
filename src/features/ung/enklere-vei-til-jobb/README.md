@@ -184,11 +184,39 @@ video-ID. Frontend bygger iframe-URL-en fra den validerte ID-en.
 - `links.next` må beholde origin og forventet path.
 - HTML saniteres før rendering.
 - URL-er valideres mot tillatte protokoller og hosts.
-- Logger og tracking inneholder ikke API-nøkkel, rå payload, HTML, valgte svar eller komplette
-  URL-er.
+- Logger inneholder ikke API-nøkkel, rå payload, HTML, valgte svar eller komplette URL-er.
+- Umami-eventet «Valg - Enklere vei til jobb» og server-traces mot Drupal inneholder UUID-ene til
+  valgte svar. Det er greit fordi valgene er faste taxonomy-termer uten fritekst eller
+  personopplysninger.
 
 🔴 Rød sone: Endringer i URL-validering, Drupal-filter, HTML-sanitering, API-nøkkel eller
 host-tillatelser må gjennomgås grundig.
+
+## Logging og overvåking
+
+Hvert kall til Shared Content går gjennom `instrument()` i `drupalClient.server.ts` og gir to
+Prometheus-metrikker med `operation` (for eksempel `collection`, `article`, `webform`):
+
+- `shared_content_requests_total` med `result`: `success` eller feiltypen fra
+  `sharedContentResult.ts`, blant annet `timeout`, `network`, `http` og `invalid-contract`
+- `shared_content_request_duration_seconds`, responstid inkludert parsing
+
+Feil logges i to lag med `appLogger`:
+
+- `liveSharedContentSource.server.ts` logger `warn` «Shared Content-kall feilet» med `operation`,
+  `errorType`, HTTP-status og stier til kontraktfeil.
+- Rutene logger `error` når brukeren får en feilside, med `errorType`.
+
+Ukjente blokktyper, videoer som ikke støttes og avvik i `meta.count` logges som `warn` uten at
+brukeren får feil.
+
+Uventede feil som fanges av `error.tsx`, sendes til Nais APM med `captureException`. Nais APM
+måler i tillegg sidelasting, navigasjon og fetch i nettleseren. Serverkall til Drupal får traces
+gjennom OpenTelemetry (`src/instrumentation.ts`).
+
+Vi har ingen egne alerts for featuren. Følg med manuelt i Grafana på `shared_content_requests_total`
+fordelt på `result` og `shared_content_request_duration_seconds` per `operation`, og søk i loggene
+etter «Shared Content-kall feilet».
 
 ## Drupal JSON:API-kontrakt
 
@@ -351,7 +379,6 @@ Under redaksjonell testing:
 - bekreft språkstrategi og norske taxonomy-etiketter
 - avklar rate limit, retry-policy og driftsgrenser
 - kontroller om ingress-, referrer- eller analyseverktøy lagrer resultat-URL-en
-- fastsett alarmer for feilandel og responstid etter målinger i dev
 - gjennomfør smoke-test
 
 Mulige forbedringer etter første iterasjon:

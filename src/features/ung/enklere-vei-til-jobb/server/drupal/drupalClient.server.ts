@@ -185,7 +185,16 @@ export function createSharedContentClient(
                 redirect: "error",
                 signal: AbortSignal.timeout(timeoutMs),
             });
-        } catch {
+        } catch (error) {
+            if (error instanceof DOMException && error.name === "TimeoutError") {
+                return {
+                    ok: false,
+                    error: {
+                        type: "timeout",
+                        message: "Shared Content svarte ikke innen tidsgrensen",
+                    },
+                };
+            }
             return {
                 ok: false,
                 error: {

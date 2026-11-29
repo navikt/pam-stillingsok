@@ -409,6 +409,17 @@ describe("getWebformYaml", () => {
         });
         expect(JSON.stringify(result)).not.toContain(API_KEY);
     });
+
+    it("skiller timeout fra network-feil slik at de kan overvåkes hver for seg", async () => {
+        const fetchImplementation = vi
+            .fn<typeof fetch>()
+            .mockRejectedValue(new DOMException("The operation timed out.", "TimeoutError"));
+
+        expect(await createClient(fetchImplementation).getWebformYaml(WEBFORM_ID)).toEqual({
+            ok: false,
+            error: { type: "timeout", message: "Shared Content svarte ikke innen tidsgrensen" },
+        });
+    });
 });
 
 describe("getTaxonomyTerms", () => {
