@@ -19,7 +19,7 @@ import {
 } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentSource.server";
 
 vi.mock("@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server", async (importOriginal) => ({
-    ...(await importOriginal()),
+    ...(await importOriginal<typeof import("@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server")>()),
     getJobQuizArticleId: vi.fn(),
     isOnboardingEnabled: vi.fn(),
 }));
