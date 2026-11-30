@@ -136,9 +136,6 @@ export default function Home({ locations }: HomeProps) {
                     </Show>
                 </HStack>
             </PageBlock>*/}
-            <PageBlock width="2xl" gutters className="mb-14">
-                <SkyraSurveyBanner />
-            </PageBlock>
             <PageBlock width="2xl" gutters className="mb-12" data-nosnippet>
                 <UngOgVilJobbePromo />
             </PageBlock>
@@ -208,6 +205,9 @@ export default function Home({ locations }: HomeProps) {
                         <LinkCardDescription>Få informasjon om utdanning, karriere og yrker.</LinkCardDescription>
                     </LinkCard>
                 </HGrid>
+            </PageBlock>
+            <PageBlock width="2xl" gutters className="mb-12">
+                <SkyraSurveyBanner />
             </PageBlock>
         </div>
     );
