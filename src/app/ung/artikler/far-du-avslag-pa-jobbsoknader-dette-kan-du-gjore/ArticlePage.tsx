@@ -57,6 +57,7 @@ export default function ArticlePage({ meta }: Props) {
             </ArticleWrapper>
 
             <ContentSection
+                className="mb-12"
                 heading="Her er fem råd som kan hjelpe deg videre"
                 as="section"
                 surface="peachSubtle"

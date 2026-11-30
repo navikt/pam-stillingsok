@@ -80,7 +80,7 @@ export default function SuperraskSoknadIServiceOgOppvekstyrker({ meta }: Props) 
                 </List>
             </ContentSection>
 
-            <PageBlock as="section" gutters width="lg">
+            <PageBlock as="section" gutters width="lg" className="mb-12">
                 <Heading size="large" level="2" spacing>
                     Videre lesing
                 </Heading>

@@ -82,6 +82,7 @@ function ArticlePage({ meta }: Props) {
                 </LinkCard>
             </ArticleWrapper>
             <ContentSection
+                className="mb-12"
                 as="section"
                 surface="peachSubtle"
                 width="text"

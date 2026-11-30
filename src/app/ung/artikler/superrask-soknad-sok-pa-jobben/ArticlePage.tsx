@@ -61,6 +61,7 @@ export default function ArticlePage({ meta }: Props) {
 
             <Bleed marginInline="full">
                 <ContentSection
+                    className="mb-12"
                     as="div"
                     surface="blueSubtle"
                     padding="space-0"

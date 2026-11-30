@@ -64,6 +64,7 @@ function ArticlePage({ meta }: Props) {
                 </Bleed>
             </ArticleWrapper>
             <ContentSection
+                className="mb-12"
                 heading="Dette kan du gjøre"
                 as="section"
                 surface="peachSubtle"

@@ -91,7 +91,7 @@ export default function LysUtSommerjobber({ meta }: Props) {
                 </LinkCard>
             </ArticleWrapper>
 
-            <PageBlock as="section" gutters width="lg" aria-labelledby="related-articles-heading">
+            <PageBlock as="section" gutters width="lg" aria-labelledby="related-articles-heading" className="mb-12">
                 <Heading size="large" level="2" id="related-articles-heading" spacing>
                     Vidare lesing
                 </Heading>

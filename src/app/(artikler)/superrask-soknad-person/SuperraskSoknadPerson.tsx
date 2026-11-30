@@ -109,7 +109,7 @@ export default function SuperraskSoknadPerson({ meta }: Props) {
                     </LinkCardTitle>
                 </LinkCard>
             </ArticleWrapper>
-            <PageBlock as="section" gutters width="lg">
+            <PageBlock as="section" gutters width="lg" className="mb-12">
                 <Heading size="large" level="2" spacing>
                     Videre lesning
                 </Heading>

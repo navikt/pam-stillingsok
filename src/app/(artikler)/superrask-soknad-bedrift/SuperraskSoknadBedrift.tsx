@@ -123,7 +123,7 @@ export default function SuperraskSoknadBedrift({ meta }: Props) {
                     </LinkCardTitle>
                 </LinkCard>
             </ArticleWrapper>
-            <PageBlock as="section" gutters width="lg">
+            <PageBlock as="section" gutters width="lg" className="mb-12">
                 <Heading size="large" level="2" spacing>
                     Vidare lesning
                 </Heading>
