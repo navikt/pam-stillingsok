@@ -1,3 +1,5 @@
+import type { SkyraSurveyEvent, SkyraSurveyEventName } from "./skyraTypes";
+
 export type SkyraConfig = {
     org: string;
     cookieConsent?: boolean;
@@ -8,6 +10,8 @@ export const skyraOrg = "arbeids-og-velferdsetaten-nav";
 export type SkyraApi = {
     setConsent: (consent: boolean) => void;
     reload?: () => void;
+    on: (event: SkyraSurveyEventName, handler: (event: SkyraSurveyEvent) => void) => void;
+    off: (event: SkyraSurveyEventName, handler: (event: SkyraSurveyEvent) => void) => void;
 };
 
 declare global {

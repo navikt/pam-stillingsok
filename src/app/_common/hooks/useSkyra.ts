@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { isSkyraSurveyRendered } from "@/app/_common/skyra/skyraDom";
-import type { SkyraStatus } from "@/app/_common/skyra/skyraTypes";
+import type { SkyraApi } from "@/app/_common/skyra/skyraRuntime";
+import type { SkyraStatus, SkyraSurveyEvent } from "@/app/_common/skyra/skyraTypes";
 
 type UseSkyraParams = {
     skyraSurveyRef: RefObject<HTMLElement | null>;
@@ -14,7 +15,7 @@ const MAX_WAIT_MS = 10_000;
 
 export function useSkyra({ skyraSurveyRef, openState, setOpenState }: UseSkyraParams): SkyraStatus {
     const [status, setStatus] = useState<SkyraStatus>("idle");
-    const hasBeenReadyRef = useRef(false);
+    const hasBeenReadyRef = useRef<boolean>(false);
 
     useEffect(() => {
         if (!openState) {
@@ -25,10 +26,33 @@ export function useSkyra({ skyraSurveyRef, openState, setOpenState }: UseSkyraPa
 
         setStatus("loading");
 
+        const surveySlug = skyraSurveyRef.current?.getAttribute("slug");
         const startedAt = Date.now();
         let reloaded = false;
+        let subscribedSkyra: SkyraApi | undefined;
+
+        function closeSurvey() {
+            window.clearInterval(pollId);
+            setOpenState(false);
+        }
+
+        function onSurveyFinished(event: SkyraSurveyEvent) {
+            if (event.slug === surveySlug) {
+                closeSurvey();
+            }
+        }
+
+        function subscribeToSurveyEvents() {
+            if (!subscribedSkyra && window.skyra) {
+                subscribedSkyra = window.skyra;
+                subscribedSkyra.on("surveyCompleted", onSurveyFinished);
+                subscribedSkyra.on("surveyRejected", onSurveyFinished);
+            }
+        }
 
         const pollId = window.setInterval(() => {
+            subscribeToSurveyEvents();
+
             if (isSkyraSurveyRendered(skyraSurveyRef.current)) {
                 hasBeenReadyRef.current = true;
                 setStatus("ready");
@@ -36,9 +60,7 @@ export function useSkyra({ skyraSurveyRef, openState, setOpenState }: UseSkyraPa
             }
 
             if (hasBeenReadyRef.current) {
-                setOpenState(false);
-                window.skyra?.reload?.();
-                window.clearInterval(pollId);
+                closeSurvey();
                 return;
             }
 
@@ -48,7 +70,7 @@ export function useSkyra({ skyraSurveyRef, openState, setOpenState }: UseSkyraPa
             // Én reload() restarter pipelinen slik at elementet blir oppdaget.
             if (!reloaded && elapsed >= RELOAD_AFTER_MS) {
                 reloaded = true;
-                window.skyra?.reload?.();
+                subscribedSkyra?.reload?.();
             }
 
             if (elapsed >= MAX_WAIT_MS) {
@@ -57,8 +79,12 @@ export function useSkyra({ skyraSurveyRef, openState, setOpenState }: UseSkyraPa
             }
         }, POLL_MS);
 
+        subscribeToSurveyEvents();
+
         return () => {
             window.clearInterval(pollId);
+            subscribedSkyra?.off("surveyCompleted", onSurveyFinished);
+            subscribedSkyra?.off("surveyRejected", onSurveyFinished);
         };
     }, [openState, skyraSurveyRef, setOpenState]);
 

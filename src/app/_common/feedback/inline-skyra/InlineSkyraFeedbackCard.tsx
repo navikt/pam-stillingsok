@@ -9,25 +9,25 @@ import styles from "./InlineSkyraFeedbackCard.module.css";
 
 export type InlineSkyraFeedbackCardProps = {
     skyraSlug: string;
-    justify?: "start" | "center";
-    backgroundColor?: string;
     title: ReactNode;
     description: string;
+    align?: "start" | "center";
+    backgroundColor?: string;
 };
 
 const supportedBackgroundColors = new Set(["bg-brand-green-subtle", "bg-brand-blue-subtle", "bg-brand-peach-subtle"]);
 
 export function InlineSkyraFeedbackCard({
     skyraSlug,
-    justify = "start",
-    backgroundColor,
     title,
     description,
+    align = "start",
+    backgroundColor,
 }: InlineSkyraFeedbackCardProps) {
     const skyraSurveyRef = useRef<HTMLElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const popoverContentRef = useRef<HTMLDivElement>(null);
-    const wasOpenRef = useRef<boolean>(false);
+    const wasPopoverOpenRef = useRef<boolean>(false);
 
     const [openState, setOpenState] = useState<boolean>(false);
 
@@ -41,10 +41,10 @@ export function InlineSkyraFeedbackCard({
     useEffect(() => {
         if (openState) {
             popoverContentRef.current?.focus({ preventScroll: true });
-        } else if (wasOpenRef.current && (document.activeElement === document.body || !document.activeElement)) {
+        } else if (wasPopoverOpenRef.current && (document.activeElement === document.body || !document.activeElement)) {
             buttonRef.current?.focus({ preventScroll: true });
         }
-        wasOpenRef.current = openState;
+        wasPopoverOpenRef.current = openState;
     }, [openState]);
 
     return (
@@ -57,7 +57,7 @@ export function InlineSkyraFeedbackCard({
                     aria-expanded={openState}
                     className={`${styles.card} ${cardBackgroundColor}`}
                 >
-                    {justify === "center" ? (
+                    {align === "center" ? (
                         <VStack gap="space-2" align="center">
                             <Heading size="small" as="span" align="center">
                                 {title}
@@ -76,7 +76,7 @@ export function InlineSkyraFeedbackCard({
                                     {description}
                                 </BodyLong>
                             </VStack>
-                            <ArrowRightIcon aria-hidden="true" fontSize="1.5rem" />
+                            <ArrowRightIcon aria-hidden="true" fontSize="1.5rem" className="flex-shrink-0" />
                         </HStack>
                     )}
                 </button>
