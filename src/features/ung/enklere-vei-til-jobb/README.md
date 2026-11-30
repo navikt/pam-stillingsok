@@ -37,6 +37,21 @@ Følgende deler fra spiken er fjernet:
 
 Rutene ligger i `src/app/ung/enklere-vei-til-jobb`.
 
+## Kom i gang
+
+1. Kjør appen med mock-data (se [Kjør lokalt](#kjør-lokalt)). Du trenger ingen API-nøkkel.
+2. Les en rute, for eksempel `resultat/page.tsx`. Rutene henter data bare gjennom
+   `server/onboardingPageLoaders.server.ts`.
+3. Les loaderne. De sjekker featureflagget, velger datakilde og returnerer et resultat der
+   `type` forteller ruta om den skal vise innhold, 404 eller feilside.
+4. Datakilden velges i `server/sharedContentSource.server.ts`. Mock-kilden ligger i `server/mock/`,
+   live-kilden i `server/liveSharedContentSource.server.ts` med Drupal-koden i `server/drupal/`.
+5. Domenetypene i `domain/` er det UI-et i `ui/` bygger på. UI-et kjenner ikke Drupal.
+
+Mock-kilden bruker den samme `buildOnboardingModule()` som live-kilden. Test-taxonomy ligger i
+`server/mock/mockOnboardingTaxonomy.ts`, resultatartikler i `mockResults.ts` og artikkelen med alle
+blokktyper i `mockArticle.ts`.
+
 ## Arkitektur og dataflyt
 
 ```text
@@ -67,7 +82,8 @@ Live-feil faller aldri skjult tilbake til mock.
 - Svaralternativene hentes fra taxonomy. UUID-en er svar-ID, `name` er etikett, og `weight`
   bestemmer rekkefølgen.
 - Alder og erfaring er enkeltvalg. Mål er flervalg.
-- Valgene lagres i URL-en som `<dimensjon>:<term-uuid>`.
+- Valgene lagres i URL-en som `<spørsmåls-id>=<dimensjon>:<term-uuid>`, for eksempel
+  `goals=audiences:<uuid>`. Kodingen ligger i `domain/selectionParams.ts`.
 - URL-parseren begrenser antall verdier og lengde, validerer formatet og kontrollerer ID-ene mot
   den hentede modulen.
 - URL-en kan deles. Spørsmålene skal derfor ikke inneholde fritekst eller sensitive opplysninger.
@@ -92,7 +108,12 @@ tilgangskontroll. API-nøkkelen og `field_sc_available_to` bestemmer hvilket inn
 
 ### Artikler og resultat
 
-- Resultatsida inneholder bare artikkelkort.
+- Resultatsida viser filtre, artikkelkort, jobbquiz-CTA og et hardkodet «Om tjenesten»-kort.
+  Kortet lenker til artikkelen med ID `ABOUT_SERVICE_ARTICLE_ID` i `onboardingConfig.server.ts`, med valgene i URL-en. Artikkelen vises også som vanlig kort i resultatlista.
+- Artiklene sorteres på mål: laveste `weight`, deretter `name`, blant valgte mål. Uten valgte mål
+  brukes alle mål i modulen. Artikler uten mål havner sist, og lik plassering beholder Drupals
+  rekkefølge. Mål-termene hentes med `include=field_sc_audiences` og
+  `fields[taxonomy_term--situations]=name,weight`.
 - Samlingen hentes med maks 50 ressurser per side og kontrollerte `links.next`-lenker.
 - `meta.count` sammenlignes med antall hentede artikler. Avvik logges, men vises ikke i UI-et.
 - Teaserbilde foretrekkes. SEO-bilde brukes som reserve.
@@ -111,7 +132,7 @@ Støttede Paragraph-typer:
 |---|---|
 | `paragraph--lpp_html` | Sanitert riktekst |
 | `paragraph--tip_heading` | Nummerert overskrift |
-| `paragraph--accordion` | Aksel Accordion |
+| `paragraph--accordion` | Aksel ExpansionCard per element. `primary` nummereres, `secondary` vises i beige boks |
 | `paragraph--title_text_image` | Tittel, tekst og valgfritt bilde |
 | `paragraph--video` | Vimeo med klikk-for-å-laste |
 | `paragraph--lpp_spacer` | Vertikal avstand |
@@ -163,11 +184,39 @@ video-ID. Frontend bygger iframe-URL-en fra den validerte ID-en.
 - `links.next` må beholde origin og forventet path.
 - HTML saniteres før rendering.
 - URL-er valideres mot tillatte protokoller og hosts.
-- Logger og tracking inneholder ikke API-nøkkel, rå payload, HTML, valgte svar eller komplette
-  URL-er.
+- Logger inneholder ikke API-nøkkel, rå payload, HTML, valgte svar eller komplette URL-er.
+- Umami-eventet «Valg - Enklere vei til jobb» og server-traces mot Drupal inneholder UUID-ene til
+  valgte svar. Det er greit fordi valgene er faste taxonomy-termer uten fritekst eller
+  personopplysninger.
 
 🔴 Rød sone: Endringer i URL-validering, Drupal-filter, HTML-sanitering, API-nøkkel eller
 host-tillatelser må gjennomgås grundig.
+
+## Logging og overvåking
+
+Hvert kall til Shared Content går gjennom `instrument()` i `drupalClient.server.ts` og gir to
+Prometheus-metrikker med `operation` (for eksempel `collection`, `article`, `webform`):
+
+- `shared_content_requests_total` med `result`: `success` eller feiltypen fra
+  `sharedContentResult.ts`, blant annet `timeout`, `network`, `http` og `invalid-contract`
+- `shared_content_request_duration_seconds`, responstid inkludert parsing
+
+Feil logges i to lag med `appLogger`:
+
+- `liveSharedContentSource.server.ts` logger `warn` «Shared Content-kall feilet» med `operation`,
+  `errorType`, HTTP-status og stier til kontraktfeil.
+- Rutene logger `error` når brukeren får en feilside, med `errorType`.
+
+Ukjente blokktyper, videoer som ikke støttes og avvik i `meta.count` logges som `warn` uten at
+brukeren får feil.
+
+Uventede feil som fanges av `error.tsx`, sendes til Nais APM med `captureException`. Nais APM
+måler i tillegg sidelasting, navigasjon og fetch i nettleseren. Serverkall til Drupal får traces
+gjennom OpenTelemetry (`src/instrumentation.ts`).
+
+Vi har ingen egne alerts for featuren. Følg med manuelt i Grafana på `shared_content_requests_total`
+fordelt på `result` og `shared_content_request_duration_seconds` per `operation`, og søk i loggene
+etter «Shared Content-kall feilet».
 
 ## Drupal JSON:API-kontrakt
 
@@ -303,7 +352,7 @@ Les den første konkrete feilmeldingen over sluttsammendraget.
 ```text
 enklere-vei-til-jobb/
 ├── domain/            # Domenetyper, URL-koding og validering
-├── server/
+├── server/            # Loadere, valg av datakilde, config, HTML-sanitering og URL-sjekk
 │   ├── drupal/        # JSON:API-klient, Zod-kontrakter og adaptere
 │   ├── local/         # Lokal onboarding-struktur
 │   └── mock/          # Lokal datakilde for utvikling og tester
@@ -328,10 +377,8 @@ Endringer i artikkelquizen må dekke parseren i `webformQuiz.server.ts`, domenet
 Under redaksjonell testing:
 
 - bekreft språkstrategi og norske taxonomy-etiketter
-- avklar anbefalt artikkelsortering
 - avklar rate limit, retry-policy og driftsgrenser
 - kontroller om ingress-, referrer- eller analyseverktøy lagrer resultat-URL-en
-- fastsett alarmer for feilandel og responstid etter målinger i dev
 - gjennomfør smoke-test
 
 Mulige forbedringer etter første iterasjon:

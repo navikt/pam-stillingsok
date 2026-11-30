@@ -1,7 +1,9 @@
+import ungFemPaaGata from "@images/ung-fem-paa-gata.jpg";
 import { BodyLong, Heading, VStack } from "@navikt/ds-react";
 import { PageBlock } from "@navikt/ds-react/Page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ImageLinkCard from "@/app/_common/components/ImageLinkCard";
 import { NextButtonLink } from "@/app/_common/components/NextButtonLink/NextButtonLink";
 import { appLogger } from "@/app/_common/logging/appLogger";
 import { type PageSearchParams, toUrlSearchParams } from "@/app/_common/searchParams/searchParams";
@@ -50,6 +52,7 @@ export default async function Page({ searchParams }: ResultPageProps) {
         );
     }
     if (page.type === "results-error") {
+        appLogger.error("Kunne ikke hente resultater fra Shared Content", { errorType: page.errorType });
         return <ResultPageError />;
     }
     if (page.jobQuizArticle.type === "error") {
@@ -92,6 +95,15 @@ export default async function Page({ searchParams }: ResultPageProps) {
                             />
                         )}
                     </ResultPendingContent>
+                    <ImageLinkCard
+                        href={page.aboutServiceHref}
+                        image={ungFemPaaGata}
+                        alt=""
+                        title="Om tjenesten"
+                        description="Dette verktøyet på arbeidsplassen.no er et samarbeidsprosjekt med Nav og Karriereveiledning.no / Direktoratet for høyere utdanning og kompetanse."
+                        color="tertiary"
+                        className="image-link-card-radius-4"
+                    />
                 </VStack>
             </ResultPendingProvider>
         </PageBlock>

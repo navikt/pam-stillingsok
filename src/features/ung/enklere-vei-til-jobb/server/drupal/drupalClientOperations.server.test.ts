@@ -59,7 +59,7 @@ describe("getCollection", () => {
         expect(init).toMatchObject({ cache: "no-store", redirect: "error" });
     });
 
-    it("ber om listebildet (field_sc_teaser_image/field_seo_image) i fields og include", async () => {
+    it("ber om listebildet og mål-termenes vekt i fields og include", async () => {
         const fetchImplementation = vi
             .fn<typeof fetch>()
             .mockImplementation(async () => jsonResponse(collectionPage([ARTICLE_ID])));
@@ -69,10 +69,13 @@ describe("getCollection", () => {
         const [requestUrl] = fetchImplementation.mock.calls[0] ?? [];
         const url = new URL(String(requestUrl));
         expect(url.searchParams.get("fields[node--shared_content]")?.split(",")).toEqual(
-            expect.arrayContaining(["field_sc_teaser_image", "field_seo_image"]),
+            expect.arrayContaining(["field_sc_teaser_image", "field_seo_image", "field_sc_audiences"]),
         );
         expect(url.searchParams.get("include")?.split(",")).toEqual(
-            expect.arrayContaining(["field_sc_teaser_image", "field_seo_image"]),
+            expect.arrayContaining(["field_sc_teaser_image", "field_seo_image", "field_sc_audiences"]),
+        );
+        expect(url.searchParams.get("fields[taxonomy_term--situations]")?.split(",")).toEqual(
+            expect.arrayContaining(["name", "weight"]),
         );
     });
 
@@ -405,6 +408,29 @@ describe("getWebformYaml", () => {
             error: { type: "network", message: "Shared Content-kallet feilet før vi mottok et svar" },
         });
         expect(JSON.stringify(result)).not.toContain(API_KEY);
+    });
+
+    it("skiller timeout fra network-feil slik at de kan overvåkes hver for seg", async () => {
+        const fetchImplementation = vi
+            .fn<typeof fetch>()
+            .mockRejectedValue(new DOMException("The operation timed out.", "TimeoutError"));
+
+        expect(await createClient(fetchImplementation).getWebformYaml(WEBFORM_ID)).toEqual({
+            ok: false,
+            error: { type: "timeout", message: "Shared Content svarte ikke innen tidsgrensen" },
+        });
+    });
+
+    it("rapporterer timeout når tidsgrensen utløper under lesing av bodyen", async () => {
+        const response = new Response("{}", { headers: { "content-type": "application/vnd.api+json" } });
+        vi.spyOn(response, "json").mockRejectedValue(new DOMException("The operation timed out.", "TimeoutError"));
+
+        expect(
+            await createClient(vi.fn<typeof fetch>().mockResolvedValue(response)).getWebformYaml(WEBFORM_ID),
+        ).toEqual({
+            ok: false,
+            error: { type: "timeout", message: "Shared Content svarte ikke innen tidsgrensen" },
+        });
     });
 });
 

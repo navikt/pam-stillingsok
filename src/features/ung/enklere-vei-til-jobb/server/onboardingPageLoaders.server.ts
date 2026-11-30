@@ -11,6 +11,7 @@ import {
 } from "@/features/ung/enklere-vei-til-jobb/domain/selectionParams";
 import { onboardingDefinition } from "@/features/ung/enklere-vei-til-jobb/server/local/onboardingDefinition";
 import {
+    ABOUT_SERVICE_ARTICLE_ID,
     getJobQuizArticleId,
     isOnboardingEnabled,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
@@ -43,6 +44,7 @@ type ResultsPageLoadResult =
           selection: Selection;
           result: OnboardingResult;
           jobQuizArticle: JobQuizArticle;
+          aboutServiceHref: string;
       };
 
 type ArticlePageLoadResult =
@@ -196,6 +198,7 @@ export async function loadResultsPage(query: URLSearchParams): Promise<ResultsPa
             selection: parsedSelection.selection,
             result: result.data,
             jobQuizArticle,
+            aboutServiceHref: buildArticleHref(ABOUT_SERVICE_ARTICLE_ID, parsedSelection.selection, moduleResult.data),
         };
     });
 }

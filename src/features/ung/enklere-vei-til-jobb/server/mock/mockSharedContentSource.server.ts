@@ -13,7 +13,10 @@ import {
     MOCK_GOALS_PARENT_ID,
 } from "@/features/ung/enklere-vei-til-jobb/server/mock/mockOnboardingTaxonomy";
 import { type MockResultItem, mockResultSections } from "@/features/ung/enklere-vei-til-jobb/server/mock/mockResults";
-import { getJobQuizArticleId } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
+import {
+    ABOUT_SERVICE_ARTICLE_ID,
+    getJobQuizArticleId,
+} from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
 import type { SharedContentResult } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentResult";
 import type { SharedContentSource } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentSource.server";
 
@@ -47,6 +50,9 @@ export const mockSharedContentSource: SharedContentSource = {
     async getArticle(articleId) {
         if (articleId === MOCK_ARTICLE_ID) {
             return { ok: true, data: mockArticle };
+        }
+        if (articleId === ABOUT_SERVICE_ARTICLE_ID) {
+            return { ok: true, data: { ...mockArticle, id: articleId } };
         }
         const configuredId = getJobQuizArticleId();
         if (!configuredId.ok) {
