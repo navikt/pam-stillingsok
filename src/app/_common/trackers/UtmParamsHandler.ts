@@ -19,15 +19,17 @@ export function UtmParamsHandler() {
 
         const params = new URLSearchParams(window.location.search);
 
-        if (params.has("utm_source") || params.has("utm_campaign")) {
+        if (params.has("utm_source") || params.has("utm_medium") || params.has("utm_campaign")) {
             const utmSource = params.get("utm_source") || "";
+            const utmMedium = params.get("utm_medium") || "";
             const utmCampaign = params.get("utm_campaign") || "";
 
             if (analyticsConsent) {
-                track("utm", { source: utmSource, campaign: utmCampaign });
+                track("utm", { source: utmSource, medium: utmMedium, campaign: utmCampaign });
             }
 
             params.delete("utm_source");
+            params.delete("utm_medium");
             params.delete("utm_campaign");
 
             const newUrl = params.toString() ? `${pathname}?${params.toString()}` : pathname;
