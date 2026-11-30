@@ -101,7 +101,7 @@ export type Events = {
     "Klikk - Forside UtdanningNo": undefined;
 
     /** UTM-registrering når vi oppdager/oppdaterer utm-parametre */
-    utm: { source: string; campaign: string };
+    utm: { source: string; medium: string; campaign: string };
 
     // Denne kunne kanskje bare vært "Klikk på feedback-knapp" med et "location" som skiller på feedback?
     "Klikk min side feedback": {

@@ -4,6 +4,7 @@ import type { OnboardingModule, Selection } from "@/features/ung/enklere-vei-til
 import type { OnboardingResult } from "@/features/ung/enklere-vei-til-jobb/domain/results";
 import { mockSharedContentSource } from "@/features/ung/enklere-vei-til-jobb/server/mock/mockSharedContentSource.server";
 import {
+    ABOUT_SERVICE_ARTICLE_ID,
     getJobQuizArticleId,
     isOnboardingEnabled,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
@@ -360,6 +361,50 @@ describe("onboarding page loaders", () => {
     });
 
     describe("loadResultsPage", () => {
+        it.each([{ remainingIds: ["article-first", "article-last"] }, { remainingIds: [] }])(
+            "excludes dedicated cards and empty sections with $remainingIds remaining",
+            async ({ remainingIds }) => {
+                const quizId = "e8cbb6a9-8db5-487b-8738-02245a1e9a30";
+                const content = [
+                    ...remainingIds.slice(0, 1),
+                    quizId,
+                    ABOUT_SERVICE_ARTICLE_ID,
+                    ...remainingIds.slice(1),
+                ].map((id) => ({
+                    id,
+                    type: "article" as const,
+                    title: "En tittel som kan endres i Drupal",
+                    description: "",
+                    href: `/ung/enklere-vei-til-jobb/artikkel/${id}`,
+                }));
+                const { source } = createSource(undefined, {
+                    ok: true,
+                    data: {
+                        ...resultFixture,
+                        sections: [{ id: "articles", title: "Artikler", content }],
+                    },
+                });
+                useSource(source);
+
+                await expect(loadResultsPage(new URLSearchParams())).resolves.toMatchObject({
+                    type: "success",
+                    result: {
+                        sections:
+                            remainingIds.length > 0
+                                ? [
+                                      {
+                                          id: "articles",
+                                          content: content.filter((article) => remainingIds.includes(article.id)),
+                                      },
+                                  ]
+                                : [],
+                    },
+                    jobQuizArticle: { type: "available", href: expect.stringContaining(quizId) },
+                    aboutServiceHref: expect.stringContaining(ABOUT_SERVICE_ARTICLE_ID),
+                });
+            },
+        );
+
         it("returns not-found when onboarding is disabled", async () => {
             vi.mocked(isOnboardingEnabled).mockReturnValue(false);
 

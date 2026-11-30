@@ -192,11 +192,23 @@ export async function loadResultsPage(query: URLSearchParams): Promise<ResultsPa
             return { type: "results-error" as const, errorType: result.error.type };
         }
 
+        const jobQuizArticleId = getJobQuizArticleId();
+        const sections = result.data.sections
+            .map((section) => ({
+                ...section,
+                content: section.content.filter(
+                    (article) =>
+                        article.id !== ABOUT_SERVICE_ARTICLE_ID &&
+                        (!jobQuizArticleId.ok || article.id !== jobQuizArticleId.data),
+                ),
+            }))
+            .filter((section) => section.content.length > 0);
+
         return {
             type: "success" as const,
             module: moduleResult.data,
             selection: parsedSelection.selection,
-            result: result.data,
+            result: { ...result.data, sections },
             jobQuizArticle,
             aboutServiceHref: buildArticleHref(ABOUT_SERVICE_ARTICLE_ID, parsedSelection.selection, moduleResult.data),
         };

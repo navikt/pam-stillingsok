@@ -28,8 +28,8 @@ vi.mock("@/app/_common/umami", () => ({
     track: mocks.track,
 }));
 
-const campaignUrl = "/julejobb?utm_source=qr-plakat&utm_campaign=julejobb-2026";
-const campaignPayload = { source: "qr-plakat", campaign: "julejobb-2026" };
+const campaignUrl = "/julejobb?utm_source=qr-plakat&utm_medium=video&utm_campaign=julejobb-2026";
+const campaignPayload = { source: "qr-plakat", medium: "video", campaign: "julejobb-2026" };
 
 describe("UtmParamsHandler", () => {
     beforeEach(() => {
@@ -143,5 +143,29 @@ describe("UtmParamsHandler", () => {
 
         expect(mocks.track).not.toHaveBeenCalled();
         expect(window.location.search).toBe("?other=value");
+    });
+
+    it.each([
+        {
+            query: "utm_source=snapchat&utm_medium=video&utm_campaign=enklere_vei_til_jobb",
+            payload: { source: "snapchat", medium: "video", campaign: "enklere_vei_til_jobb" },
+        },
+        {
+            query: "utm_medium=video",
+            payload: { source: "", medium: "video", campaign: "" },
+        },
+        {
+            query: "utm_source=snapchat&utm_campaign=enklere_vei_til_jobb",
+            payload: { source: "snapchat", medium: "", campaign: "enklere_vei_til_jobb" },
+        },
+    ])("tracks and removes the supplied campaign parameters for $query", ({ query, payload }) => {
+        mocks.analyticsConsent = true;
+        mocks.userActionTaken = true;
+        window.history.replaceState(null, "", `/ung/enklere-vei-til-jobb?${query}`);
+
+        render(<UtmParamsHandler />);
+
+        expect(mocks.track).toHaveBeenCalledExactlyOnceWith("utm", payload);
+        expect(window.location.pathname + window.location.search).toBe("/ung/enklere-vei-til-jobb");
     });
 });
