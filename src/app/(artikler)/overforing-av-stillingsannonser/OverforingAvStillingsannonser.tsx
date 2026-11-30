@@ -95,7 +95,7 @@ export default function OverforingAvStillingsannonser({ meta }: Props) {
                     ønsker å knytte dere til vårt import-API, eller om dere har spørsmål rundt dette.
                 </BodyLong>
             </ArticleWrapper>
-            <PageBlock as="section" gutters width="lg" aria-labelledby="related-articles-heading">
+            <PageBlock as="section" gutters width="lg" aria-labelledby="related-articles-heading" className="mb-12">
                 <Heading size="large" level="2" id="related-articles-heading" spacing>
                     Videre lesning
                 </Heading>

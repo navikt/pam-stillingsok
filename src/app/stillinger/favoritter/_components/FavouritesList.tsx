@@ -109,7 +109,7 @@ function FavouritesList({ favourites, sortPreference, filterPreference }: Favour
     }
 
     return (
-        <PageBlock as="section" width="lg" gutters className="mt-5">
+        <PageBlock as="section" width="lg" gutters className="mt-5 mb-12">
             <Heading level="1" size="xlarge" align="center" className="mb-12">
                 Favoritter
             </Heading>

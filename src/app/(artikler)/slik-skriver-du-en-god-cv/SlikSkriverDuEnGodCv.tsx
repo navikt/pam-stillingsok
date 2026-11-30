@@ -152,7 +152,7 @@ export default function SlikSkriverDuEnGodCv({ meta }: Props) {
                 />
             </ArticleWrapper>
 
-            <PageBlock as="section" gutters width="lg">
+            <PageBlock as="section" gutters width="lg" className="mb-12">
                 <Heading size="large" level="2" spacing>
                     Vidare lesing
                 </Heading>
