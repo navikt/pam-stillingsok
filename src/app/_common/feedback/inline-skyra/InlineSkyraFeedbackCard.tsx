@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRightIcon } from "@navikt/aksel-icons";
-import { BodyShort, Box, Heading, HStack, Loader, Popover, VStack } from "@navikt/ds-react";
+import { BodyLong, BodyShort, Box, Heading, HStack, Loader, Popover, VStack } from "@navikt/ds-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSkyra } from "@/app/_common/hooks/useSkyra";
@@ -10,13 +10,17 @@ import styles from "./InlineSkyraFeedbackCard.module.css";
 export type InlineSkyraFeedbackCardProps = {
     skyraSlug: string;
     justify?: "start" | "center";
+    backgroundColor?: string;
     title: ReactNode;
-    description: ReactNode;
+    description: string;
 };
 
-export default function InlineSkyraFeedbackCard({
+const supportedBackgroundColors = new Set(["bg-brand-green-subtle", "bg-brand-blue-subtle", "bg-brand-peach-subtle"]);
+
+export function InlineSkyraFeedbackCard({
     skyraSlug,
     justify = "start",
+    backgroundColor,
     title,
     description,
 }: InlineSkyraFeedbackCardProps) {
@@ -30,6 +34,8 @@ export default function InlineSkyraFeedbackCard({
     const status = useSkyra({ skyraSurveyRef, openState, setOpenState });
 
     const anchorEl = buttonRef.current ?? undefined;
+    const cardBackgroundColor =
+        backgroundColor && supportedBackgroundColors.has(backgroundColor) ? backgroundColor : "bg-brand-peach-subtle";
 
     // Flytter fokus inn i popoveren ved åpning, og tilbake til kortet ved lukking
     useEffect(() => {
@@ -49,22 +55,26 @@ export default function InlineSkyraFeedbackCard({
                     ref={buttonRef}
                     onClick={() => setOpenState((prev) => !prev)}
                     aria-expanded={openState}
-                    className={`${styles.card} bg-brand-peach-subtle`}
+                    className={`${styles.card} ${cardBackgroundColor}`}
                 >
                     {justify === "center" ? (
                         <VStack gap="space-2" align="center">
-                            <Heading size="small" as="span">
+                            <Heading size="small" as="span" align="center">
                                 {title}
                             </Heading>
-                            {description}
+                            <BodyLong as="span" align="center">
+                                {description}
+                            </BodyLong>
                         </VStack>
                     ) : (
                         <HStack justify="space-between" gap="space-16" wrap={false}>
                             <VStack gap="space-2" align="start">
-                                <Heading size="small" as="span">
+                                <Heading size="small" as="span" align="start">
                                     {title}
                                 </Heading>
-                                {description}
+                                <BodyLong as="span" align="start">
+                                    {description}
+                                </BodyLong>
                             </VStack>
                             <ArrowRightIcon aria-hidden="true" fontSize="1.5rem" />
                         </HStack>
