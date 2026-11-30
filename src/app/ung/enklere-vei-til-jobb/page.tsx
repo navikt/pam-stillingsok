@@ -8,8 +8,8 @@ import { OnboardingDataError } from "@/features/ung/enklere-vei-til-jobb/ui/Onbo
 import { OnboardingWizard } from "@/features/ung/enklere-vei-til-jobb/ui/OnboardingWizard";
 
 export const metadata: Metadata = {
-    title: "Enklere vei til jobb",
-    description: "Svar på noen spørsmål og finn innhold som kan passe situasjonen din.",
+    title: "Hjelp til å søke jobb",
+    description: "Er du ung og skal søke jobb? Her kan du få hjelp til jobbsøkerprosessen.",
     robots: {
         index: false,
         follow: false,

@@ -15,8 +15,8 @@ import { ResultFilters } from "@/features/ung/enklere-vei-til-jobb/ui/ResultFilt
 import { ResultPendingContent, ResultPendingProvider } from "@/features/ung/enklere-vei-til-jobb/ui/ResultPending";
 
 export const metadata: Metadata = {
-    title: "Jobb for deg",
-    description: "Stillinger, råd og tips som kan passe situasjonen din.",
+    title: "Hjelp til å søke jobb",
+    description: "Er du ung og skal søke jobb? Her kan du få hjelp til jobbsøkerprosessen.",
     robots: {
         index: false,
         follow: false,
@@ -78,10 +78,10 @@ export default async function Page({ searchParams }: ResultPageProps) {
                                     action: "åpne-jobbquiz",
                                     location: "resultater",
                                     elementId: "jobbquiz",
-                                    elementLabel: "Prøv jobbquizen",
+                                    elementLabel: "Hva kan du om jobbsøking?",
                                 })}
                             >
-                                Prøv jobbquizen
+                                Hva kan du om jobbsøking?
                             </NextButtonLink>
                         )}
                         <BodyLong size="large">{page.result.intro}</BodyLong>
