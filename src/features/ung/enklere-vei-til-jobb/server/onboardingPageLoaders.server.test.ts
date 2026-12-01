@@ -542,6 +542,27 @@ describe("onboarding page loaders", () => {
             ).resolves.toMatchObject({ type: "invalid-selection", reason: "malformed-value" });
         });
 
+        it("returns the page before results and job quiz availability have loaded", async () => {
+            const { source, getResults, isArticlePublished } = createSource();
+            let resolveResults: (result: Awaited<ReturnType<SharedContentSource["getResults"]>>) => void = () => {};
+            let resolvePublished: (result: Awaited<ReturnType<SharedContentSource["isArticlePublished"]>>) => void =
+                () => {};
+            getResults.mockReturnValue(new Promise((resolve) => (resolveResults = resolve)));
+            isArticlePublished.mockReturnValue(new Promise((resolve) => (resolvePublished = resolve)));
+            useSource(source);
+
+            const page = await loadResultsPage(new URLSearchParams());
+            expect(page).toMatchObject({ type: "success", module: moduleFixture });
+
+            resolveResults({ ok: true, data: resultFixture });
+            resolvePublished({ ok: true, data: true });
+            await expect(page.type === "success" ? page.content : undefined).resolves.toMatchObject({
+                type: "success",
+                result: resultFixture,
+                jobQuizArticle: { type: "available" },
+            });
+        });
+
         it("returns a results error", async () => {
             const { source } = createSource(moduleSuccess(), {
                 ok: false,
