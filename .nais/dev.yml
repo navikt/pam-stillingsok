@@ -8,7 +8,6 @@ arbeidsplassen_domain:
   - "arbeidsplassen.ekstern.dev.nav.no"
 env:
   ADUSER_AUDIENCE: "dev-gcp:teampam:pam-aduser"
-  ENKLERE_VEI_TIL_JOBB_ENABLED: "true"
   INTEREST_API_URL: "https://arbeidsplassen.intern.dev.nav.no/interesse-api"
   INTEREST_API_AUDIENCE: "dev-gcp:teampam:pam-interesse-api"
   JOB_QUIZ_ARTICLE_ID: "e8cbb6a9-8db5-487b-8738-02245a1e9a30"

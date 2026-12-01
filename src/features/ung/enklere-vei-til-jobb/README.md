@@ -5,9 +5,10 @@ Dette dokumentet samler kodekart, beslutninger, Shared Content-kontrakter og gje
 
 ## Status
 
-Første iterasjon kjører i dev mot Shared Content i staging. I prod er featuren aktivert for
-redaksjonell testing via direkte URL, uten inngående lenke. Rutene har `noindex, nofollow`.
-Produksjonsflagget beholdes midlertidig for rollback og fjernes ved offentlig lansering.
+Dev bruker Shared Content i staging, og prod bruker produksjons-API-et. Rutene er alltid aktive.
+Startsiden og artiklene kan indekseres. Filtrerte resultater har `noindex, follow`, og artiklene
+har canonical uten veiviservalg. Et eget sitemap henter artikkeladressene fra Shared Content.
+Inngangen fra `/ung` håndteres separat.
 
 Løsningen består av:
 
@@ -42,7 +43,7 @@ Rutene ligger i `src/app/ung/enklere-vei-til-jobb`.
 1. Kjør appen med mock-data (se [Kjør lokalt](#kjør-lokalt)). Du trenger ingen API-nøkkel.
 2. Les en rute, for eksempel `resultat/page.tsx`. Rutene henter data bare gjennom
    `server/onboardingPageLoaders.server.ts`.
-3. Les loaderne. De sjekker featureflagget, velger datakilde og returnerer et resultat der
+3. Les loaderne. De velger datakilde og returnerer et resultat der
    `type` forteller ruta om den skal vise innhold, 404 eller feilside.
 4. Datakilden velges i `server/sharedContentSource.server.ts`. Mock-kilden ligger i `server/mock/`,
    live-kilden i `server/liveSharedContentSource.server.ts` med Drupal-koden i `server/drupal/`.
@@ -248,7 +249,6 @@ revalideres hver time.
 
 | Variabel | Bruk |
 |---|---|
-| `ENKLERE_VEI_TIL_JOBB_ENABLED` | Slår rutene av eller på |
 | `SHARED_CONTENT_SOURCE` | Velger `mock` eller `live` |
 | `SHARED_CONTENT_API_URL` | HTTPS-origin til Shared Content |
 | `SHARED_CONTENT_API_KEY` | Server-side API-nøkkel |
@@ -258,9 +258,8 @@ revalideres hver time.
 
 Dev bruker live-kilden mot staging. Prod er konfigurert i `.nais/prod.yml` med live-kilden,
 `https://cms.karriereveiledning.no/`, mål-parent-UUID-en, jobbquiz-artikkelens UUID og prod-hosten
-i `shared_content_hosts`. `ENKLERE_VEI_TIL_JOBB_ENABLED` står midlertidig på for redaksjonell
-testing via direkte URL. Ikke legg til en inngående lenke; rutene skal ha `noindex, nofollow`.
-Behold flagget for rollback, og fjern det ved offentlig lansering.
+i `shared_content_hosts`. Funksjonen har ikke featureflagg. Ved behov for rollback brukes en
+tidligere release.
 
 Secreten må finnes i `prod-gcp` for `teampam` og inneholde nøkkelen
 `SHARED_CONTENT_API_KEY`. Nais injiserer secreten `enklere-vei-til-jobb`; secret-navnet alene
@@ -374,7 +373,7 @@ Endringer i artikkelquizen må dekke parseren i `webformQuiz.server.ts`, domenet
 
 ## Gjenstående arbeid
 
-Under redaksjonell testing:
+Redaksjonell og operativ oppfølging:
 
 - bekreft språkstrategi og norske taxonomy-etiketter
 - avklar rate limit, retry-policy og driftsgrenser
@@ -397,7 +396,7 @@ pnpm build
 ```
 
 Ved endringer i flyten bør den også testes med tastatur, mobilbredde, desktop, 200 % zoom, delt
-resultat-URL og deaktivert feature flag.
+resultat-URL og direkte artikkelbesøk uten veiviservalg.
 
 ## Ekstern referanse
 

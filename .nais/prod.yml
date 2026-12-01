@@ -4,7 +4,6 @@ arbeidsplassen_domain:
   - "arbeidsplassen.nav.no"
 env:
   ADUSER_AUDIENCE: "prod-gcp:teampam:pam-aduser"
-  ENKLERE_VEI_TIL_JOBB_ENABLED: "true"
   INTEREST_API_URL: "https://arbeidsplassen.nav.no/interesse-api"
   INTEREST_API_AUDIENCE: "prod-gcp:teampam:pam-interesse-api"
   JOB_QUIZ_ARTICLE_ID: "22874ec0-b14f-4db7-94ad-752814775952"
