@@ -27,6 +27,7 @@
     --ung-neutral-bg: var(--ax-bg-default);
 
     --ung-surface-accent: var(--ung-color-blue-100);
+    --ung-page-background: var(--ung-surface-accent);
     --ung-border-accent: var(--ung-color-blue-400);
     --ung-text-strong: var(--ung-color-blue-900);
     --ung-action-primary: var(--ung-color-blue-500);
@@ -44,6 +45,7 @@
 
 .dark {
     --ung-surface-accent: var(--ax-bg-raised);
+    --ung-page-background: var(--ax-bg-default);
     --ung-article-background: var(--ax-bg-default);
     --ung-quiz-section-background-default: var(--ax-bg-raised);
     --ung-quiz-section-background-rose: var(--ax-bg-raised);
@@ -63,4 +65,13 @@
     --ax-bg-raised: var(--ung-surface-accent);
     --ax-text-subtle: var(--ung-text-strong);
     --ax-radius-12: var(--ax-radius-4);
+}
+
+[data-ung-link-card="raised"] {
+    --ax-text-subtle: var(--ung-text-strong);
+    --ax-radius-12: var(--ax-radius-4);
+}
+
+[data-color="ung"] {
+    --ax-bg-soft: var(--ung-page-background);
 }

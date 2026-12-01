@@ -1,0 +1,398 @@
+.hero {
+    position: relative;
+    overflow: clip;
+    padding-block: var(--ax-space-40) var(--ax-space-16);
+}
+
+/* Innholdet ligger over banen; kun teksten skal ta imot klikk så figuren kan kiles */
+.content {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.text {
+    max-width: 32rem;
+    pointer-events: auto;
+}
+
+.heading {
+    text-wrap: balance;
+}
+
+/*
+ * Banen tegnes i et fast koordinatsystem (1600 × 400) slik at figurens offset-path
+ * treffer linjen eksakt. Plassering og skala per skjermbredde styres med variabler,
+ * der landingspunktet (860, 135) legges på --land-x/--land-y.
+ */
+.track-area {
+    --track-scale: 0.6;
+    --figure-scale: 1.5;
+    --land-x: 38%;
+    --land-y: 120px;
+
+    position: relative;
+    height: 270px;
+}
+
+.track {
+    position: absolute;
+    top: calc(var(--land-y) - 135px * var(--track-scale));
+    left: calc(var(--land-x) - 860px * var(--track-scale));
+    width: 1600px;
+    height: 400px;
+    transform-origin: 0 0;
+    scale: var(--track-scale);
+}
+
+.road {
+    display: block;
+    overflow: visible;
+}
+
+.road-line {
+    stroke: var(--ung-text-strong);
+    stroke-width: 2.5;
+    stroke-dasharray: 9 9;
+    stroke-linecap: round;
+}
+
+.road-reveal {
+    stroke: white;
+    stroke-width: 16;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: road-draw 2.4s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+.rider {
+    position: absolute;
+    top: 135px;
+    left: 860px;
+    translate: -72% -80%;
+}
+
+@supports (offset-path: path("M0 0")) {
+    .rider {
+        top: 0;
+        left: 0;
+        translate: none;
+        /* Samme som RIDE_PATH i UngLandingHero.tsx */
+        offset-path: path("M-700 300 C-400 300 -120 290 0 200 C120 110 260 60 480 60 C640 60 760 100 860 135");
+        offset-anchor: 72% 80%;
+        offset-rotate: 0deg;
+        offset-distance: 100%;
+        animation: ride 3s cubic-bezier(0.35, 0, 0.25, 1) 0.3s both;
+    }
+}
+
+.figure {
+    display: block;
+    color: var(--ung-text-strong);
+    transform-origin: 72% 80%;
+    scale: var(--figure-scale, 1);
+    animation:
+        land 0.6s ease-out 3.3s both,
+        bob 3.6s ease-in-out 3.9s infinite;
+}
+
+.legs {
+    transform-box: fill-box;
+    transform-origin: 0 0;
+    animation: kick 0.3s ease-in-out 0.3s 10 alternate;
+}
+
+.arm-up {
+    transform-box: fill-box;
+    transform-origin: 40% 100%;
+    animation: wave 5s ease-in-out 3.8s infinite;
+}
+
+.eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4.5s ease-in-out 4.4s infinite;
+}
+
+.pupils {
+    transition: transform 0.25s ease-out;
+}
+
+/* Figuren ser bort på «Kom i gang» når den er i fokus eller pekeren er over */
+.hero:has(.cta:hover, .cta:focus-visible) .pupils {
+    transform: translate(-2.5px, 2.5px);
+}
+
+.tickle {
+    position: relative;
+    cursor: pointer;
+    transform-origin: 72% 80%;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.laugh-mouth {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+}
+
+.giggle {
+    position: absolute;
+    top: 0;
+    left: 62%;
+    color: var(--ung-text-strong);
+    font-size: calc(var(--ax-font-size-xlarge) / var(--track-scale));
+    font-weight: var(--ax-font-weight-bold);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.giggle + .giggle {
+    top: 12%;
+    left: 18%;
+}
+
+.tickle[data-laughing] {
+    animation: giggle-shake 1.4s ease-in-out;
+}
+
+.tickle[data-laughing] .eyes {
+    animation: squint 1.4s ease-in-out;
+}
+
+.tickle[data-laughing] .smile {
+    animation: hide-smile 1.4s ease-in-out;
+}
+
+.tickle[data-laughing] .laugh-mouth {
+    animation: laugh-mouth 1.4s ease-in-out;
+}
+
+.tickle[data-laughing] .legs {
+    animation: kick 0.14s ease-in-out 10 alternate;
+}
+
+.tickle[data-laughing] .arm-up {
+    animation: flail 0.2s ease-in-out 7 alternate;
+}
+
+.tickle[data-laughing] .giggle {
+    animation: giggle-float 1.1s ease-out both;
+}
+
+.tickle[data-laughing] .giggle + .giggle {
+    animation-delay: 0.3s;
+}
+
+@media (min-width: 768px) {
+    .hero {
+        padding-block: var(--ax-space-64) var(--ax-space-80);
+    }
+
+    .text {
+        max-width: 55%;
+    }
+
+    .track-area {
+        --track-scale: 0.8;
+        --figure-scale: 1;
+        --land-x: 584px;
+        --land-y: 120px;
+
+        position: absolute;
+        inset: 0;
+        height: auto;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero {
+        padding-top: var(--ax-space-80);
+    }
+
+    .text {
+        max-width: 27rem;
+    }
+
+    .track-area {
+        --track-scale: 1;
+        --land-x: calc(50% + 120px);
+        --land-y: 150px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .road-reveal,
+    .rider,
+    .figure,
+    .legs,
+    .arm-up,
+    .eyes {
+        animation: none;
+    }
+
+    .pupils {
+        transition: none;
+    }
+}
+
+@keyframes giggle-shake {
+    0%,
+    100% {
+        transform: none;
+    }
+    10%,
+    30%,
+    50%,
+    70% {
+        transform: rotate(-6deg) translateY(-5px);
+    }
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: rotate(5deg) translateY(1px);
+    }
+    90% {
+        transform: rotate(-2deg);
+    }
+}
+
+@keyframes squint {
+    0%,
+    100% {
+        transform: scaleY(1);
+    }
+    8%,
+    88% {
+        transform: scaleY(0.25);
+    }
+}
+
+@keyframes hide-smile {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    8%,
+    88% {
+        opacity: 0;
+    }
+}
+
+@keyframes laugh-mouth {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    8%,
+    30%,
+    50%,
+    70%,
+    88% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+    20%,
+    40%,
+    60%,
+    80% {
+        opacity: 1;
+        transform: scaleY(0.6);
+    }
+}
+
+@keyframes flail {
+    from {
+        transform: rotate(-18deg);
+    }
+    to {
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes giggle-float {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.6);
+    }
+    25% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-40px) scale(1);
+    }
+}
+
+@keyframes road-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes ride {
+    from {
+        offset-distance: 0%;
+    }
+}
+
+@keyframes kick {
+    to {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes land {
+    0% {
+        transform: scale(1);
+    }
+    35% {
+        transform: scale(1.06, 0.9);
+    }
+    70% {
+        transform: scale(0.97, 1.04) translateY(-4px);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes bob {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(-3deg) translateY(-3px);
+    }
+}
+
+@keyframes wave {
+    0%,
+    30%,
+    100% {
+        transform: rotate(0deg);
+    }
+    8%,
+    22% {
+        transform: rotate(-14deg);
+    }
+    15% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes blink {
+    0%,
+    90%,
+    100% {
+        transform: scaleY(1);
+    }
+    94% {
+        transform: scaleY(0.1);
+    }
+}
