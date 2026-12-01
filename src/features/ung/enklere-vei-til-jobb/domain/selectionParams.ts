@@ -7,7 +7,7 @@ import {
 } from "@/features/ung/enklere-vei-til-jobb/domain/onboarding";
 
 export const RESULT_PATH = "/ung/enklere-vei-til-jobb/resultat";
-export const ARTICLE_PATH = "/ung/enklere-vei-til-jobb/artikkel";
+export const ARTICLE_PATH = "/ung/enklere-vei-til-jobb";
 
 // Verdien er `<dimensjon>:<term-UUID>`, f.eks. `age:5be5c5a4-...`. Lengden må romme den lengste
 // dimensjonen ("experience", "audiences") pluss kolon og en UUID (36 tegn).

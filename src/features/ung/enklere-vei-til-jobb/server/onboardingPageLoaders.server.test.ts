@@ -354,7 +354,7 @@ describe("onboarding page loaders", () => {
                     type: "article" as const,
                     title: "En tittel som kan endres i Drupal",
                     description: "",
-                    href: `/ung/enklere-vei-til-jobb/artikkel/${id}`,
+                    href: `/ung/enklere-vei-til-jobb/${id}`,
                 }));
                 const { source } = createSource(undefined, {
                     ok: true,
@@ -422,10 +422,10 @@ describe("onboarding page loaders", () => {
                 result: resultFixture,
                 jobQuizArticle: {
                     type: "available",
-                    href: "/ung/enklere-vei-til-jobb/artikkel/e8cbb6a9-8db5-487b-8738-02245a1e9a30?age=age%3A11111111-1111-4111-8111-111111111111",
+                    href: "/ung/enklere-vei-til-jobb/e8cbb6a9-8db5-487b-8738-02245a1e9a30?age=age%3A11111111-1111-4111-8111-111111111111",
                 },
                 aboutServiceHref:
-                    "/ung/enklere-vei-til-jobb/artikkel/3cae8466-c629-4d57-9b56-7addb82248f2?age=age%3A11111111-1111-4111-8111-111111111111",
+                    "/ung/enklere-vei-til-jobb/3cae8466-c629-4d57-9b56-7addb82248f2?age=age%3A11111111-1111-4111-8111-111111111111",
             });
             expect(getSharedContentSource).toHaveBeenCalledTimes(1);
             expect(getOnboardingModule).toHaveBeenCalledTimes(1);
@@ -465,7 +465,7 @@ describe("onboarding page loaders", () => {
                 selection,
                 jobQuizArticle: {
                     type: "available",
-                    href: "/ung/enklere-vei-til-jobb/artikkel/e8cbb6a9-8db5-487b-8738-02245a1e9a30?age=age%3A22222222-2222-4222-8222-222222222222&experience=experience%3A33333333-3333-4333-8333-333333333333&experience=experience%3A44444444-4444-4444-8444-444444444444",
+                    href: "/ung/enklere-vei-til-jobb/e8cbb6a9-8db5-487b-8738-02245a1e9a30?age=age%3A22222222-2222-4222-8222-222222222222&experience=experience%3A33333333-3333-4333-8333-333333333333&experience=experience%3A44444444-4444-4444-8444-444444444444",
                 },
             });
             expect(getResults).toHaveBeenCalledWith(selection);

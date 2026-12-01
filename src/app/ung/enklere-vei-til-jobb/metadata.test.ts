@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { generateMetadata as articleMetadata } from "./artikkel/[id]/page";
+import { generateMetadata as articleMetadata } from "./[id]/page";
 import { generateMetadata as startMetadata } from "./page";
 
 const ARTICLE_ID = "55555555-5555-4555-8555-555555555555";
@@ -62,7 +62,7 @@ describe("metadata for Enklere vei til jobb", () => {
             ).resolves.toMatchObject({
                 title: "Slik søker du jobb",
                 description: "Råd til deg som søker jobb.",
-                alternates: { canonical: `/ung/enklere-vei-til-jobb/artikkel/${ARTICLE_ID}` },
+                alternates: { canonical: `/ung/enklere-vei-til-jobb/${ARTICLE_ID}` },
                 robots: { index: true, follow: true },
             });
         }

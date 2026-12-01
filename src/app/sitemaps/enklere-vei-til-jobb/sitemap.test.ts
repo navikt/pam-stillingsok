@@ -43,8 +43,8 @@ describe("Shared Content-sitemap", () => {
 
         await expect(sitemap()).resolves.toEqual([
             { url: "https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb" },
-            { url: `https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/artikkel/${FIRST_ID}` },
-            { url: `https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/artikkel/${SECOND_ID}` },
+            { url: `https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/${FIRST_ID}` },
+            { url: `https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/${SECOND_ID}` },
         ]);
     });
 
@@ -60,7 +60,7 @@ describe("Shared Content-sitemap", () => {
 
         await expect(sitemap()).resolves.toEqual([
             { url: "https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb" },
-            { url: `https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/artikkel/${FIRST_ID}` },
+            { url: `https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/${FIRST_ID}` },
         ]);
     });
 

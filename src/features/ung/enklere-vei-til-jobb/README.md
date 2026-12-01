@@ -35,7 +35,7 @@ Følgende deler fra spiken er fjernet:
 |---|---|
 | `/ung/enklere-vei-til-jobb` | Trestegsveiviseren |
 | `/ung/enklere-vei-til-jobb/resultat` | Filtrerte artikler og jobbquiz-CTA |
-| `/ung/enklere-vei-til-jobb/artikkel/[id]` | Artikkel og eventuell Webform-quiz |
+| `/ung/enklere-vei-til-jobb/[id]` | Artikkel og eventuell Webform-quiz |
 
 Rutene ligger i `src/app/ung/enklere-vei-til-jobb`.
 
@@ -121,7 +121,7 @@ tilgangskontroll. API-nøkkelen og `field_sc_available_to` bestemmer hvilket inn
   Telleren kan inkludere innhold som tilgangskontrollen fjerner fra svaret, og brukes derfor ikke
   som fullstendighetskrav i sitemapet. Se [Drupals pagineringsregler](https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/pagination).
 - Teaserbilde foretrekkes. SEO-bilde brukes som reserve.
-- En artikkel åpnes på `/ung/enklere-vei-til-jobb/artikkel/[id]`.
+- En artikkel åpnes på `/ung/enklere-vei-til-jobb/[id]`.
 - Ukjente Paragraph-typer hoppes over med en strukturert advarsel. Kjente typer med ugyldig
   kontrakt avvises.
 

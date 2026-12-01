@@ -54,7 +54,10 @@ describe("mockSharedContentSource", () => {
             throw new Error(result.error.message);
         }
         const card = result.data.sections.flatMap((section) => section.content).find((c) => c.id === MOCK_ARTICLE_ID);
-        expect(card).toMatchObject({ type: "article", href: expect.stringContaining(`/artikkel/${MOCK_ARTICLE_ID}?`) });
+        expect(card).toMatchObject({
+            type: "article",
+            href: expect.stringContaining(`/ung/enklere-vei-til-jobb/${MOCK_ARTICLE_ID}?`),
+        });
     });
 
     it("returnerer eksempelartikkelen med quiz, og not-found for andre ID-er", async () => {
