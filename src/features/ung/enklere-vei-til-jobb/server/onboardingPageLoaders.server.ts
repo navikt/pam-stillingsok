@@ -13,7 +13,6 @@ import { onboardingDefinition } from "@/features/ung/enklere-vei-til-jobb/server
 import {
     ABOUT_SERVICE_ARTICLE_ID,
     getJobQuizArticleId,
-    isOnboardingEnabled,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
 import type { SharedContentError } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentResult";
 import {
@@ -27,13 +26,11 @@ type JobQuizArticle =
     | { type: "unavailable" }
     | { type: "error"; errorType: SharedContentErrorType };
 type StartPageLoadResult =
-    | { type: "not-found" }
     | { type: "source-error"; errorType: SharedContentErrorType }
     | { type: "module-error"; errorType: SharedContentErrorType }
     | { type: "success"; module: OnboardingModule };
 
 type ResultsPageLoadResult =
-    | { type: "not-found" }
     | { type: "source-error"; errorType: SharedContentErrorType }
     | { type: "module-error"; errorType: SharedContentErrorType }
     | { type: "invalid-selection"; reason: SelectionParamsErrorReason }
@@ -72,25 +69,19 @@ function hasSelectionParams(query: URLSearchParams): boolean {
     return [...query.keys()].some((key) => selectionParamNames.has(key));
 }
 
-type SourceUnavailable = { type: "not-found" } | { type: "source-error"; errorType: SharedContentErrorType };
+type SourceUnavailable = { type: "source-error"; errorType: SharedContentErrorType };
 
-type SourceUnavailableWithBackHref =
-    | { type: "not-found" }
-    | { type: "source-error"; errorType: SharedContentErrorType; backHref: string };
+type SourceUnavailableWithBackHref = { type: "source-error"; errorType: SharedContentErrorType; backHref: string };
 
-function withEnabledSource<T>(load: (source: SharedContentSource) => Promise<T>): Promise<T | SourceUnavailable>;
-function withEnabledSource<T>(
+function withSource<T>(load: (source: SharedContentSource) => Promise<T>): Promise<T | SourceUnavailable>;
+function withSource<T>(
     load: (source: SharedContentSource) => Promise<T>,
     sourceErrorBackHref: string,
 ): Promise<T | SourceUnavailableWithBackHref>;
-async function withEnabledSource<T>(
+async function withSource<T>(
     load: (source: SharedContentSource) => Promise<T>,
     sourceErrorBackHref?: string,
 ): Promise<T | SourceUnavailable | SourceUnavailableWithBackHref> {
-    if (!isOnboardingEnabled()) {
-        return { type: "not-found" };
-    }
-
     const source = getSharedContentSource();
     if (!source.ok) {
         return sourceErrorBackHref === undefined
@@ -112,7 +103,7 @@ export async function loadArticlePage({
         return { type: "not-found" };
     }
 
-    return withEnabledSource(async (source) => {
+    return withSource(async (source) => {
         let backHref = START_PATH;
         if (hasSelectionParams(query)) {
             const moduleResult = await source.getOnboardingModule();
@@ -164,7 +155,7 @@ export async function loadArticlePage({
 }
 
 export async function loadStartPage(): Promise<StartPageLoadResult> {
-    return withEnabledSource(async (source) => {
+    return withSource(async (source) => {
         const moduleResult = await source.getOnboardingModule();
         return moduleResult.ok
             ? { type: "success" as const, module: moduleResult.data }
@@ -173,7 +164,7 @@ export async function loadStartPage(): Promise<StartPageLoadResult> {
 }
 
 export async function loadResultsPage(query: URLSearchParams): Promise<ResultsPageLoadResult> {
-    return withEnabledSource(async (source) => {
+    return withSource(async (source) => {
         const moduleResult = await source.getOnboardingModule();
         if (!moduleResult.ok) {
             return { type: "module-error" as const, errorType: moduleResult.error.type };

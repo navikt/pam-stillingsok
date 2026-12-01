@@ -371,6 +371,7 @@ export function createSharedContentClient(
             }
         }
 
+        // Drupal kan telle ressurser som filtreres bort av tilgangskontrollen.
         if (expectedCount !== undefined && expectedCount !== data.length) {
             appLogger.warn("Shared Content-samlingen har et avvik mellom meta.count og antall mottatte artikler", {
                 expectedCount,

@@ -20,7 +20,11 @@ const createSitemapIndexXml = (entries: readonly string[]): string => {
     );
 };
 
-const SITEMAP_INDEX_XML: string = createSitemapIndexXml(["/sitemaps/innhold/sitemap.xml", "/stillinger/sitemap.xml"]);
+const SITEMAP_INDEX_XML: string = createSitemapIndexXml([
+    "/sitemaps/innhold/sitemap.xml",
+    "/sitemaps/enklere-vei-til-jobb/sitemap.xml",
+    "/stillinger/sitemap.xml",
+]);
 
 export function GET(): NextResponse {
     return new NextResponse(SITEMAP_INDEX_XML, {

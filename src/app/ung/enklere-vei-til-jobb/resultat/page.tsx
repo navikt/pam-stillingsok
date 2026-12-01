@@ -2,7 +2,6 @@ import ungFemPaaGata from "@images/ung-fem-paa-gata.jpg";
 import { BodyLong, Heading, VStack } from "@navikt/ds-react";
 import { PageBlock } from "@navikt/ds-react/Page";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import ImageLinkCard from "@/app/_common/components/ImageLinkCard";
 import { NextButtonLink } from "@/app/_common/components/NextButtonLink/NextButtonLink";
 import { appLogger } from "@/app/_common/logging/appLogger";
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
     description: "Er du ung og skal søke jobb? Her kan du få hjelp til jobbsøkerprosessen.",
     robots: {
         index: false,
-        follow: false,
+        follow: true,
     },
 };
 
@@ -29,10 +28,6 @@ type ResultPageProps = Readonly<{
 
 export default async function Page({ searchParams }: ResultPageProps) {
     const page = await loadResultsPage(toUrlSearchParams(await searchParams));
-    if (page.type === "not-found") {
-        notFound();
-    }
-
     if (page.type === "source-error") {
         appLogger.error("Shared Content-kilden er ikke konfigurert", { errorType: page.errorType });
         return <ResultPageError />;

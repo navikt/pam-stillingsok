@@ -9,6 +9,7 @@ import { AkselNextLink } from "@/app/_common/components/AkselNextLink";
 import { appLogger } from "@/app/_common/logging/appLogger";
 import { type PageSearchParams, toUrlSearchParams } from "@/app/_common/searchParams/searchParams";
 import { trackingEvent } from "@/app/_common/umami/trackingEvent";
+import { ARTICLE_PATH } from "@/features/ung/enklere-vei-til-jobb/domain/selectionParams";
 import { loadArticlePage } from "@/features/ung/enklere-vei-til-jobb/server/onboardingPageLoaders.server";
 import { ArticleContent } from "@/features/ung/enklere-vei-til-jobb/ui/ArticleContent";
 import { ArticleEngagementTracker } from "@/features/ung/enklere-vei-til-jobb/ui/ArticleEngagementTracker";
@@ -39,9 +40,13 @@ export async function generateMetadata(props: ArticlePageProps): Promise<Metadat
 
     return {
         title: result.type === "success" ? result.article.title : "Artikkel",
+        ...(result.type === "success" && {
+            description: result.article.intro,
+            alternates: { canonical: `${ARTICLE_PATH}/${result.article.id}` },
+        }),
         robots: {
-            index: false,
-            follow: false,
+            index: result.type === "success",
+            follow: true,
         },
     };
 }

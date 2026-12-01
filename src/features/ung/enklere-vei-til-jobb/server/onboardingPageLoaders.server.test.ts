@@ -6,7 +6,6 @@ import { mockSharedContentSource } from "@/features/ung/enklere-vei-til-jobb/ser
 import {
     ABOUT_SERVICE_ARTICLE_ID,
     getJobQuizArticleId,
-    isOnboardingEnabled,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
 import {
     loadArticlePage,
@@ -22,7 +21,6 @@ import {
 vi.mock("@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server", async (importOriginal) => ({
     ...(await importOriginal<typeof import("@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server")>()),
     getJobQuizArticleId: vi.fn(),
-    isOnboardingEnabled: vi.fn(),
 }));
 
 vi.mock("@/features/ung/enklere-vei-til-jobb/server/sharedContentSource.server", () => ({
@@ -116,7 +114,6 @@ function useSource(source: SharedContentSource): void {
 }
 
 function useSourceResult(result: SharedContentResult<SharedContentSource>): void {
-    vi.mocked(isOnboardingEnabled).mockReturnValue(true);
     vi.mocked(getSharedContentSource).mockReturnValue(result);
 }
 
@@ -138,18 +135,7 @@ describe("onboarding page loaders", () => {
     });
 
     describe("loadArticlePage", () => {
-        it("returns not-found when onboarding is disabled", async () => {
-            vi.mocked(isOnboardingEnabled).mockReturnValue(false);
-
-            await expect(loadArticlePage({ id: articleFixture.id, query: new URLSearchParams() })).resolves.toEqual({
-                type: "not-found",
-            });
-            expect(getSharedContentSource).not.toHaveBeenCalled();
-        });
-
         it("returns not-found for an invalid UUID", async () => {
-            vi.mocked(isOnboardingEnabled).mockReturnValue(true);
-
             await expect(loadArticlePage({ id: "not-a-uuid", query: new URLSearchParams() })).resolves.toEqual({
                 type: "not-found",
             });
@@ -326,13 +312,6 @@ describe("onboarding page loaders", () => {
     });
 
     describe("loadStartPage", () => {
-        it("returns not-found when onboarding is disabled", async () => {
-            vi.mocked(isOnboardingEnabled).mockReturnValue(false);
-
-            await expect(loadStartPage()).resolves.toEqual({ type: "not-found" });
-            expect(getSharedContentSource).not.toHaveBeenCalled();
-        });
-
         it("returns a source error with its error type", async () => {
             useSourceResult({
                 ok: false,
@@ -404,13 +383,6 @@ describe("onboarding page loaders", () => {
                 });
             },
         );
-
-        it("returns not-found when onboarding is disabled", async () => {
-            vi.mocked(isOnboardingEnabled).mockReturnValue(false);
-
-            await expect(loadResultsPage(new URLSearchParams())).resolves.toEqual({ type: "not-found" });
-            expect(getSharedContentSource).not.toHaveBeenCalled();
-        });
 
         it("returns a source error", async () => {
             useSourceResult({
