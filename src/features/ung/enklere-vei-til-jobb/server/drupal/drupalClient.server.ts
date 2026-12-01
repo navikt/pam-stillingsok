@@ -378,7 +378,14 @@ export function createSharedContentClient(
             });
         }
 
-        return { ok: true, data: { data, included: [...included.values()] } };
+        return {
+            ok: true,
+            data: {
+                data,
+                included: [...included.values()],
+                ...(expectedCount === undefined ? {} : { meta: { count: expectedCount } }),
+            },
+        };
     }
 
     // Følger bare kontrollerte neste-lenker, med grenser for antall sider og ressurser. Henter

@@ -8,6 +8,7 @@ Dette dokumentet samler kodekart, beslutninger, Shared Content-kontrakter og gje
 Dev bruker Shared Content i staging, og prod bruker produksjons-API-et. Rutene er alltid aktive.
 Startsiden og artiklene kan indekseres. Filtrerte resultater har `noindex, follow`, og artiklene
 har canonical uten veiviservalg. Et eget sitemap henter artikkeladressene fra Shared Content.
+Sitemapet feiler ved API-feil eller avvik i `meta.count`, slik at en ufullstendig liste ikke publiseres.
 Inngangen fra `/ung` håndteres separat.
 
 Løsningen består av:

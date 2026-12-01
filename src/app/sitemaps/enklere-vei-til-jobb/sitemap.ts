@@ -18,6 +18,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!collection.ok) {
         throw new Error(`Kunne ikke hente Shared Content-sitemap: ${collection.error.type}`);
     }
+    const expectedCount = collection.data.meta?.count;
+    if (expectedCount !== undefined && expectedCount !== collection.data.data.length) {
+        throw new Error("Shared Content-sitemap mangler en komplett artikkelsamling");
+    }
 
     const articles = articleIdsSchema.safeParse(collection.data.data);
     if (!articles.success) {

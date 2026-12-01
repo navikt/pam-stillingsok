@@ -1,16 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { appLogger } from "@/app/_common/logging/appLogger";
 import sitemap from "./sitemap";
 
 const API_URL = "https://cms.karriereveiledning.no";
 const FIRST_ID = "11111111-1111-4111-8111-111111111111";
 const SECOND_ID = "22222222-2222-4222-8222-222222222222";
 
-function collectionResponse(ids: readonly string[], next?: string): Response {
+function collectionResponse(ids: readonly string[], next?: string, count?: number): Response {
     return new Response(
         JSON.stringify({
             data: ids.map((id) => ({ type: "node--shared_content", id, attributes: {} })),
             included: [],
             ...(next && { links: { next: { href: next } } }),
+            ...(count === undefined ? {} : { meta: { count } }),
         }),
         { headers: { "content-type": "application/vnd.api+json" } },
     );
@@ -25,6 +27,7 @@ describe("Shared Content-sitemap", () => {
     afterEach(() => {
         vi.unstubAllEnvs();
         vi.unstubAllGlobals();
+        vi.restoreAllMocks();
     });
 
     it("lister startsiden og alle artikkelsider uten veiviservalg på tvers av API-sider", async () => {
@@ -33,7 +36,7 @@ describe("Shared Content-sitemap", () => {
             vi
                 .fn<typeof fetch>()
                 .mockResolvedValueOnce(
-                    collectionResponse([FIRST_ID], `${API_URL}/jsonapi/node/shared_content?page[offset]=1`),
+                    collectionResponse([FIRST_ID], `${API_URL}/jsonapi/node/shared_content?page[offset]=1`, 2),
                 )
                 .mockResolvedValueOnce(collectionResponse([SECOND_ID])),
         );
@@ -49,5 +52,12 @@ describe("Shared Content-sitemap", () => {
         vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 503 })));
 
         await expect(sitemap()).rejects.toThrow("Kunne ikke hente Shared Content-sitemap");
+    });
+
+    it("avviser et sitemap når API-et oppgir flere artikler enn det returnerer", async () => {
+        vi.spyOn(appLogger, "warn").mockImplementation(() => {});
+        vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(collectionResponse([FIRST_ID], undefined, 4)));
+
+        await expect(sitemap()).rejects.toThrow("Shared Content-sitemap mangler en komplett artikkelsamling");
     });
 });
