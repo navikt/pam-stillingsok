@@ -87,7 +87,7 @@ export function OnboardingWizard({ module }: OnboardingWizardProps) {
                     location: "veiviser",
                     questionId: question.id,
                     optionId: option.id,
-                    selected: isSelected,
+                    selected: isSelected ? "ja" : "nei",
                     dimension: question.dimension,
                     stepId: activeStep.id,
                 });
