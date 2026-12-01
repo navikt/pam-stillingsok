@@ -1,18 +1,8 @@
 "use client";
 
-import {
-    BodyLong,
-    Box,
-    Button,
-    Checkbox,
-    CheckboxGroup,
-    FormProgress,
-    Heading,
-    HStack,
-    Radio,
-    RadioGroup,
-    VStack,
-} from "@navikt/ds-react";
+import { BodyLong, Box, Button, FormProgress, Heading, HGrid, Link, VStack } from "@navikt/ds-react";
+import { CheckboxCard, CheckboxCardGroup, RadioCard, RadioCardGroup } from "@navikt/ds-react/PREVIEW";
+import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { type Ref, useEffect, useRef, useState } from "react";
 import { track } from "@/app/_common/umami";
@@ -155,7 +145,7 @@ export function OnboardingWizard({ module }: OnboardingWizardProps) {
         goToResults(toSelection(module, answersByQuestion));
     }
 
-    function skipOnboarding() {
+    function trackSkip() {
         track("Klikk - Enklere vei til jobb", {
             action: "hopp-over-veiviser",
             location: "veiviser",
@@ -163,7 +153,6 @@ export function OnboardingWizard({ module }: OnboardingWizardProps) {
             elementLabel: "Hopp over",
             stepId: activeStep.id,
         });
-        goToResults(defaultSelection(module));
     }
 
     return (
@@ -203,8 +192,8 @@ export function OnboardingWizard({ module }: OnboardingWizardProps) {
                 </VStack>
             </Box>
 
-            <VStack gap="space-16">
-                <HStack gap="space-16" wrap>
+            <VStack gap="space-40">
+                <HGrid gap="space-16" columns={{ xs: activeStepIndex > 0 ? 2 : 1, sm: "repeat(2, max-content)" }}>
                     {activeStepIndex > 0 && (
                         <Button
                             type="button"
@@ -232,11 +221,11 @@ export function OnboardingWizard({ module }: OnboardingWizardProps) {
                             Neste
                         </Button>
                     )}
-                </HStack>
+                </HGrid>
                 <div>
-                    <Button type="button" variant="tertiary" onClick={skipOnboarding}>
+                    <Link as={NextLink} href={buildResultHref(defaultSelection(module), module)} onClick={trackSkip}>
                         Hopp over
-                    </Button>
+                    </Link>
                 </div>
             </VStack>
         </VStack>
@@ -256,23 +245,23 @@ function QuestionField({ question, selectedOptionIds, isInvalid, onChange, ref }
 
     if (question.controlType === "radios") {
         return (
-            <RadioGroup
+            <RadioCardGroup
                 legend={question.title}
                 description={question.description}
                 value={selectedOptionIds[0] ?? ""}
                 onChange={(optionId: string) => onChange([optionId])}
             >
                 {question.options.map((option) => (
-                    <Radio key={option.id} value={option.id} description={option.description}>
+                    <RadioCard key={option.id} value={option.id} description={option.description}>
                         {option.label}
-                    </Radio>
+                    </RadioCard>
                 ))}
-            </RadioGroup>
+            </RadioCardGroup>
         );
     }
 
     return (
-        <CheckboxGroup
+        <CheckboxCardGroup
             ref={ref}
             legend={question.title}
             description={question.description}
@@ -281,10 +270,10 @@ function QuestionField({ question, selectedOptionIds, isInvalid, onChange, ref }
             onChange={(optionIds: string[]) => onChange(optionIds)}
         >
             {question.options.map((option) => (
-                <Checkbox key={option.id} value={option.id} description={option.description}>
+                <CheckboxCard key={option.id} value={option.id} description={option.description}>
                     {option.label}
-                </Checkbox>
+                </CheckboxCard>
             ))}
-        </CheckboxGroup>
+        </CheckboxCardGroup>
     );
 }

@@ -67,3 +67,11 @@ export const onboardingDefinition: OnboardingDefinition = {
         },
     ],
 };
+
+const selectionParamNames = new Set(
+    onboardingDefinition.steps.flatMap((step) => step.questions.map((question) => question.id)),
+);
+
+export function hasSelectionParams(query: URLSearchParams): boolean {
+    return [...query.keys()].some((key) => selectionParamNames.has(key));
+}

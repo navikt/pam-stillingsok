@@ -11,6 +11,7 @@ import {
     loadArticlePage,
     loadResultsPage,
     loadStartPage,
+    type ResultsContentLoadResult,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingPageLoaders.server";
 import type { SharedContentResult } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentResult";
 import {
@@ -367,6 +368,10 @@ describe("onboarding page loaders", () => {
 
                 await expect(loadResultsPage(new URLSearchParams())).resolves.toMatchObject({
                     type: "success",
+                    aboutServiceHref: expect.stringContaining(ABOUT_SERVICE_ARTICLE_ID),
+                });
+                await expect(loadResultsContent(new URLSearchParams())).resolves.toMatchObject({
+                    type: "success",
                     result: {
                         sections:
                             remainingIds.length > 0
@@ -379,7 +384,6 @@ describe("onboarding page loaders", () => {
                                 : [],
                     },
                     jobQuizArticle: { type: "available", href: expect.stringContaining(quizId) },
-                    aboutServiceHref: expect.stringContaining(ABOUT_SERVICE_ARTICLE_ID),
                 });
             },
         );
@@ -413,19 +417,24 @@ describe("onboarding page loaders", () => {
             const { source, getOnboardingModule, getResults } = createSource();
             useSource(source);
 
-            await expect(loadResultsPage(new URLSearchParams())).resolves.toEqual({
+            const page = await loadResultsPage(new URLSearchParams());
+            expect(page).toEqual({
                 type: "success",
                 module: moduleFixture,
                 selection: {
                     age: { dimension: "age", optionIds: ["11111111-1111-4111-8111-111111111111"] },
                 },
+                content: expect.any(Promise),
+                aboutServiceHref:
+                    "/ung/enklere-vei-til-jobb/3cae8466-c629-4d57-9b56-7addb82248f2?age=age%3A11111111-1111-4111-8111-111111111111",
+            });
+            await expect(page.type === "success" ? page.content : undefined).resolves.toEqual({
+                type: "success",
                 result: resultFixture,
                 jobQuizArticle: {
                     type: "available",
                     href: "/ung/enklere-vei-til-jobb/e8cbb6a9-8db5-487b-8738-02245a1e9a30?age=age%3A11111111-1111-4111-8111-111111111111",
                 },
-                aboutServiceHref:
-                    "/ung/enklere-vei-til-jobb/3cae8466-c629-4d57-9b56-7addb82248f2?age=age%3A11111111-1111-4111-8111-111111111111",
             });
             expect(getSharedContentSource).toHaveBeenCalledTimes(1);
             expect(getOnboardingModule).toHaveBeenCalledTimes(1);
@@ -460,9 +469,9 @@ describe("onboarding page loaders", () => {
             query.append("experience", "experience:33333333-3333-4333-8333-333333333333");
             query.append("experience", "experience:44444444-4444-4444-8444-444444444444");
 
-            await expect(loadResultsPage(query)).resolves.toMatchObject({
+            await expect(loadResultsPage(query)).resolves.toMatchObject({ type: "success", selection });
+            await expect(loadResultsContent(query)).resolves.toMatchObject({
                 type: "success",
-                selection,
                 jobQuizArticle: {
                     type: "available",
                     href: "/ung/enklere-vei-til-jobb/e8cbb6a9-8db5-487b-8738-02245a1e9a30?age=age%3A22222222-2222-4222-8222-222222222222&experience=experience%3A33333333-3333-4333-8333-333333333333&experience=experience%3A44444444-4444-4444-8444-444444444444",
@@ -478,7 +487,7 @@ describe("onboarding page loaders", () => {
             });
             useSource(source);
 
-            await expect(loadResultsPage(new URLSearchParams())).resolves.toMatchObject({
+            await expect(loadResultsContent(new URLSearchParams())).resolves.toMatchObject({
                 type: "success",
                 jobQuizArticle: { type: "unavailable" },
             });
@@ -489,7 +498,7 @@ describe("onboarding page loaders", () => {
             const { source, isArticlePublished } = createSource();
             useSource(source);
 
-            await expect(loadResultsPage(new URLSearchParams())).resolves.toMatchObject({
+            await expect(loadResultsContent(new URLSearchParams())).resolves.toMatchObject({
                 type: "success",
                 jobQuizArticle: { type: "unavailable" },
             });
@@ -504,7 +513,7 @@ describe("onboarding page loaders", () => {
             const { source, isArticlePublished } = createSource();
             useSource(source);
 
-            await expect(loadResultsPage(new URLSearchParams())).resolves.toMatchObject({
+            await expect(loadResultsContent(new URLSearchParams())).resolves.toMatchObject({
                 type: "success",
                 jobQuizArticle: { type: "error", errorType: "configuration" },
             });
@@ -518,7 +527,7 @@ describe("onboarding page loaders", () => {
             });
             useSource(source);
 
-            await expect(loadResultsPage(new URLSearchParams())).resolves.toMatchObject({
+            await expect(loadResultsContent(new URLSearchParams())).resolves.toMatchObject({
                 type: "success",
                 jobQuizArticle: { type: "error", errorType: "network" },
             });
@@ -540,13 +549,21 @@ describe("onboarding page loaders", () => {
             });
             useSource(source);
 
-            await expect(loadResultsPage(new URLSearchParams())).resolves.toEqual({
+            await expect(loadResultsContent(new URLSearchParams())).resolves.toEqual({
                 type: "results-error",
                 errorType: "network",
             });
         });
     });
 });
+
+async function loadResultsContent(query: URLSearchParams): Promise<ResultsContentLoadResult> {
+    const page = await loadResultsPage(query);
+    if (page.type !== "success") {
+        throw new Error(`Expected a successful results page, got ${page.type}`);
+    }
+    return page.content;
+}
 
 function moduleSuccess(): SharedContentResult<OnboardingModule> {
     return { ok: true, data: moduleFixture };

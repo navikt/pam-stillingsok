@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { generateMetadata as startMetadata } from "./(start)/page";
 import { generateMetadata as articleMetadata } from "./[id]/page";
-import { generateMetadata as startMetadata } from "./page";
 
 const ARTICLE_ID = "55555555-5555-4555-8555-555555555555";
 
