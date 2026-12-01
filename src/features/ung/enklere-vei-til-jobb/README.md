@@ -5,7 +5,7 @@ Dette dokumentet samler kodekart, beslutninger, Shared Content-kontrakter og gje
 
 ## Status
 
-Dev bruker Shared Content i staging, og prod bruker produksjons-API-et. Rutene er alltid aktive.
+Dev og prod leser Shared Content fra produksjons-API-et. Rutene er alltid aktive.
 Startsiden og artiklene kan indekseres. Filtrerte resultater har `noindex, follow`, og artiklene
 har canonical uten veiviservalg. Et eget sitemap henter artikkeladressene fra Shared Content.
 Sitemapet feiler ved API-feil eller avvik i `meta.count`, slik at en ufullstendig liste ikke publiseres.
@@ -257,10 +257,13 @@ revalideres hver time.
 | `JOB_QUIZ_ARTICLE_ID` | Valgfri UUID til jobbquiz-artikkelen |
 | `SHARED_CONTENT_TIMEOUT_MS` | Valgfri timeout, maksimalt 30 sekunder |
 
-Dev bruker live-kilden mot staging. Prod er konfigurert i `.nais/prod.yml` med live-kilden,
-`https://cms.karriereveiledning.no/`, mål-parent-UUID-en, jobbquiz-artikkelens UUID og prod-hosten
-i `shared_content_hosts`. Funksjonen har ikke featureflagg. Ved behov for rollback brukes en
-tidligere release.
+Dev og prod er konfigurert i `.nais/dev.yml` og `.nais/prod.yml` med live-kilden,
+`https://cms.karriereveiledning.no/`, mål-parent-UUID-en, jobbquiz-artikkelens UUID og prod-hostene
+i `shared_content_hosts`. Dev bruker produksjonsinnhold fordi staging ikke vedlikeholdes i takt
+med prod. Klienten gjør bare GET-kall. Dev-secreten må derfor også ha en API-nøkkel som gir
+tilgang til produksjons-API-et.
+
+Funksjonen har ikke featureflagg. Ved behov for rollback brukes en tidligere release.
 
 Secreten må finnes i `prod-gcp` for `teampam` og inneholde nøkkelen
 `SHARED_CONTENT_API_KEY`. Nais injiserer secreten `enklere-vei-til-jobb`; secret-navnet alene
@@ -277,7 +280,7 @@ pnpm dev
 
 Åpne `http://localhost:3003/ung/enklere-vei-til-jobb`.
 
-For å bruke staging setter du `SHARED_CONTENT_SOURCE=live` og de nødvendige
+For å bruke Shared Content setter du `SHARED_CONTENT_SOURCE=live` og de nødvendige
 `SHARED_CONTENT_*`-variablene i miljøet før appen startes.
 
 ## Kontroller Shared Content med probe-scriptet
@@ -341,7 +344,7 @@ termnavn, UUID og vekt fordi dette er data utvikleren skal kontrollere.
 
 Scriptet bruker produksjonskoden for transport, paginering, Zod-validering og filterbygging. Det
 oppdager derfor kontraktbrudd som en separat `curl`-kommando kan overse. Ulempen er at kjøringen
-gjør flere ekte API-kall og er avhengig av staging-data.
+gjør flere ekte API-kall mot det valgte miljøet.
 
 Exit-kode `0` betyr at alle aktiverte kontroller passerte. Exit-kode `1` betyr manglende eller
 ugyldig konfigurasjon, transportfeil, kontraktfeil eller at en kontroll ikke kunne fullføres.
