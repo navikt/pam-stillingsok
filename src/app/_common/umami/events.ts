@@ -42,12 +42,12 @@ export type Events = {
         location: "veiviser" | "resultatfilter" | "artikkelquiz" | "jobbquiz";
         questionId: string;
         optionId: string;
-        selected: boolean;
+        selected: "ja" | "nei";
         dimension?: "age" | "experience" | "audiences";
         stepId?: string;
         sectionId?: string;
         quizId?: string;
-        isCorrect?: boolean;
+        isCorrect?: "ja" | "nei";
     };
     "Fullført - Enklere vei til jobb-quiz": {
         quizType: "artikkelquiz" | "jobbquiz";
@@ -58,7 +58,7 @@ export type Events = {
     "Tid - Enklere vei til jobb-artikkel": {
         articleId: string;
         entryPoint: "resultater" | "direkte";
-        hasQuiz: boolean;
+        hasQuiz: "ja" | "nei";
         tidTotalMs: number;
         tidAktivMs: number;
     };

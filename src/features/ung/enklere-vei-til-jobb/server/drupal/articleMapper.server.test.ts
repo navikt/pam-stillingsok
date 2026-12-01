@@ -142,7 +142,7 @@ describe("mapArticleCollection", () => {
         expect(result.data[0]).toMatchObject({
             id: ON_ITS_OWN_ID,
             title: "Tittel",
-            href: `/ung/enklere-vei-til-jobb/artikkel/${ON_ITS_OWN_ID}?`,
+            href: `/ung/enklere-vei-til-jobb/${ON_ITS_OWN_ID}?`,
         });
         expect(result.data[0]).not.toHaveProperty("metadata");
         expect(result.data[0]?.description).not.toMatch(/<|&nbsp;/);
@@ -165,7 +165,7 @@ describe("mapArticleCollection", () => {
         expect(result.data).toHaveLength(1);
         const article = result.data.find((item) => item.id === ON_ITS_OWN_ID);
         expect(article?.href).toBe(
-            `/ung/enklere-vei-til-jobb/artikkel/${ON_ITS_OWN_ID}?age=age%3Aage-18-or-older&goals=audiences%3Agoal-find-job`,
+            `/ung/enklere-vei-til-jobb/${ON_ITS_OWN_ID}?age=age%3Aage-18-or-older&goals=audiences%3Agoal-find-job`,
         );
     });
 

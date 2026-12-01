@@ -16,7 +16,7 @@ export function ArticleEngagementTracker({ articleId, entryPoint, hasQuiz }: Art
         getPayload: ({ tidTotalMs, tidAktivMs }) => ({
             articleId,
             entryPoint,
-            hasQuiz,
+            hasQuiz: hasQuiz ? ("ja" as const) : ("nei" as const),
             tidTotalMs,
             tidAktivMs,
         }),

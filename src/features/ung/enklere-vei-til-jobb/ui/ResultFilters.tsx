@@ -60,7 +60,7 @@ export function ResultFilters({ module, selection }: ResultFiltersProps) {
                     location: "resultatfilter",
                     questionId: question.id,
                     optionId: option.id,
-                    selected: isSelected,
+                    selected: isSelected ? "ja" : "nei",
                     dimension: question.dimension,
                 });
             }
