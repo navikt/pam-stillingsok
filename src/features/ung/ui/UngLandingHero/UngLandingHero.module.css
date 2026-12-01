@@ -91,9 +91,7 @@
     color: var(--ung-text-strong);
     transform-origin: 72% 80%;
     scale: var(--figure-scale, 1);
-    animation:
-        land 0.6s ease-out 3.3s both,
-        bob 3.6s ease-in-out 3.9s infinite;
+    animation: land 0.6s ease-out 3.3s both;
 }
 
 .legs {
@@ -105,13 +103,13 @@
 .arm-up {
     transform-box: fill-box;
     transform-origin: 40% 100%;
-    animation: wave 5s ease-in-out 3.8s infinite;
+    animation: wave 5s ease-in-out infinite paused;
 }
 
 .eyes {
     transform-box: fill-box;
     transform-origin: center;
-    animation: blink 4.5s ease-in-out 4.4s infinite;
+    animation: blink 4.5s ease-in-out infinite paused;
 }
 
 .pupils {
@@ -123,8 +121,10 @@
     transform: translate(-2.5px, 2.5px);
 }
 
+/* WCAG 2.2.2: automatisk bevegelse stopper når figuren har landet; resten spilles bare ved hover */
 .tickle {
     position: relative;
+    animation: bob 3.6s ease-in-out infinite paused;
     cursor: pointer;
     transform-origin: 72% 80%;
     user-select: none;
@@ -152,6 +152,12 @@
 .giggle + .giggle {
     top: 12%;
     left: 18%;
+}
+
+.tickle:hover,
+.tickle:hover .arm-up,
+.tickle:hover .eyes {
+    animation-play-state: running;
 }
 
 .tickle[data-laughing] {
@@ -227,6 +233,7 @@
     .road-reveal,
     .rider,
     .figure,
+    .tickle,
     .legs,
     .arm-up,
     .eyes {

@@ -12,7 +12,11 @@ export function TickleFigure() {
         <div
             className={styles.tickle}
             data-laughing={laughing || undefined}
-            onPointerDown={() => setLaughing(true)}
+            onPointerDown={() => {
+                if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    setLaughing(true);
+                }
+            }}
             onAnimationEnd={(event) => {
                 if (event.target === event.currentTarget) {
                     setLaughing(false);
