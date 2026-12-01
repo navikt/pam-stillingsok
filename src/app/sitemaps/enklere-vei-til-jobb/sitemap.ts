@@ -6,7 +6,9 @@ import { getSharedContentClient } from "@/features/ung/enklere-vei-til-jobb/serv
 export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://arbeidsplassen.nav.no";
-const articleIdsSchema = z.array(z.object({ type: z.literal("node--shared_content"), id: z.uuid() }));
+const articleIdsSchema = z
+    .array(z.object({ type: z.literal("node--shared_content"), id: z.uuid() }))
+    .refine((articles) => new Set(articles.map(({ id }) => id)).size === articles.length);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const client = getSharedContentClient();
@@ -18,14 +20,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!collection.ok) {
         throw new Error(`Kunne ikke hente Shared Content-sitemap: ${collection.error.type}`);
     }
-    const expectedCount = collection.data.meta?.count;
-    if (expectedCount !== undefined && expectedCount !== collection.data.data.length) {
-        throw new Error("Shared Content-sitemap mangler en komplett artikkelsamling");
-    }
-
     const articles = articleIdsSchema.safeParse(collection.data.data);
     if (!articles.success) {
-        throw new Error("Shared Content-sitemap inneholder ugyldige artikkel-ID-er");
+        throw new Error("Shared Content-sitemap inneholder ugyldige eller dupliserte artikkel-ID-er");
     }
 
     return [

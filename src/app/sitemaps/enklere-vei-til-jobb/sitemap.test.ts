@@ -54,10 +54,27 @@ describe("Shared Content-sitemap", () => {
         await expect(sitemap()).rejects.toThrow("Kunne ikke hente Shared Content-sitemap");
     });
 
-    it("avviser et sitemap når API-et oppgir flere artikler enn det returnerer", async () => {
+    it("lister tilgjengelige artikler selv om meta.count også teller utilgjengelig innhold", async () => {
         vi.spyOn(appLogger, "warn").mockImplementation(() => {});
         vi.stubGlobal("fetch", vi.fn<typeof fetch>().mockResolvedValue(collectionResponse([FIRST_ID], undefined, 4)));
 
-        await expect(sitemap()).rejects.toThrow("Shared Content-sitemap mangler en komplett artikkelsamling");
+        await expect(sitemap()).resolves.toEqual([
+            { url: "https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb" },
+            { url: `https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/artikkel/${FIRST_ID}` },
+        ]);
+    });
+
+    it("avviser overlappende API-sider selv om radantallet stemmer med meta.count", async () => {
+        vi.stubGlobal(
+            "fetch",
+            vi
+                .fn<typeof fetch>()
+                .mockResolvedValueOnce(
+                    collectionResponse([FIRST_ID], `${API_URL}/jsonapi/node/shared_content?page[offset]=1`, 2),
+                )
+                .mockResolvedValueOnce(collectionResponse([FIRST_ID])),
+        );
+
+        await expect(sitemap()).rejects.toThrow("dupliserte artikkel-ID-er");
     });
 });

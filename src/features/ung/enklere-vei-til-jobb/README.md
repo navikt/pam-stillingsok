@@ -8,7 +8,7 @@ Dette dokumentet samler kodekart, beslutninger, Shared Content-kontrakter og gje
 Dev og prod leser Shared Content fra produksjons-API-et. Rutene er alltid aktive.
 Startsiden og artiklene kan indekseres. Filtrerte resultater har `noindex, follow`, og artiklene
 har canonical uten veiviservalg. Et eget sitemap henter artikkeladressene fra Shared Content.
-Sitemapet feiler ved API-feil eller avvik i `meta.count`, slik at en ufullstendig liste ikke publiseres.
+Sitemapet følger API-ets paginering og feiler ved API-feil eller dupliserte artikkel-ID-er.
 Inngangen fra `/ung` håndteres separat.
 
 Løsningen består av:
@@ -118,6 +118,8 @@ tilgangskontroll. API-nøkkelen og `field_sc_available_to` bestemmer hvilket inn
   `fields[taxonomy_term--situations]=name,weight`.
 - Samlingen hentes med maks 50 ressurser per side og kontrollerte `links.next`-lenker.
 - `meta.count` sammenlignes med antall hentede artikler. Avvik logges, men vises ikke i UI-et.
+  Telleren kan inkludere innhold som tilgangskontrollen fjerner fra svaret, og brukes derfor ikke
+  som fullstendighetskrav i sitemapet. Se [Drupals pagineringsregler](https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/pagination).
 - Teaserbilde foretrekkes. SEO-bilde brukes som reserve.
 - En artikkel åpnes på `/ung/enklere-vei-til-jobb/artikkel/[id]`.
 - Ukjente Paragraph-typer hoppes over med en strukturert advarsel. Kjente typer med ugyldig
