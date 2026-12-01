@@ -18,10 +18,10 @@ export type OnboardingDefinition = Omit<OnboardingModule, "steps"> &
 
 export const onboardingDefinition: OnboardingDefinition = {
     id: "enklere-vei-til-jobb",
-    title: "Hva passer best for deg akkurat nå?",
-    intro: "Velg det som ligner mest på situasjonen din, så hjelper vi deg videre med relevante jobber, råd og tips.",
-    resultTitle: "Jobb for deg",
-    resultIntro: "Velg filter for å tilpasse innholdet til deg.",
+    title: "Hjelp til å søke jobb",
+    intro: "Er du ung og skal søke jobb? Her kan du få hjelp til jobbsøkerprosessen.",
+    resultTitle: "Hjelp til å søke jobb",
+    resultIntro: "Er du ung og skal søke jobb? Her kan du få hjelp til jobbsøkerprosessen.",
     steps: [
         {
             id: "age_step",
