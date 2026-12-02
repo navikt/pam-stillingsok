@@ -9,8 +9,8 @@ import styles from "./UngLandingHero.module.css";
 const ENKLERE_VEI_PATH = "/ung/enklere-vei-til-jobb";
 
 // Figuren kjører langs RIDE_PATH (speilet som offset-path i CSS) og stopper i endepunktet, der banen fortsetter.
-const RIDE_PATH = "M-700 300 C-400 300 -120 290 0 200 C120 110 260 60 480 60 C640 60 760 100 860 135";
-const ROAD_PATH = `${RIDE_PATH} C960 170 1040 340 1170 340 C1300 340 1330 200 1420 200 C1500 200 1550 240 1600 260 C1650 280 1800 300 2600 300`;
+const RIDE_PATH = "M-700 300 C-400 300 -120 290 0 200 C120 110 260 60 480 60 C640 60 770 85 860 135";
+const ROAD_PATH = `${RIDE_PATH} C950 185 1040 340 1170 340 C1300 340 1330 200 1420 200 C1500 200 1550 240 1600 260 C1650 280 1800 300 2600 300`;
 
 export function UngLandingHero() {
     const headingId = useId();
