@@ -18,7 +18,7 @@ export function UngLandingHero() {
 
     return (
         <section className={styles.hero} aria-labelledby={headingId}>
-            <PageBlock width="lg" gutters className={styles.content}>
+            <PageBlock width="2xl" gutters className={styles.content}>
                 <VStack gap="space-24" align="start" className={styles.text}>
                     <Box
                         background="raised"

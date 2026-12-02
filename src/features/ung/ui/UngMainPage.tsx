@@ -9,7 +9,7 @@ export default function UngMainPage() {
             <UngLandingHero />
 
             <Box asChild paddingBlock="space-0 space-64">
-                <PageBlock as="section" width="lg" gutters aria-labelledby="populaere-jobbsok">
+                <PageBlock as="section" width="2xl" gutters aria-labelledby="populaere-jobbsok">
                     <Heading id="populaere-jobbsok" level="2" size="large" spacing>
                         Populære jobbsøk
                     </Heading>

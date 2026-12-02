@@ -224,7 +224,8 @@
 
     .track-area {
         --track-scale: 1;
-        --land-x: calc(50% + 120px);
+        /* Følger venstrekanten til PageBlock 2xl (maks 1440px) så stigningen alltid går over tittelen */
+        --land-x: calc(max(0px, (100% - 1440px) / 2) + 648px);
         --land-y: 150px;
     }
 }
