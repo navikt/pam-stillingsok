@@ -25,59 +25,64 @@ function RegisterEmailForm({ onClose, onSuccess }: RegisterEmailFormProps) {
     }, []);
 
     function validateForm(): boolean {
-        let isValid = true;
+        const trimmedEmail = email.trim();
 
-        if (email && email.length > 0 && !isValidEmail(email)) {
-            isValid = false;
+        if (trimmedEmail.length === 0) {
+            setEmailValidationError("Du må skrive inn e-postadresse for å kunne få varsler på e-post");
+            emailRef?.current?.focus();
+            return false;
+        }
+
+        if (!isValidEmail(trimmedEmail)) {
             setEmailValidationError(
                 "E-postadressen er ugyldig. Den må minimum inneholde en «@» og et punktum. Den kan ikke inneholde noen mellomrom. For eksempel: navn.navnesen@gmail.com",
             );
-        } else if (email === undefined || email === null || email.trim().length === 0) {
-            isValid = false;
-            setEmailValidationError("Du må skrive inn e-postadresse for å kunne få varsler på e-post");
-        } else {
-            setEmailValidationError(undefined);
-        }
-        if (!isValid) {
             emailRef?.current?.focus();
+            return false;
         }
-        return isValid;
+
+        setEmailValidationError(undefined);
+        return true;
     }
 
     async function handleFormSubmit(e: FormEvent): Promise<void> {
         e.preventDefault();
 
-        if (validateForm()) {
-            setSaveStatus(FetchStatus.IS_FETCHING);
-            let isSuccess: boolean | undefined;
+        if (!validateForm()) {
+            return;
+        }
 
-            let result: { success: boolean; statusCode?: number; data?: AdUser } | undefined;
+        const trimmedEmail = email.trim();
+        setSaveStatus(FetchStatus.IS_FETCHING);
+        let isSuccess = false;
+        let result: { success: boolean; statusCode?: number; data?: AdUser } | undefined;
 
-            const brukerMedEpost = user ? { ...user, email } : undefined;
-            try {
-                result = await actions.updateUser(brukerMedEpost);
-                isSuccess = result.success;
-            } catch {
-                isSuccess = false;
-            }
+        const brukerMedEpost = user ? { ...user, email: trimmedEmail } : undefined;
+        try {
+            result = await actions.updateUser(brukerMedEpost);
+            isSuccess = Boolean(result?.success);
+        } catch {
+            isSuccess = false;
+        }
 
-            if (isSuccess && result?.data) {
-                setSaveStatus(FetchStatus.SUCCESS);
-                updateUser(result.data);
-                onSuccess();
-            } else {
-                setSaveStatus(FetchStatus.FAILURE);
-            }
+        if (isSuccess && result?.data) {
+            setSaveStatus(FetchStatus.SUCCESS);
+            updateUser(result.data);
+            onSuccess();
+        } else {
+            setSaveStatus(FetchStatus.FAILURE);
         }
     }
 
     function handleEmailChange(e: ChangeEvent<HTMLInputElement>): void {
         setEmail(e.target.value);
-        setEmailValidationError(undefined);
+        if (emailValidationError) {
+            setEmailValidationError(undefined);
+        }
     }
 
     return (
-        <form onSubmit={handleFormSubmit}>
+        <form onSubmit={handleFormSubmit} noValidate>
             <Modal.Body>
                 <div role="status">
                     <BodyLong weight="semibold">
@@ -87,6 +92,7 @@ function RegisterEmailForm({ onClose, onSuccess }: RegisterEmailFormProps) {
                 </div>
                 <TextField
                     type="email"
+                    inputMode="email"
                     label="Skriv inn e-postadressen din"
                     value={email || ""}
                     onChange={handleEmailChange}
