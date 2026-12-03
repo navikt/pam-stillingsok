@@ -1,17 +1,17 @@
 "use client";
 
-import { ArrowRightIcon } from "@navikt/aksel-icons";
-import { BodyLong, BodyShort, Box, Heading, HStack, Loader, Popover, VStack } from "@navikt/ds-react";
+import { BodyShort, Box, type BoxProps, Loader, Popover } from "@navikt/ds-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSkyra } from "@/app/_common/hooks/useSkyra";
 import styles from "./InlineSkyraFeedbackCard.module.css";
 
-export type InlineSkyraFeedbackCardProps = {
+export type InlineSkyraFeedbackCardProps = Pick<
+    BoxProps,
+    "padding" | "paddingInline" | "paddingBlock" | "borderRadius"
+> & {
     skyraSlug: string;
-    title: ReactNode;
-    description: string;
-    align?: "start" | "center";
+    children: ReactNode;
     backgroundColor?: string;
 };
 
@@ -19,10 +19,12 @@ const supportedBackgroundColors = new Set(["bg-brand-green-subtle", "bg-brand-bl
 
 export function InlineSkyraFeedbackCard({
     skyraSlug,
-    title,
-    description,
-    align = "start",
+    children,
     backgroundColor,
+    padding = "space-16",
+    paddingInline,
+    paddingBlock,
+    borderRadius = "8",
 }: InlineSkyraFeedbackCardProps) {
     const skyraSurveyRef = useRef<HTMLElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
@@ -49,7 +51,13 @@ export function InlineSkyraFeedbackCard({
 
     return (
         <>
-            <Box asChild padding="space-16" borderRadius="8">
+            <Box
+                asChild
+                padding={padding}
+                paddingInline={paddingInline}
+                paddingBlock={paddingBlock}
+                borderRadius={borderRadius}
+            >
                 <button
                     type="button"
                     ref={buttonRef}
@@ -57,28 +65,7 @@ export function InlineSkyraFeedbackCard({
                     aria-expanded={openState}
                     className={`${styles.card} ${cardBackgroundColor}`}
                 >
-                    {align === "center" ? (
-                        <VStack gap="space-2" align="center">
-                            <Heading size="small" as="span" align="center">
-                                {title}
-                            </Heading>
-                            <BodyLong as="span" align="center">
-                                {description}
-                            </BodyLong>
-                        </VStack>
-                    ) : (
-                        <HStack justify="space-between" gap="space-16" wrap={false}>
-                            <VStack gap="space-2" align="start">
-                                <Heading size="small" as="span" align="start">
-                                    {title}
-                                </Heading>
-                                <BodyLong as="span" align="start">
-                                    {description}
-                                </BodyLong>
-                            </VStack>
-                            <ArrowRightIcon aria-hidden="true" fontSize="1.5rem" className="flex-shrink-0" />
-                        </HStack>
-                    )}
+                    {children}
                 </button>
             </Box>
             {openState &&

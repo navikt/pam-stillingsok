@@ -10,12 +10,9 @@ function renderCard(backgroundColor?: string) {
     const backgroundProps = backgroundColor === undefined ? {} : { backgroundColor };
 
     return render(
-        <InlineSkyraFeedbackCard
-            skyraSlug="test-slug"
-            title="Skyra tilbakemelding"
-            description="Beskrivelse"
-            {...backgroundProps}
-        />,
+        <InlineSkyraFeedbackCard skyraSlug="test-slug" {...backgroundProps}>
+            Skyra tilbakemelding
+        </InlineSkyraFeedbackCard>,
     );
 }
 
