@@ -20,13 +20,7 @@ export function UngLandingHero() {
         <section className={styles.hero} aria-labelledby={headingId}>
             <PageBlock width="2xl" gutters className={styles.content}>
                 <VStack gap="space-24" align="start" className={styles.text}>
-                    <Box
-                        background="raised"
-                        borderRadius="full"
-                        paddingBlock="space-4"
-                        paddingInline="space-12"
-                        className={styles.pill}
-                    >
+                    <Box background="raised" borderRadius="full" paddingBlock="space-4" paddingInline="space-12">
                         <BodyShort size="small" weight="semibold">
                             For deg som er ung og vil jobbe
                         </BodyShort>
@@ -57,11 +51,11 @@ export function UngLandingHero() {
                 </VStack>
             </PageBlock>
 
-            <div className={styles["track-area"]} aria-hidden="true">
+            <div className={styles["track-area"]} aria-hidden>
                 <div className={styles.track}>
                     <svg
                         className={styles.road}
-                        aria-hidden="true"
+                        aria-hidden
                         width="1600"
                         height="400"
                         viewBox="0 0 1600 400"

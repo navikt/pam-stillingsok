@@ -116,7 +116,7 @@
     transition: transform 0.25s ease-out;
 }
 
-/* Figuren ser bort på «Kom i gang» når den er i fokus eller pekeren er over */
+/* Figuren ser bort på «Kom i gang»-knappen når den er i fokus eller pekeren er over. */
 .hero:has(.cta:hover, .cta:focus-visible) .pupils {
     transform: translate(-2.5px, 2.5px);
 }

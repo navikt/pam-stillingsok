@@ -11,6 +11,6 @@ declare module "react" {
          * Styler Aksel LinkCard
          * Oppdaterer tokens for bakgrunn, tekst og border-radius
          */
-        "data-ung-link-card"?: "blue" | "raised" | "bar" | "baz";
+        "data-ung-link-card"?: "blue" | "raised";
     }
 }
