@@ -12,6 +12,7 @@ import {
     loadResultsPage,
     type ResultsContentLoadResult,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingPageLoaders.server";
+import { EnklereVeiTilJobbFeedbackCard } from "@/features/ung/enklere-vei-til-jobb/ui/EnklereVeiTilJobbFeedback/EnklereVeiTilJobbFeedbackCard";
 import { OnboardingDataError } from "@/features/ung/enklere-vei-til-jobb/ui/OnboardingDataError";
 import { ResultContent } from "@/features/ung/enklere-vei-til-jobb/ui/ResultContent";
 import { ResultFilters } from "@/features/ung/enklere-vei-til-jobb/ui/ResultFilters";
@@ -64,6 +65,7 @@ export default async function Page({ searchParams }: ResultPageProps) {
                             <ResultPageContent content={page.content} />
                         </Suspense>
                     </ResultPendingContent>
+                    <EnklereVeiTilJobbFeedbackCard />
                     <ImageLinkCard
                         href={page.aboutServiceHref}
                         image={ungFemPaaGata}
