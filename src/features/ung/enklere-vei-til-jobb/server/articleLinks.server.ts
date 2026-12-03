@@ -76,6 +76,6 @@ function rewriteHref(href: string, buildHref: ArticleHrefBuilder): string {
     const url = new URL(href, "https://arbeidsplassen.nav.no");
     const articleId = ARTICLE_PATH_PATTERN.exec(url.pathname)?.[1];
     return url.protocol === "https:" && ARBEIDSPLASSEN_HOSTS.has(url.hostname) && articleId
-        ? buildHref(articleId)
+        ? `${buildHref(articleId)}${url.hash}`
         : href;
 }

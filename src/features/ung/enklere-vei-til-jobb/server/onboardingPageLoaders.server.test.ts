@@ -316,7 +316,7 @@ describe("onboarding page loaders", () => {
             const linkedId = "66666666-6666-4666-8666-666666666666";
             const html = sanitizeSharedContentHtml(
                 `<p><a href="https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/${linkedId}">prod</a>` +
-                    `<a href="/ung/enklere-vei-til-jobb/${linkedId}">relativ</a>` +
+                    `<a href="/ung/enklere-vei-til-jobb/${linkedId}#seksjon">relativ</a>` +
                     `<a href="https://www.nav.no/ung/enklere-vei-til-jobb/${linkedId}">ekstern</a>` +
                     `<a href="/ung/enklere-vei-til-jobb/resultat">resultat</a></p>`,
             );
@@ -349,7 +349,7 @@ describe("onboarding page loaders", () => {
 
             const expectedHtml =
                 `<p><a href="/ung/enklere-vei-til-jobb/${linkedId}?${query}">prod</a>` +
-                `<a href="/ung/enklere-vei-til-jobb/${linkedId}?${query}">relativ</a>` +
+                `<a href="/ung/enklere-vei-til-jobb/${linkedId}?${query}#seksjon">relativ</a>` +
                 `<a href="https://www.nav.no/ung/enklere-vei-til-jobb/${linkedId}">ekstern</a>` +
                 `<a href="/ung/enklere-vei-til-jobb/resultat">resultat</a></p>`;
             expect(result).toMatchObject({
