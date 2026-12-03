@@ -13,6 +13,7 @@ import {
     loadStartPage,
     type ResultsContentLoadResult,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingPageLoaders.server";
+import { sanitizeSharedContentHtml } from "@/features/ung/enklere-vei-til-jobb/server/sanitizeSharedContentHtml.server";
 import type { SharedContentResult } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentResult";
 import {
     getSharedContentSource,
@@ -308,6 +309,55 @@ describe("onboarding page loaders", () => {
                 article: articleFixture,
                 backHref: "/ung/enklere-vei-til-jobb",
                 quiz: { type: "error", errorType: "network" },
+            });
+        });
+
+        it("keeps the selection on links to other articles so the back link returns to the results", async () => {
+            const linkedId = "66666666-6666-4666-8666-666666666666";
+            const html = sanitizeSharedContentHtml(
+                `<p><a href="https://arbeidsplassen.nav.no/ung/enklere-vei-til-jobb/${linkedId}">prod</a>` +
+                    `<a href="/ung/enklere-vei-til-jobb/${linkedId}">relativ</a>` +
+                    `<a href="https://www.nav.no/ung/enklere-vei-til-jobb/${linkedId}">ekstern</a>` +
+                    `<a href="/ung/enklere-vei-til-jobb/resultat">resultat</a></p>`,
+            );
+            const { source } = createSource(
+                undefined,
+                undefined,
+                { ok: true, data: { ...articleFixture, blocks: [{ id: "tekst", type: "rich-text", html }] } },
+                {
+                    ok: true,
+                    data: {
+                        sections: [
+                            {
+                                id: "seksjon",
+                                questions: [
+                                    {
+                                        id: "spm",
+                                        statement: "Spørsmål",
+                                        options: [{ id: "svar", label: "Svar", isCorrect: true, feedbackHtml: html }],
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                },
+            );
+            useSource(source);
+            const query = new URLSearchParams("age=age%3A22222222-2222-4222-8222-222222222222");
+
+            const result = await loadArticlePage({ id: articleFixture.id, query });
+
+            const expectedHtml =
+                `<p><a href="/ung/enklere-vei-til-jobb/${linkedId}?${query}">prod</a>` +
+                `<a href="/ung/enklere-vei-til-jobb/${linkedId}?${query}">relativ</a>` +
+                `<a href="https://www.nav.no/ung/enklere-vei-til-jobb/${linkedId}">ekstern</a>` +
+                `<a href="/ung/enklere-vei-til-jobb/resultat">resultat</a></p>`;
+            expect(result).toMatchObject({
+                type: "success",
+                article: { blocks: [{ html: expectedHtml }] },
+                quiz: {
+                    quiz: { sections: [{ questions: [{ options: [{ feedbackHtml: expectedHtml }] }] }] },
+                },
             });
         });
     });

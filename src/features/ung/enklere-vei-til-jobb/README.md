@@ -123,6 +123,9 @@ tilgangskontroll. API-nøkkelen og `field_sc_available_to` bestemmer hvilket inn
   som fullstendighetskrav i sitemapet. Se [Drupals pagineringsregler](https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/pagination).
 - Teaserbilde foretrekkes. SEO-bilde brukes som reserve.
 - En artikkel åpnes på `/ung/enklere-vei-til-jobb/[id]`.
+- Lenker til andre Enklere vei-artikler i artikkelteksten og quiz-svarene får valgene lagt til
+  på serveren (`articleLinks.server.ts`), så tilbakelenken på neste artikkel går til resultatsida.
+  Redaktørene legger inn lenkene uten valg, ofte som absolutte prod-URL-er.
 - Ukjente Paragraph-typer hoppes over med en strukturert advarsel. Kjente typer med ugyldig
   kontrakt avvises.
 
