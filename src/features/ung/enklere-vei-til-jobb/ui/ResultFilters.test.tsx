@@ -99,7 +99,7 @@ describe("ResultFilters", () => {
                 location: "resultatfilter",
                 questionId: "age",
                 optionId: MOCK_AGE_18_OR_OLDER,
-                selected: true,
+                selected: "ja",
             }),
         );
         expect(track).toHaveBeenCalledWith(

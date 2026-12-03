@@ -86,7 +86,7 @@ describe("buildOnboardingModule", () => {
 
         expect(result.data.module).toMatchObject({
             id: "enklere-vei-til-jobb",
-            title: "Hva passer best for deg akkurat nå?",
+            title: "Hjelp til å søke jobb",
             steps: [
                 {
                     id: "age_step",

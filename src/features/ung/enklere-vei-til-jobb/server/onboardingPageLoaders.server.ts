@@ -9,11 +9,10 @@ import {
     decodeSelectionParams,
     type SelectionParamsErrorReason,
 } from "@/features/ung/enklere-vei-til-jobb/domain/selectionParams";
-import { onboardingDefinition } from "@/features/ung/enklere-vei-til-jobb/server/local/onboardingDefinition";
+import { hasSelectionParams } from "@/features/ung/enklere-vei-til-jobb/server/local/onboardingDefinition";
 import {
     ABOUT_SERVICE_ARTICLE_ID,
     getJobQuizArticleId,
-    isOnboardingEnabled,
 } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
 import type { SharedContentError } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentResult";
 import {
@@ -27,23 +26,23 @@ type JobQuizArticle =
     | { type: "unavailable" }
     | { type: "error"; errorType: SharedContentErrorType };
 type StartPageLoadResult =
-    | { type: "not-found" }
     | { type: "source-error"; errorType: SharedContentErrorType }
     | { type: "module-error"; errorType: SharedContentErrorType }
     | { type: "success"; module: OnboardingModule };
 
+export type ResultsContentLoadResult =
+    | { type: "results-error"; errorType: SharedContentErrorType }
+    | { type: "success"; result: OnboardingResult; jobQuizArticle: JobQuizArticle };
+
 type ResultsPageLoadResult =
-    | { type: "not-found" }
     | { type: "source-error"; errorType: SharedContentErrorType }
     | { type: "module-error"; errorType: SharedContentErrorType }
     | { type: "invalid-selection"; reason: SelectionParamsErrorReason }
-    | { type: "results-error"; errorType: SharedContentErrorType }
     | {
           type: "success";
           module: OnboardingModule;
           selection: Selection;
-          result: OnboardingResult;
-          jobQuizArticle: JobQuizArticle;
+          content: Promise<ResultsContentLoadResult>;
           aboutServiceHref: string;
       };
 
@@ -64,33 +63,19 @@ type ArticlePageLoadResult =
       };
 
 const START_PATH = "/ung/enklere-vei-til-jobb";
-const selectionParamNames = new Set(
-    onboardingDefinition.steps.flatMap((step) => step.questions.map((question) => question.id)),
-);
+type SourceUnavailable = { type: "source-error"; errorType: SharedContentErrorType };
 
-function hasSelectionParams(query: URLSearchParams): boolean {
-    return [...query.keys()].some((key) => selectionParamNames.has(key));
-}
+type SourceUnavailableWithBackHref = { type: "source-error"; errorType: SharedContentErrorType; backHref: string };
 
-type SourceUnavailable = { type: "not-found" } | { type: "source-error"; errorType: SharedContentErrorType };
-
-type SourceUnavailableWithBackHref =
-    | { type: "not-found" }
-    | { type: "source-error"; errorType: SharedContentErrorType; backHref: string };
-
-function withEnabledSource<T>(load: (source: SharedContentSource) => Promise<T>): Promise<T | SourceUnavailable>;
-function withEnabledSource<T>(
+function withSource<T>(load: (source: SharedContentSource) => Promise<T>): Promise<T | SourceUnavailable>;
+function withSource<T>(
     load: (source: SharedContentSource) => Promise<T>,
     sourceErrorBackHref: string,
 ): Promise<T | SourceUnavailableWithBackHref>;
-async function withEnabledSource<T>(
+async function withSource<T>(
     load: (source: SharedContentSource) => Promise<T>,
     sourceErrorBackHref?: string,
 ): Promise<T | SourceUnavailable | SourceUnavailableWithBackHref> {
-    if (!isOnboardingEnabled()) {
-        return { type: "not-found" };
-    }
-
     const source = getSharedContentSource();
     if (!source.ok) {
         return sourceErrorBackHref === undefined
@@ -112,7 +97,7 @@ export async function loadArticlePage({
         return { type: "not-found" };
     }
 
-    return withEnabledSource(async (source) => {
+    return withSource(async (source) => {
         let backHref = START_PATH;
         if (hasSelectionParams(query)) {
             const moduleResult = await source.getOnboardingModule();
@@ -164,7 +149,7 @@ export async function loadArticlePage({
 }
 
 export async function loadStartPage(): Promise<StartPageLoadResult> {
-    return withEnabledSource(async (source) => {
+    return withSource(async (source) => {
         const moduleResult = await source.getOnboardingModule();
         return moduleResult.ok
             ? { type: "success" as const, module: moduleResult.data }
@@ -173,7 +158,7 @@ export async function loadStartPage(): Promise<StartPageLoadResult> {
 }
 
 export async function loadResultsPage(query: URLSearchParams): Promise<ResultsPageLoadResult> {
-    return withEnabledSource(async (source) => {
+    return withSource(async (source) => {
         const moduleResult = await source.getOnboardingModule();
         if (!moduleResult.ok) {
             return { type: "module-error" as const, errorType: moduleResult.error.type };
@@ -184,35 +169,42 @@ export async function loadResultsPage(query: URLSearchParams): Promise<ResultsPa
             return { type: "invalid-selection" as const, reason: parsedSelection.reason };
         }
 
-        const [result, jobQuizArticle] = await Promise.all([
-            source.getResults(parsedSelection.selection),
-            loadJobQuizArticle(source, parsedSelection.selection, moduleResult.data),
-        ]);
-        if (!result.ok) {
-            return { type: "results-error" as const, errorType: result.error.type };
-        }
-
-        const jobQuizArticleId = getJobQuizArticleId();
-        const sections = result.data.sections
-            .map((section) => ({
-                ...section,
-                content: section.content.filter(
-                    (article) =>
-                        article.id !== ABOUT_SERVICE_ARTICLE_ID &&
-                        (!jobQuizArticleId.ok || article.id !== jobQuizArticleId.data),
-                ),
-            }))
-            .filter((section) => section.content.length > 0);
-
         return {
             type: "success" as const,
             module: moduleResult.data,
             selection: parsedSelection.selection,
-            result: { ...result.data, sections },
-            jobQuizArticle,
+            content: loadResultsContent(source, parsedSelection.selection, moduleResult.data),
             aboutServiceHref: buildArticleHref(ABOUT_SERVICE_ARTICLE_ID, parsedSelection.selection, moduleResult.data),
         };
     });
+}
+
+async function loadResultsContent(
+    source: SharedContentSource,
+    selection: Selection,
+    module: OnboardingModule,
+): Promise<ResultsContentLoadResult> {
+    const [result, jobQuizArticle] = await Promise.all([
+        source.getResults(selection),
+        loadJobQuizArticle(source, selection, module),
+    ]);
+    if (!result.ok) {
+        return { type: "results-error", errorType: result.error.type };
+    }
+
+    const jobQuizArticleId = getJobQuizArticleId();
+    const sections = result.data.sections
+        .map((section) => ({
+            ...section,
+            content: section.content.filter(
+                (article) =>
+                    article.id !== ABOUT_SERVICE_ARTICLE_ID &&
+                    (!jobQuizArticleId.ok || article.id !== jobQuizArticleId.data),
+            ),
+        }))
+        .filter((section) => section.content.length > 0);
+
+    return { type: "success", result: { ...result.data, sections }, jobQuizArticle };
 }
 
 async function loadJobQuizArticle(

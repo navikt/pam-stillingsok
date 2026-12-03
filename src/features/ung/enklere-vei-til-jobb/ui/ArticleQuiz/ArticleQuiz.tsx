@@ -57,10 +57,10 @@ export function ArticleQuiz({ quiz, articleId, title = "Test deg selv" }: Articl
             location: "artikkelquiz",
             questionId: question.id,
             optionId,
-            selected: true,
+            selected: "ja",
             sectionId: section.id,
             quizId: articleId,
-            ...(isGradedQuestion(question) ? { isCorrect: selectedOption.isCorrect } : {}),
+            ...(isGradedQuestion(question) ? { isCorrect: selectedOption.isCorrect ? "ja" : "nei" } : {}),
         });
 
         const nextAnswers = { ...answersByQuestion, [question.id]: optionId };

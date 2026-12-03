@@ -180,7 +180,7 @@ describe("liveSharedContentSource", () => {
         expect(content[0]).toMatchObject({
             type: "article",
             href: expect.stringMatching(
-                new RegExp(`^/ung/enklere-vei-til-jobb/artikkel/[0-9a-f-]{36}\\?age=age%3A${AGE_18_OR_OLDER}$`),
+                new RegExp(`^/ung/enklere-vei-til-jobb/[0-9a-f-]{36}\\?age=age%3A${AGE_18_OR_OLDER}$`),
             ),
         });
     });

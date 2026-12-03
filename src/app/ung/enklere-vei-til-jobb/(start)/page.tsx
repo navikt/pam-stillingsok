@@ -1,29 +1,27 @@
 import { PageBlock } from "@navikt/ds-react/Page";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { connection } from "next/server";
+import { cache } from "react";
 import { appLogger } from "@/app/_common/logging/appLogger";
+import { onboardingDefinition } from "@/features/ung/enklere-vei-til-jobb/server/local/onboardingDefinition";
 import { loadStartPage } from "@/features/ung/enklere-vei-til-jobb/server/onboardingPageLoaders.server";
 import { OnboardingDataError } from "@/features/ung/enklere-vei-til-jobb/ui/OnboardingDataError";
 import { OnboardingWizard } from "@/features/ung/enklere-vei-til-jobb/ui/OnboardingWizard";
 
-export const metadata: Metadata = {
-    title: "Enklere vei til jobb",
-    description: "Svar på noen spørsmål og finn innhold som kan passe situasjonen din.",
-    robots: {
-        index: false,
-        follow: false,
-    },
-};
+const loadPage = cache(loadStartPage);
+
+export async function generateMetadata(): Promise<Metadata> {
+    const result = await loadPage();
+
+    return {
+        title: onboardingDefinition.title,
+        description: onboardingDefinition.intro,
+        alternates: { canonical: "/ung/enklere-vei-til-jobb" },
+        robots: { index: result.type === "success", follow: true },
+    };
+}
 
 export default async function Page() {
-    // TODO: Fjern connection() sammen med ENKLERE_VEI_TIL_JOBB_ENABLED når featuren alltid er aktiv.
-    await connection();
-    const result = await loadStartPage();
-    if (result.type === "not-found") {
-        notFound();
-    }
-
+    const result = await loadPage();
     if (result.type === "source-error") {
         appLogger.error("Shared Content-kilden er ikke konfigurert", { errorType: result.errorType });
     }
@@ -32,7 +30,7 @@ export default async function Page() {
     }
     if (result.type !== "success") {
         return (
-            <PageBlock width="text" gutters className="mt-responsive">
+            <PageBlock width="text" gutters className="mt-responsive mb-responsive">
                 <OnboardingDataError
                     title="Vi kan ikke vise spørsmålene akkurat nå"
                     message="Prøv igjen senere, eller gå tilbake til ung-sida."
@@ -42,7 +40,7 @@ export default async function Page() {
     }
 
     return (
-        <PageBlock width="text" gutters className="mt-responsive">
+        <PageBlock width="text" gutters className="mt-responsive mb-responsive">
             <OnboardingWizard module={result.module} />
         </PageBlock>
     );
