@@ -19,12 +19,17 @@ function intersects(decoration: Rectangle, content: Rectangle, clearance = 8): b
     );
 }
 
-export function isSafe(bounds: Rectangle, protectedRects: readonly Rectangle[], viewportWidth: number): boolean {
+export function isSafe(
+    bounds: Rectangle,
+    protectedRects: readonly Rectangle[],
+    viewportWidth: number,
+    clearance = 8,
+): boolean {
     return (
         bounds.width > 0 &&
         bounds.height > 0 &&
         bounds.left >= 0 &&
         bounds.right <= viewportWidth &&
-        !protectedRects.some((rect) => intersects(bounds, rect))
+        !protectedRects.some((rect) => intersects(bounds, rect, clearance))
     );
 }

@@ -73,28 +73,39 @@ export function getSnowballGeometry(
     if (start.y < 16 || start.y > viewport.height - 16 || end.y > viewport.height - 24) {
         return geometry;
     }
-    for (const lift of [24, 32, 48, 64, 80]) {
-        const proposed = {
-            ...geometry,
-            control1: { ...geometry.control1, y: launch ? -24 : -lift },
-            control2: { ...geometry.control2, y: -lift },
-        };
+    const arcs = [24, 32, 48, 64, 80].map((lift) => ({
+        ...geometry,
+        control1: { ...geometry.control1, y: launch ? -24 : -lift },
+        control2: { ...geometry.control2, y: -lift },
+    }));
+    // When the elf stands in the header row (below desktop), drop the ball under the header controls instead.
+    const drops = launch
+        ? []
+        : [24, 0].flatMap((reach) =>
+              [0, 4, -4].map((dip) => ({
+                  ...geometry,
+                  control1: { x: geometry.start.x + reach, y: dip },
+                  control2: { x: geometry.end.x - 96 + reach, y: dip },
+              })),
+          );
+    for (const proposed of [...arcs, ...drops]) {
         let safe = true;
         let previous = start;
         for (let step = 0; step <= 80; step++) {
             const point = snowballPoint(proposed, step / 80);
             const x = point.x + card.left;
             const y = point.y + card.top;
-            const left = Math.min(previous.x, x) - 9;
-            const top = Math.min(previous.y, y) - 9;
-            const right = Math.max(previous.x, x) + 9;
-            const bottom = Math.max(previous.y, y) + 9;
+            const left = Math.min(previous.x, x) - 7;
+            const top = Math.min(previous.y, y) - 7;
+            const right = Math.max(previous.x, x) + 7;
+            const bottom = Math.max(previous.y, y) + 7;
             if (
                 top < 0 ||
                 !isSafe(
                     { left, top, right, bottom, width: right - left, height: bottom - top },
                     protectedRects,
                     viewport.width,
+                    4,
                 )
             ) {
                 safe = false;
