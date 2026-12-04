@@ -1699,7 +1699,7 @@ export function SceneArt({ day, prefix, compact }: Readonly<{ day: Day; prefix: 
                     </g>
                 </svg>
             );
-        case 4:
+        case 6:
             return (
                 <svg
                     xmlns={"http://www.w3.org/2000/svg"}
@@ -1707,7 +1707,7 @@ export function SceneArt({ day, prefix, compact }: Readonly<{ day: Day; prefix: 
                     preserveAspectRatio={"xMidYMax meet"}
                     aria-hidden={"true"}
                     focusable={"false"}
-                    data-card-edge-art={"4"}
+                    data-card-edge-art={"6"}
                 >
                     <g
                         data-grounded-prop={"toilet-roll"}
@@ -2219,7 +2219,7 @@ export function SceneArt({ day, prefix, compact }: Readonly<{ day: Day; prefix: 
                     </g>
                 </svg>
             );
-        case 6:
+        case 4:
             return (
                 <svg
                     xmlns={"http://www.w3.org/2000/svg"}
@@ -2227,7 +2227,7 @@ export function SceneArt({ day, prefix, compact }: Readonly<{ day: Day; prefix: 
                     preserveAspectRatio={"xMidYMax meet"}
                     aria-hidden={"true"}
                     focusable={"false"}
-                    data-card-edge-art={"6"}
+                    data-card-edge-art={"4"}
                 >
                     <g
                         data-part={"edge-elf"}
