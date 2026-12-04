@@ -343,6 +343,63 @@ export const pageInfoConfig: PageInfoConfig = {
         updatedAt: "2025-05-02",
         ogImagePath: "/images/students.jpg",
     },
+    "ung/artikler/5-tips-til-deg-som-skal-soke-sommerjobb": {
+        title: "5 tips til deg som skal søke sommerjobb",
+        language: "nb",
+        proofread: true,
+        category: "ung",
+        description: "En god søknad handler mer om motivasjon enn erfaring. Her er tipsene som hjelper deg i gang.",
+        updatedAt: "2026-03-27",
+        ogImagePath: "/images/jobbsoker.jpg",
+    },
+    "ung/artikler/blitt-ghosta-av-arbeidsgiver-hva-na": {
+        title: "Blitt ghosta av arbeidsgiver? Hva nå?",
+        language: "nb",
+        proofread: true,
+        category: "ung",
+        description:
+            "Blitt ghosta av arbeidsgiver? Her får du råd om hva du kan gjøre når du ikke får svar etter å ha søkt jobb, og hvordan du kommer videre.",
+        updatedAt: "2026-11-17",
+        ogImagePath: "/images/writing.jpg",
+    },
+    "ung/artikler/far-du-avslag-pa-jobbsoknader-dette-kan-du-gjore": {
+        title: "Får du avslag på jobbsøknader? Dette kan hjelpe deg videre",
+        language: "nb",
+        proofread: true,
+        category: "ung",
+        description:
+            "Det kan være tungt å få avslag når du søker jobb, og spesielt hvis du er ny i arbeidslivet. Mange begynner å tvile på seg selv etter flere avslag.",
+        updatedAt: "2026-06-05",
+    },
+    "ung/artikler/husk-dette-nar-du-bruker-ki-i-soknaden-din": {
+        title: "Dette må du huske når du bruker KI i søknaden din",
+        language: "nb",
+        proofread: true,
+        category: "ung",
+        description:
+            "Mange bruker kunstig intelligens (KI) når de skal søke jobb, for eksempel Copilot og ChatGPT. Det kan være nyttig, men vi må som alltid bruke KI på en bevisst og kritisk måte.",
+        updatedAt: "2026-04-30",
+        ogImagePath: "/images/ki-soknad-ung.jpg",
+    },
+    "ung/artikler/superrask-soknad-sok-pa-jobben": {
+        title: "Superrask søknad: søk på jobben med kun noen få klikk!",
+        language: "nb",
+        proofread: true,
+        category: "ung",
+        description: "Er du på jakt etter deltidsjobb? Eller kanskje du leter etter din aller første jobb?",
+        updatedAt: "2026-06-29",
+        ogImagePath: "/images/superrask-soknad.jpg",
+    },
+    "ung/artikler/uten-jobberfaring": {
+        title: "Få jobb uten jobberfaring? Ja, det er mulig!",
+        language: "nb",
+        proofread: true,
+        category: "ung",
+        description:
+            "Mangler du jobberfaring? Få 5 enkle tips til hvordan du finner din første jobb, skriver søknad og viser fram erfaringen du allerede har.",
+        updatedAt: "2026-10-28",
+        ogImagePath: "/images/woman-interview.jpeg",
+    },
     utlogget: {
         title: "Du er nå logget ut",
         language: "nb",

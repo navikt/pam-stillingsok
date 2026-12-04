@@ -1,6 +1,6 @@
 # Artikler, pageInfo, sitemap og nettstedkart
 
-Dette er en kort forklaring på hvordan artikler under `src/app/(artikler)` fungerer, og hvordan vi bruker metadata til SEO, sitemap og nettstedkart.
+Dette er en kort forklaring på hvordan artikler under `src/app/(artikler)` og `src/app/ung/artikler` fungerer, og hvordan vi bruker metadata til SEO, sitemap og nettstedkart.
 
 ## Hovedidé
 
@@ -29,13 +29,13 @@ Ligger i `src/app/(artikler)/`:
 - `pageInfoConfig.generated.ts` (auto-generert)
     - samler alle `PageInfo` fra artiklene. Ikke rediger denne for hånd.
 - `buildSiteMap.ts`
-    - `buildSiteMapGroups(...)` bygger datastruktur for nettstedkart og brukes også til sitemap.
+    - `buildSiteMapGroups(...)` bygger datastruktur for det synlige nettstedkartet.
 - `siteMapCategories.ts`
     - definerer hvilke kategorier vi har i nettstedkartet.
 - `workInNorwayConfig.ts`
     - config og sitemap-oppføring for sidene under `[locale]/work-in-norway/...`.
 - `scripts/generate-page-info-config.ts`
-    - Node/TS-script som leser alle `page.tsx` under `(artikler)` og genererer `pageInfoConfig.generated.ts`.
+    - Node/TS-script som leser alle `page.tsx` under `src/app/(artikler)` og `src/app/ung/artikler` og genererer `pageInfoConfig.generated.ts`.
 
 ## Slik definerer du en artikkel
 
@@ -97,15 +97,18 @@ pnpm run generate:page-info-config
 
 Det vil:
 
-- lese alle page.tsx under (artikler)
+- lese alle `page.tsx` under `src/app/(artikler)` og `src/app/ung/artikler`
 - finne pageInfo
 - skrive pageInfoConfig.generated.ts
 
-Denne fila brukes av buildSiteMap.ts og nettstedkart-siden.
+Ung-artiklene får nøkler med prefikset `ung/artikler/`, slik at lenkene peker til de eksisterende rutene.
+
+Denne fila brukes av `siteMap/buildSiteMap.ts` og XML-nettstedkartet i `src/app/sitemaps/innhold/sitemap.ts`.
 
 ## Sitemap og nettstedkart
 
 - "Vanlige" artikler kommer fra pageInfoConfig.generated.ts.
 - Sidene under [locale]/work-in-norway/... kommer fra workInNorwayConfig.ts.
 - buildSiteMapGroups kombinerer disse og grupperer på ArticleCategory.
-- Nettstedkartet og sitemap henter sine data via buildSiteMapGroups.
+- Det synlige nettstedkartet bruker `buildSiteMapGroups`, som viser ung-artiklene under «Ung».
+- XML-nettstedkartet leser `pageInfoConfig.generated.ts` og `workInNorwayConfig.ts` direkte.

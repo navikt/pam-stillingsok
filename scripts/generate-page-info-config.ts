@@ -5,6 +5,7 @@ import ts from "typescript";
 import type { PageInfo, PageInfoConfig } from "@/app/(artikler)/pageInfoTypes";
 
 const ARTICLES_ROOT = path.join(process.cwd(), "src/app/(artikler)");
+const UNG_ARTICLES_ROOT = path.join(process.cwd(), "src/app/ung/artikler");
 
 type PageEntry = {
     readonly slug: string;
@@ -66,7 +67,15 @@ async function collectPageEntries(
 }
 
 async function getPageEntries(): Promise<ReadonlyArray<PageEntry>> {
-    const entries = await collectPageEntries(ARTICLES_ROOT);
+    const articlesEntries = await collectPageEntries(ARTICLES_ROOT);
+    const ungEntries = await collectPageEntries(UNG_ARTICLES_ROOT);
+    const entries = [
+        ...articlesEntries,
+        ...ungEntries.map((entry) => ({
+            ...entry,
+            slug: `ung/artikler/${entry.slug}`,
+        })),
+    ];
     const sorted = [...entries].sort((a, b) => a.slug.localeCompare(b.slug));
     return sorted;
 }
