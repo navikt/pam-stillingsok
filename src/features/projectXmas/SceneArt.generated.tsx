@@ -27,7 +27,7 @@ export function SceneArt({ day, prefix, compact }: Readonly<{ day: Day; prefix: 
             return <GingerbreadElfArt prefix={prefix} />;
         case 18:
             return <StringLightsElfArt prefix={prefix} />;
-        case 8:
+        case 5:
             return <JobSackElfArt prefix={prefix} />;
         case 14:
             return <TreeHaulElfArt prefix={prefix} />;
@@ -35,7 +35,7 @@ export function SceneArt({ day, prefix, compact }: Readonly<{ day: Day; prefix: 
             return <TreeStarElfArt prefix={prefix} />;
         case 21:
             return <GiftTowerElfArt prefix={prefix} />;
-        case 5:
+        case 8:
             return <SnowmanElfArt prefix={prefix} />;
         case 10:
             return <SledElfArt prefix={prefix} />;
