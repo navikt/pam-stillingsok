@@ -11,6 +11,7 @@ import SearchCombobox from "@/app/stillinger/(sok)/_components/searchBox/SearchC
 import { buildSearchComboboxOptions } from "@/app/stillinger/(sok)/_components/searchBox/searchComboboxOptions";
 import type { Postcode } from "@/app/stillinger/(sok)/_utils/fetchPostcodes";
 import type { FetchResult } from "@/app/stillinger/(sok)/_utils/fetchTypes";
+import { ProjectXmasCard } from "@/features/projectXmas/ProjectXmasCard";
 
 type SearchBoxProps = {
     readonly globalAggregationsResult: FetchResult<SearchResult>;
@@ -51,13 +52,7 @@ export default function SearchBox({
 
     return (
         <Box paddingBlock={{ xs: "space-0 space-24", lg: "space-40 space-48" }}>
-            <Box
-                paddingInline={{ xs: "space-16", md: "space-32" }}
-                paddingBlock={{ xs: "space-16", md: "space-24" }}
-                borderRadius={{ lg: "8" }}
-                maxWidth={{ lg: "800px" }}
-                className="search-container bg-brand-green-subtle"
-            >
+            <ProjectXmasCard>
                 <HStack justify="space-between" align="center" className="mb-1">
                     <Heading level="1" size="large">
                         Søk etter jobber
@@ -102,7 +97,7 @@ export default function SearchBox({
 
                     <SearchBoxDrivingDistance searchParams={searchParams} postcodesResult={postcodesResult} />
                 </VStack>
-            </Box>
+            </ProjectXmasCard>
         </Box>
     );
 }
