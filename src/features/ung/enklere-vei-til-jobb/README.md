@@ -111,7 +111,8 @@ tilgangskontroll. API-nøkkelen og `field_sc_available_to` bestemmer hvilket inn
 ### Artikler og resultat
 
 - Resultatsida viser filtre, artikkelkort, jobbquiz-CTA og et hardkodet «Om tjenesten»-kort.
-  Kortet lenker til artikkelen med ID `ABOUT_SERVICE_ARTICLE_ID` i `onboardingConfig.server.ts`, med valgene i URL-en. Artikkelen vises også som vanlig kort i resultatlista.
+  Kortet lenker til artikkelen med ID `ABOUT_SERVICE_ARTICLE_ID` i `onboardingConfig.server.ts`, med valgene i URL-en. Artikkelen vises ikke som vanlig kort i resultatlista,
+  og målet `ABOUT_SERVICE_GOAL_ID` skjules fra målvalget i onboarding og filteret.
 - Artiklene sorteres på mål: laveste `weight`, deretter `name`, blant valgte mål. Uten valgte mål
   brukes alle mål i modulen. Artikler uten mål havner sist, og lik plassering beholder Drupals
   rekkefølge. Mål-termene hentes med `include=field_sc_audiences` og
@@ -122,6 +123,9 @@ tilgangskontroll. API-nøkkelen og `field_sc_available_to` bestemmer hvilket inn
   som fullstendighetskrav i sitemapet. Se [Drupals pagineringsregler](https://www.drupal.org/docs/core-modules-and-themes/core-modules/jsonapi-module/pagination).
 - Teaserbilde foretrekkes. SEO-bilde brukes som reserve.
 - En artikkel åpnes på `/ung/enklere-vei-til-jobb/[id]`.
+- Lenker til andre Enklere vei-artikler i artikkelteksten og quiz-svarene får valgene lagt til
+  på serveren (`articleLinks.server.ts`), så tilbakelenken på neste artikkel går til resultatsida.
+  Redaktørene legger inn lenkene uten valg, ofte som absolutte prod-URL-er.
 - Ukjente Paragraph-typer hoppes over med en strukturert advarsel. Kjente typer med ugyldig
   kontrakt avvises.
 

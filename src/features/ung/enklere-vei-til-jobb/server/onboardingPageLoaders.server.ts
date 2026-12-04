@@ -9,6 +9,10 @@ import {
     decodeSelectionParams,
     type SelectionParamsErrorReason,
 } from "@/features/ung/enklere-vei-til-jobb/domain/selectionParams";
+import {
+    withSelectionInArticleLinks,
+    withSelectionInQuizLinks,
+} from "@/features/ung/enklere-vei-til-jobb/server/articleLinks.server";
 import { hasSelectionParams } from "@/features/ung/enklere-vei-til-jobb/server/local/onboardingDefinition";
 import {
     ABOUT_SERVICE_ARTICLE_ID,
@@ -99,6 +103,7 @@ export async function loadArticlePage({
 
     return withSource(async (source) => {
         let backHref = START_PATH;
+        let buildLinkedArticleHref: ((articleId: string) => string) | undefined;
         if (hasSelectionParams(query)) {
             const moduleResult = await source.getOnboardingModule();
             if (!moduleResult.ok) {
@@ -110,6 +115,8 @@ export async function loadArticlePage({
                 return { type: "invalid-selection" as const, reason: parsedSelection.reason, backHref: START_PATH };
             }
             backHref = buildResultHref(parsedSelection.selection, moduleResult.data);
+            buildLinkedArticleHref = (articleId) =>
+                buildArticleHref(articleId, parsedSelection.selection, moduleResult.data);
         }
 
         const articleResult = await source.getArticle(id);
@@ -120,31 +127,29 @@ export async function loadArticlePage({
             return { type: "article-error" as const, errorType: articleResult.error.type, backHref };
         }
 
-        if (!articleResult.data.webformId) {
-            return {
-                type: "success" as const,
-                article: articleResult.data,
-                backHref,
-                quiz: { type: "absent" as const },
-            };
+        const article = buildLinkedArticleHref
+            ? withSelectionInArticleLinks(articleResult.data, buildLinkedArticleHref)
+            : articleResult.data;
+
+        if (!article.webformId) {
+            return { type: "success" as const, article, backHref, quiz: { type: "absent" as const } };
         }
 
-        const quizResult = await source.getArticleQuiz(articleResult.data.webformId);
+        const quizResult = await source.getArticleQuiz(article.webformId);
         if (!quizResult.ok) {
             return {
                 type: "success" as const,
-                article: articleResult.data,
+                article,
                 backHref,
                 quiz: { type: "error" as const, errorType: quizResult.error.type },
             };
         }
 
-        return {
-            type: "success" as const,
-            article: articleResult.data,
-            backHref,
-            quiz: { type: "success" as const, quiz: quizResult.data },
-        };
+        const quiz = buildLinkedArticleHref
+            ? withSelectionInQuizLinks(quizResult.data, buildLinkedArticleHref)
+            : quizResult.data;
+
+        return { type: "success" as const, article, backHref, quiz: { type: "success" as const, quiz } };
     }, START_PATH);
 }
 

@@ -14,6 +14,8 @@ type NextButtonLinkProps<Name extends EventName = EventName> = {
     readonly replace?: boolean;
     readonly scroll?: boolean;
     readonly className?: string;
+    readonly icon?: ReactNode;
+    readonly iconPosition?: "left" | "right";
     readonly tracking?: TrackArgsFor<Name>;
 };
 
@@ -25,6 +27,8 @@ export function NextButtonLink<Name extends EventName = EventName>({
     replace = false,
     scroll = true,
     className,
+    icon,
+    iconPosition,
     tracking,
 }: NextButtonLinkProps<Name>) {
     const handleClick = () => {
@@ -44,6 +48,8 @@ export function NextButtonLink<Name extends EventName = EventName>({
             replace={replace}
             scroll={scroll}
             className={className}
+            icon={icon}
+            iconPosition={iconPosition}
             onClick={handleClick}
         >
             {children}

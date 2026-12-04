@@ -47,4 +47,8 @@ export const NETTSTEDKART_KATEGORIER: readonly SiteMapCategoryConfig[] = [
         heading: "Støtte og kontakt",
         description: "Kontaktinformasjon og spørsmål/svar.",
     },
+    {
+        id: "ung",
+        heading: "Ung",
+    },
 ] as const;

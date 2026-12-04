@@ -30,6 +30,8 @@ export const onboardingDefinition: OnboardingDefinition = {
                 {
                     id: "age",
                     title: "Hvor gammel er du?",
+                    description:
+                        "Det er egne regler for jobb når du er under 18. Vi viser deg jobber og tips som passer.",
                     controlType: "radios",
                     required: false,
                     multiple: false,
@@ -44,6 +46,7 @@ export const onboardingDefinition: OnboardingDefinition = {
                 {
                     id: "experience",
                     title: "Hva er din situasjon nå?",
+                    description: "Velg det som passer best.",
                     controlType: "radios",
                     required: true,
                     multiple: false,
@@ -58,6 +61,7 @@ export const onboardingDefinition: OnboardingDefinition = {
                 {
                     id: "goals",
                     title: "Hva er viktigst for deg nå?",
+                    description: "Du kan velge flere.",
                     controlType: "checkboxes",
                     required: false,
                     multiple: true,

@@ -36,7 +36,7 @@
         "@nais/apm": "0.7.3",
         "@navikt/aksel-icons": "^8.23.1",
         "@navikt/arbeidsplassen-css": "^10.1.0",
-        "@navikt/arbeidsplassen-react": "^12.1.0",
+        "@navikt/arbeidsplassen-react": "^12.1.1",
         "@navikt/arbeidsplassen-theme": "^10.0.6",
         "@navikt/ds-css": "^8.23.1",
         "@navikt/ds-react": "^8.23.1",
@@ -101,6 +101,10 @@
     },
     "lint-staged": {
         "src/app/\\(artikler\\)/**/page.tsx": [
+            "pnpm run generate:page-info-config",
+            "git add src/app/(artikler)/pageInfoConfig.generated.ts"
+        ],
+        "src/app/ung/artikler/**/page.tsx": [
             "pnpm run generate:page-info-config",
             "git add src/app/(artikler)/pageInfoConfig.generated.ts"
         ],
