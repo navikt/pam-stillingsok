@@ -10,7 +10,7 @@ export function EnklereVeiTilJobbFeedbackCard() {
         <InlineSkyraFeedbackCard skyraSlug={skyraSlug} paddingBlock="space-24 space-0" paddingInline="space-20">
             <VStack gap="space-2">
                 <Heading size="small" as="span" align="start" spacing>
-                    Hva synes du om arbeidsplassen ung?
+                    Hva synes du om Arbeidsplassen Ung?
                 </Heading>
                 <VStack gap="space-12">
                     <BodyLong size="small" align="start">
