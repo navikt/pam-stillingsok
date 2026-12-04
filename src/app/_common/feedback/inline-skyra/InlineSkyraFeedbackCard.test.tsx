@@ -38,12 +38,6 @@ describe("InlineSkyraFeedbackCard", () => {
             expectBackgroundColor("bg-brand-peach-subtle");
         },
     );
-
-    it("faller tilbake til bg-brand-peach-subtle når bakgrunnsfarge ikke er oppgitt", () => {
-        renderCard();
-
-        expectBackgroundColor("bg-brand-peach-subtle");
-    });
 });
 
 describe("InlineSkyraFeedbackCard survey lifecycle", () => {
@@ -105,6 +99,22 @@ describe("InlineSkyraFeedbackCard survey lifecycle", () => {
             expect(reload).not.toHaveBeenCalled();
         },
     );
+
+    it("lukker popoveren uten reload når Skyra tømmer undersøkelsen uten å sende en hendelse", async () => {
+        const { trigger, survey } = await openSurvey();
+        expect(trigger).toHaveAttribute("aria-expanded", "true");
+        expect(screen.getByRole("button", { name: "Lukk undersøkelsen" })).toBeVisible();
+
+        survey.replaceChildren();
+        act(() => vi.advanceTimersByTime(150));
+
+        expect(trigger).toHaveAttribute("aria-expanded", "false");
+        expect(survey).not.toBeInTheDocument();
+
+        act(() => vi.advanceTimersByTime(3000));
+
+        expect(reload).not.toHaveBeenCalled();
+    });
 
     it("holder siste kortet åpent inntil Skyra melder at undersøkelsen er avsluttet", async () => {
         const { user, trigger, survey } = await openSurvey("surveyCompleted");
