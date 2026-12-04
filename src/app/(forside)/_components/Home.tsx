@@ -5,7 +5,7 @@ import parisImg from "@images/paris.jpg";
 import studentsImg from "@images/students.jpg";
 
 import { MagnifyingGlassIcon } from "@navikt/aksel-icons";
-import { FiguresSideBySide } from "@navikt/arbeidsplassen-react";
+import { FigureHoliday } from "@navikt/arbeidsplassen-react";
 import { BodyLong, Box, Button, Heading, HGrid, HStack, LinkCard, Show } from "@navikt/ds-react";
 import { LinkCardAnchor, LinkCardDescription, LinkCardTitle } from "@navikt/ds-react/LinkCard";
 import { PageBlock } from "@navikt/ds-react/Page";
@@ -61,7 +61,7 @@ function StandardHero() {
             </div>
 
             <Show above="lg">
-                <FiguresSideBySide />
+                <FigureHoliday />
             </Show>
         </HStack>
     );
