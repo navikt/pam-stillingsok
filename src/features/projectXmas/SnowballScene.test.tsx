@@ -50,6 +50,19 @@ describe("December 17 snowball", () => {
         expect(getSnowballGeometry(cardRect, start, [new DOMRect(980, 588, 60, 60)], viewport)).toBeNull();
     });
 
+    it("shows the final splat at once and never throws when reduced motion is requested", () => {
+        const view = fixture(true);
+        const scene = view.card.querySelector("[data-snowball-scene]");
+        expect(scene).toHaveAttribute("data-phase", "settled");
+        expect(view.card.querySelector("[data-snowball-splat]")).toHaveAttribute("opacity", "1");
+        expect(vi.getTimerCount()).toBe(0);
+        act(() => vi.advanceTimersByTime(5000));
+        expect(scene).toHaveAttribute("data-phase", "settled");
+        expect(view.card.querySelector('[data-part="held-prop"]')).toHaveAttribute("visibility", "hidden");
+        expect(view.card.querySelector("[data-snowball-flight]")).toHaveAttribute("visibility", "hidden");
+        view.unmount();
+    });
+
     it("settles immediately when search receives focus, retaining focus and cancelling every animation frame", () => {
         const request = vi.spyOn(window, "requestAnimationFrame");
         const view = fixture();
