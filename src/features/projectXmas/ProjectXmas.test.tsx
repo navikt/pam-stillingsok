@@ -100,9 +100,9 @@ describe("the calendar in the existing search", () => {
         expect(screen.getByRole("combobox", { name: "Sted, yrke eller søkeord" })).toBeInTheDocument();
     });
 
-    it("hides the calendar after the campaign when the tab becomes visible", () => {
+    it("hides the calendar after the campaign when the tab becomes visible", async () => {
         const { container } = render(<Calendar />);
-        expect(container.querySelector("[data-project-xmas]")).toBeInTheDocument();
+        await waitFor(() => expect(container.querySelector("[data-project-xmas]")).toBeInTheDocument());
         act(() => {
             vi.setSystemTime(new Date("2026-12-24T23:00:00Z"));
             document.dispatchEvent(new Event("visibilitychange"));
@@ -110,8 +110,9 @@ describe("the calendar in the existing search", () => {
         expect(container.querySelector("[data-project-xmas]")).toBeNull();
     });
 
-    it("selects the next Oslo day without changing focus in search", () => {
+    it("selects the next Oslo day without changing focus in search", async () => {
         const { container } = render(<Calendar />);
+        await waitFor(() => expect(container.querySelector("[data-project-xmas]")).toBeInTheDocument());
         const input = screen.getByRole("combobox", { name: "Sted, yrke eller søkeord" });
         act(() => input.focus());
         act(() => {

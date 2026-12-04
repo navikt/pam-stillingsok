@@ -50,16 +50,27 @@ export function ResidentScene({ day, card }: Readonly<{ day: Day; card: HTMLElem
             const desktop = matchMedia("(min-width: 1024px)").matches;
             setCompact(!desktop);
             const cardRect = card.getBoundingClientRect();
+            if (cardRect.bottom < 0 || cardRect.top > window.innerHeight) {
+                return;
+            }
             const viewport = document.documentElement.clientWidth;
             stack = day === 2 ? card.querySelector<HTMLElement>("[data-xmas-stack]") : null;
             const input = card.querySelector<HTMLInputElement>(".search-combobox-input");
             const regions = [card.closest("main") ?? card, ...document.querySelectorAll("header")];
+            // Only content near the card can overlap the decoration or the snowball's flight.
+            const bandTop = cardRect.top - 240;
+            const nearby = [
+                ...regions.flatMap((region) => [...region.querySelectorAll<HTMLElement>(protectedContent)]),
+                ...document.querySelectorAll<HTMLElement>(
+                    "[data-project-xmas-preview] select, [data-project-xmas-preview] label",
+                ),
+            ].filter((element) => {
+                const rect = element.getBoundingClientRect();
+                return rect.bottom >= bandTop && rect.top <= cardRect.bottom;
+            });
             const content = [
                 ...new Set([
-                    ...regions.flatMap((region) => [...region.querySelectorAll<HTMLElement>(protectedContent)]),
-                    ...document.querySelectorAll<HTMLElement>(
-                        "[data-project-xmas-preview] select, [data-project-xmas-preview] label",
-                    ),
+                    ...nearby,
                     ...document.querySelectorAll<HTMLElement>("[role='listbox'], [role='dialog'], dialog[open]"),
                 ]),
             ].filter((element) => !stack?.contains(element) && element.getBoundingClientRect().width > 0);

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import SearchPage from "@/app/stillinger/(sok)/page";
+import FavouritesProvider from "@/app/stillinger/favoritter/_components/FavouritesProvider";
 import { ProjectXmasPreview } from "@/features/projectXmas/ProjectXmasPreview";
 import type { UrlSearchParams } from "@/types/routing";
 
@@ -8,8 +9,10 @@ export default async function Page({ searchParams }: Readonly<{ searchParams: Pr
         notFound();
     }
     return (
-        <ProjectXmasPreview>
-            <SearchPage searchParams={searchParams} />
-        </ProjectXmasPreview>
+        <FavouritesProvider>
+            <ProjectXmasPreview>
+                <SearchPage searchParams={searchParams} />
+            </ProjectXmasPreview>
+        </FavouritesProvider>
     );
 }
