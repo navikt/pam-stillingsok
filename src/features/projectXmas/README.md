@@ -36,7 +36,7 @@ scenekoden. Søkekortet ser ut som før.
 | `SnowballScene.tsx` og `snowballMotion.ts` | Kastet og snøballflekken 17. desember |
 | `*Art.generated.tsx` | Genererte SVG-komponenter |
 | `art-source/` | Redigerbare SVG-kilder som generatorene bruker |
-| `__fixtures__/scenes/` | 48 statiske SVG-er til generatorer og tester, ikke public-filer |
+| `__fixtures__/scenes/` | 48 statiske SVG-er som generatorene bygger videre på, ikke public-filer |
 
 Featuren finner selv søkefeltet, hovedinnholdet, headerne og åpne dialoger.
 Scenene lastes først når pynten er aktiv. Feilet lasting utelater pynten uten å

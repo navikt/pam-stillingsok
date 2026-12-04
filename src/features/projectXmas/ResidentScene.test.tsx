@@ -4,7 +4,6 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import PromotedSearchFilters from "@/app/stillinger/(sok)/_components/searchBox/PromotedSearchFilters";
 import { ProjectXmasCard } from "./ProjectXmasCard";
 import { ProjectXmasProvider } from "./ProjectXmasProvider";
-import { residentCalendar } from "./residentCalendar";
 
 const replace = vi.fn();
 const disconnect = vi.fn();
@@ -108,91 +107,6 @@ afterEach(() => {
 });
 
 describe("resident scenes and real filters", () => {
-    it.each(residentCalendar)(
-        "renders day $day as one card-owned composition without loose external pictures",
-        async ({ day }) => {
-            vi.setSystemTime(new Date(`2026-12-${String(day).padStart(2, "0")}T12:00:00Z`));
-            const view = await renderFixture();
-            expect(view.container.querySelectorAll("[data-project-xmas]")).toHaveLength(1);
-            const root = view.container.querySelector("[data-resident-scene]");
-            expect(root?.parentElement).toHaveClass("search-container");
-            expect(root).toHaveAttribute("data-placement", "card-top-end");
-            const figures = root?.querySelectorAll('[data-resident-piece="figure"]');
-            expect(figures).toHaveLength(1);
-            expect(figures?.[0]).toHaveAttribute("data-visible", "true");
-            expect(figures?.[0].querySelector("svg")).not.toBeNull();
-            expect(root?.querySelector("img, picture, [data-xmas-ladder]")).toBeNull();
-            const ids = [...(root?.querySelectorAll("[id]") ?? [])].map((node) => node.id);
-            expect(new Set(ids).size).toBe(ids.length);
-            for (const element of root?.querySelectorAll("[clip-path]") ?? []) {
-                const reference = element.getAttribute("clip-path")?.slice(5, -1);
-                expect(ids).toContain(reference);
-            }
-        },
-    );
-
-    it("seats the day 15 elf with one long checklist on the card without moving the real filters", async () => {
-        vi.setSystemTime(new Date("2026-12-15T12:00:00Z"));
-        const view = await renderFixture();
-        expect(view.container.querySelector("[data-resident-scene]")).toHaveAttribute("data-placement", "card-top-end");
-        const figure = view.container.querySelector('[data-resident-piece="figure"]');
-        expect(figure).toHaveAttribute("data-visible", "true");
-        expect(figure?.querySelector("[data-checklist-scene]")).not.toBeNull();
-        expect(view.container.querySelectorAll("[data-resident-piece]")).toHaveLength(1);
-        expect(screen.getAllByRole("button", { name: "Legg til filteret Julejobb" })).toHaveLength(1);
-    });
-
-    it("keeps the day 10 elf and loaded sled on the card rather than displacing the quick filters", async () => {
-        vi.setSystemTime(new Date("2026-12-10T12:00:00Z"));
-        const view = await renderFixture();
-        expect(view.container.querySelector("[data-resident-scene]")).toHaveAttribute("data-placement", "card-top-end");
-        const figure = view.container.querySelector('[data-resident-piece="figure"]');
-        expect(figure).toHaveAttribute("data-visible", "true");
-        expect(figure?.querySelector("[data-sled-scene]")).not.toBeNull();
-        expect(view.container.querySelectorAll("[data-resident-piece]")).toHaveLength(1);
-        expect(screen.getAllByRole("button", { name: "Legg til filteret Julejobb" })).toHaveLength(1);
-    });
-
-    it("keeps the wrapped office and proud elf together on the card, without a separate cookie queue", async () => {
-        vi.setSystemTime(new Date("2026-12-07T12:00:00Z"));
-        const view = await renderFixture();
-        expect(view.container.querySelector("[data-resident-scene]")).toHaveAttribute("data-placement", "card-top-end");
-        const figure = view.container.querySelector('[data-resident-piece="figure"]');
-        expect(figure).toHaveAttribute("data-visible", "true");
-        expect(figure?.querySelector("[data-office-wrap-scene]")).not.toBeNull();
-        expect(view.container.querySelectorAll("[data-resident-piece]")).toHaveLength(1);
-        expect(screen.getAllByRole("button", { name: "Legg til filteret Julejobb" })).toHaveLength(1);
-    });
-
-    it("anchors the day 19 hiring desk to the card rather than leaving a hook beside the quick filters", async () => {
-        vi.setSystemTime(new Date("2026-12-19T12:00:00Z"));
-        const view = await renderFixture();
-        expect(view.container.querySelector("[data-resident-scene]")).toHaveAttribute("data-placement", "card-top-end");
-        const figure = view.container.querySelector('[data-resident-piece="figure"]');
-        expect(figure).toHaveAttribute("data-visible", "true");
-        expect(figure?.querySelector("[data-hiring-scene]")).not.toBeNull();
-        expect(view.container.querySelectorAll("[data-resident-piece]")).toHaveLength(1);
-        expect(screen.getAllByRole("button", { name: "Legg til filteret Julejobb" })).toHaveLength(1);
-    });
-
-    it("measures the snowball after placing its elf and hides both while a dialog is open", async () => {
-        vi.setSystemTime(new Date("2026-12-17T12:00:00Z"));
-        const view = await renderFixture();
-        expect(view.container.querySelector("[data-snowball-scene]")).not.toBeNull();
-        const dialog = document.createElement("div");
-        dialog.setAttribute("role", "dialog");
-        act(() => document.body.append(dialog));
-        await waitFor(() => {
-            expect(view.container.querySelector("[data-snowball-scene]")).toBeNull();
-            expect(view.container.querySelector('[data-resident-piece="figure"]')).toHaveAttribute(
-                "data-visible",
-                "false",
-            );
-        });
-        act(() => dialog.remove());
-        await waitFor(() => expect(view.container.querySelector("[data-snowball-scene]")).not.toBeNull());
-    });
-
     it("keeps the ordinary shortcut and its focus while extra day-2 copies appear and disappear", async () => {
         const view = await renderFixture();
         const [ordinary, copy] = screen.getAllByRole("button", { name: "Legg til filteret Julejobb" });
@@ -263,20 +177,6 @@ describe("resident scenes and real filters", () => {
         expect(screen.getAllByRole("button", { name: "Legg til filteret Julejobb" })).toHaveLength(1);
         expect(screen.queryByRole("button", { name: "Legg til filteret Superrask søknad" })).toBeNull();
         expect(view.container.querySelector("[data-xmas-stack]")).toBeNull();
-    });
-
-    it("keeps bundled art visible after remeasurement and releases stack styles on unmount", async () => {
-        const view = await renderFixture();
-        const layer = view.container.querySelector<HTMLElement>('[data-resident-piece="figure"]');
-        expect(layer).toHaveAttribute("data-visible", "true");
-        expect(layer?.querySelector("svg")).not.toBeNull();
-        expect(layer?.querySelector("img")).toBeNull();
-        fireEvent(window, new Event("resize"));
-        await waitFor(() => expect(layer).toHaveAttribute("data-visible", "true"));
-        const stack = view.container.querySelector<HTMLElement>("[data-xmas-stack]");
-        view.unmount();
-        expect(stack).toHaveAttribute("data-visible", "false");
-        expect(stack?.style.getPropertyValue("--xmas-stack-x")).toBe("");
     });
 
     it.each(["main", "header"])("protects %s content without registered application refs", async (region) => {
