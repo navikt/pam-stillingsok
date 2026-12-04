@@ -155,30 +155,44 @@ export function ResidentScene({ day, card }: Readonly<{ day: Day; card: HTMLElem
                             : cardRect.left + cardRect.width * (viewport < 359 ? 0.7 : 0.65) - width / 2;
                     }
                     bounds = rectangle(left, cardRect.top - height * scene.contact, width, height);
-                    if (!desktop && !isSafe(bounds, protectedRects, viewport)) {
-                        // Below desktop the card sits right under the header: centre the figure between logo and menu.
-                        const row = protectedRects.filter(
-                            (rect) => rect.bottom > bounds.top && rect.top < cardRect.top && rect.width < viewport / 2,
-                        );
-                        const gapLeft = Math.max(
-                            0,
-                            ...row.filter((rect) => rect.left + rect.right < viewport).map((rect) => rect.right),
-                        );
-                        const gapRight = Math.min(
-                            viewport,
-                            ...row.filter((rect) => rect.left + rect.right >= viewport).map((rect) => rect.left),
-                        );
-                        const scale = Math.min(1, (gapRight - gapLeft - 24) / width);
-                        if (scale >= 0.6) {
-                            const centred = rectangle(
-                                (gapLeft + gapRight - width * scale) / 2,
-                                cardRect.top - height * scale * scene.contact,
-                                width * scale,
-                                height * scale,
-                            );
-                            if (isSafe(centred, protectedRects, viewport)) {
-                                bounds = centred;
+                    if (!isSafe(bounds, protectedRects, viewport)) {
+                        // When the card sits close to the header, place the figure in the widest free gap of the header row.
+                        const row = protectedRects
+                            .filter(
+                                (rect) =>
+                                    rect.bottom > bounds.top && rect.top < cardRect.top && rect.width < viewport / 2,
+                            )
+                            .sort((a, b) => a.left - b.left);
+                        const gaps: [number, number][] = [];
+                        let cursor = 0;
+                        for (const rect of [...row, { left: viewport, right: viewport }]) {
+                            if (rect.left > cursor) {
+                                gaps.push([cursor, rect.left]);
                             }
+                            cursor = Math.max(cursor, rect.right);
+                        }
+                        const preferred = bounds.left + width / 2;
+                        const candidates = gaps
+                            .map(([start, end]) => [Math.max(start, cardRect.left), Math.min(end, cardRect.right)])
+                            .map(([start, end]) => ({ start, end, scale: Math.min(1, (end - start - 24) / width) }))
+                            .filter(({ scale }) => scale >= 0.6)
+                            .map(({ start, end, scale }) =>
+                                rectangle(
+                                    (start + end - width * scale) / 2,
+                                    cardRect.top - height * scale * scene.contact,
+                                    width * scale,
+                                    height * scale,
+                                ),
+                            )
+                            .filter((candidate) => isSafe(candidate, protectedRects, viewport))
+                            .sort(
+                                (a, b) =>
+                                    b.width - a.width ||
+                                    Math.abs(a.left + a.width / 2 - preferred) -
+                                        Math.abs(b.left + b.width / 2 - preferred),
+                            );
+                        if (candidates[0]) {
+                            bounds = candidates[0];
                         }
                     }
                     if (!isSafe(bounds, protectedRects, viewport)) {

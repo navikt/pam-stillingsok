@@ -179,28 +179,36 @@ describe("resident scenes and real filters", () => {
         expect(view.container.querySelector("[data-xmas-stack]")).toBeNull();
     });
 
-    it.each(["main", "header"])("protects %s content without registered application refs", async (region) => {
-        vi.setSystemTime(new Date("2026-12-03T12:00:00Z"));
-        const view = await renderFixture();
-        const figure = view.container.querySelector('[data-resident-piece="figure"]');
-        const obstacle = document.createElement("h2");
-        obstacle.dataset.testObstacle = "true";
-        obstacle.textContent = "Protected heading";
-        const header = document.createElement("header");
-        act(() => {
-            if (region === "header") {
-                header.append(obstacle);
-                document.body.prepend(header);
-            } else {
-                view.container.querySelector("main")?.prepend(obstacle);
-            }
-        });
-        await waitFor(() => expect(figure).toHaveAttribute("data-visible", "false"));
-        act(() => {
-            obstacle.remove();
-            header.remove();
-        });
-        await waitFor(() => expect(figure).toHaveAttribute("data-visible", "true"));
-        expect(screen.getByRole("textbox", { name: "Search" })).toBeInTheDocument();
-    });
+    it.each(["main", "header"])(
+        "moves the figure clear of %s content without registered application refs",
+        async (region) => {
+            vi.setSystemTime(new Date("2026-12-03T12:00:00Z"));
+            const view = await renderFixture();
+            const figure = view.container.querySelector('[data-resident-piece="figure"]');
+            const obstacle = document.createElement("h2");
+            obstacle.dataset.testObstacle = "true";
+            obstacle.textContent = "Protected heading";
+            const header = document.createElement("header");
+            act(() => {
+                if (region === "header") {
+                    header.append(obstacle);
+                    document.body.prepend(header);
+                } else {
+                    view.container.querySelector("main")?.prepend(obstacle);
+                }
+            });
+            await waitFor(() => {
+                expect(figure).toHaveAttribute("data-visible", "true");
+                const left = 200 + Number.parseFloat((figure as HTMLElement).style.getPropertyValue("--resident-x"));
+                expect(left + 144).toBeLessThanOrEqual(792);
+            });
+            act(() => {
+                obstacle.remove();
+                header.remove();
+            });
+            await waitFor(() => expect((figure as HTMLElement).style.getPropertyValue("--resident-x")).toBe("632px"));
+            expect(figure).toHaveAttribute("data-visible", "true");
+            expect(screen.getByRole("textbox", { name: "Search" })).toBeInTheDocument();
+        },
+    );
 });
