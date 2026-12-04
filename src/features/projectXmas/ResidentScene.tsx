@@ -155,6 +155,32 @@ export function ResidentScene({ day, card }: Readonly<{ day: Day; card: HTMLElem
                             : cardRect.left + cardRect.width * (viewport < 359 ? 0.7 : 0.65) - width / 2;
                     }
                     bounds = rectangle(left, cardRect.top - height * scene.contact, width, height);
+                    if (!desktop && !isSafe(bounds, protectedRects, viewport)) {
+                        // Below desktop the card sits right under the header: centre the figure between logo and menu.
+                        const row = protectedRects.filter(
+                            (rect) => rect.bottom > bounds.top && rect.top < cardRect.top && rect.width < viewport / 2,
+                        );
+                        const gapLeft = Math.max(
+                            0,
+                            ...row.filter((rect) => rect.left + rect.right < viewport).map((rect) => rect.right),
+                        );
+                        const gapRight = Math.min(
+                            viewport,
+                            ...row.filter((rect) => rect.left + rect.right >= viewport).map((rect) => rect.left),
+                        );
+                        const scale = Math.min(1, (gapRight - gapLeft - 24) / width);
+                        if (scale >= 0.6) {
+                            const centred = rectangle(
+                                (gapLeft + gapRight - width * scale) / 2,
+                                cardRect.top - height * scale * scene.contact,
+                                width * scale,
+                                height * scale,
+                            );
+                            if (isSafe(centred, protectedRects, viewport)) {
+                                bounds = centred;
+                            }
+                        }
+                    }
                     if (!isSafe(bounds, protectedRects, viewport)) {
                         const fallback = rectangle(
                             cardRect.right - (desktop ? 64 : 40) - 24,
