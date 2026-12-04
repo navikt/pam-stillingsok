@@ -1020,3 +1020,10 @@
         transform: translateY(-3px);
     }
 }
+
+.preview {
+    position: absolute;
+    top: 40rem;
+    left: var(--ax-space-16);
+    z-index: 1;
+}
