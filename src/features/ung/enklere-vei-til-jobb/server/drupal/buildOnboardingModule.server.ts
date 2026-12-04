@@ -16,6 +16,7 @@ import {
     type TaxonomyVocabulary,
 } from "@/features/ung/enklere-vei-til-jobb/server/drupal/drupalClient.server";
 import { onboardingDefinition } from "@/features/ung/enklere-vei-til-jobb/server/local/onboardingDefinition";
+import { ABOUT_SERVICE_GOAL_ID } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
 import type { SharedContentResult } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentResult";
 
 // Appen eier den faste koblingen fra dimensjon til taxonomy-vokabular og Drupal-filterfelt
@@ -78,6 +79,7 @@ export async function buildOnboardingModule(
 
         for (const questionDefinition of stepDefinition.questions) {
             const options: AnswerOption[] = [...(termsByDimension.get(questionDefinition.dimension) ?? [])]
+                .filter((term) => term.id !== ABOUT_SERVICE_GOAL_ID)
                 .sort(compareTaxonomyTerms)
                 .map((term) => ({
                     id: term.id,

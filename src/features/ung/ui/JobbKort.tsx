@@ -1,5 +1,5 @@
 import { FigureChristmasPresent } from "@navikt/arbeidsplassen-react";
-import { HStack, LinkCard, VStack } from "@navikt/ds-react";
+import { HGrid, LinkCard, VStack } from "@navikt/ds-react";
 import { LinkCardDescription, LinkCardTitle } from "@navikt/ds-react/LinkCard";
 import TrackedAkselNextLinkCardAnchor from "@/app/_common/components/AkselNextLinkCardAnchor/TrackedAkselNextLinkCardAnchor";
 import { trackingEvent } from "@/app/_common/umami/trackingEvent";
@@ -8,8 +8,8 @@ import FigureHolding18PlusSign from "@/features/ung/ui/FigureHolding18PlusSign";
 
 function JobbKort() {
     return (
-        <HStack gap="space-16" className="responsive-cards">
-            <LinkCard className="linkcard-hover-underline" data-ung-link-card="blue" style={{ flex: 1 }}>
+        <HGrid columns={{ xs: 1, md: 3 }} gap="space-16">
+            <LinkCard className="linkcard-hover-underline" data-ung-link-card="raised">
                 <VStack asChild gap="space-8">
                     <LinkCardTitle>
                         <FigureChristmasPresent />
@@ -30,7 +30,7 @@ function JobbKort() {
                     Mange trenger ekstra hjelp i jula. Se julejobber over hele Norge.
                 </LinkCardDescription>
             </LinkCard>
-            <LinkCard className="linkcard-hover-underline" data-ung-link-card="blue" style={{ flex: 1 }}>
+            <LinkCard className="linkcard-hover-underline" data-ung-link-card="raised">
                 <VStack asChild gap="space-8">
                     <LinkCardTitle>
                         <FigureHolding18PlusSign />
@@ -49,7 +49,7 @@ function JobbKort() {
                 </VStack>
                 <LinkCardDescription>Se jobber du kan søke på selv om du er under 18.</LinkCardDescription>
             </LinkCard>
-            <LinkCard className="linkcard-hover-underline" data-ung-link-card="blue" style={{ flex: 1 }}>
+            <LinkCard className="linkcard-hover-underline" data-ung-link-card="raised">
                 <VStack asChild gap="space-8">
                     <LinkCardTitle>
                         <FigureEnteringDoorAlt />
@@ -70,7 +70,7 @@ function JobbKort() {
                     Ingen erfaring? Ingen problem, se stillinger uten krav til erfaring.
                 </LinkCardDescription>
             </LinkCard>
-        </HStack>
+        </HGrid>
     );
 }
 export default JobbKort;

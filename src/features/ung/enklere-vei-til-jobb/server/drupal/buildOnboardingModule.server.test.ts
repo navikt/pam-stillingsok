@@ -10,6 +10,7 @@ import type {
     TaxonomyTerm,
     TaxonomyVocabulary,
 } from "@/features/ung/enklere-vei-til-jobb/server/drupal/drupalClient.server";
+import { ABOUT_SERVICE_GOAL_ID } from "@/features/ung/enklere-vei-til-jobb/server/onboardingConfig.server";
 import type { SharedContentResult } from "@/features/ung/enklere-vei-til-jobb/server/sharedContentResult";
 
 const GOALS_PARENT_ID = "813d0e38-b09b-4362-bd0c-6b978cc16ecb";
@@ -141,6 +142,24 @@ describe("buildOnboardingModule", () => {
         expect(result.ok && result.data.module.steps[2]?.questions[0]?.options.map((option) => option.label)).toEqual([
             "Finne jobber",
             "Støtte og hjelp",
+        ]);
+    });
+
+    it("skjuler «Om tjenesten» fra målene fordi resultatsida har et eget kort for tjenesten", async () => {
+        const client = createClient({
+            taxonomy: {
+                ...FULL_TAXONOMY,
+                situations: {
+                    ok: true,
+                    data: [term(GOAL_FIND_JOB, "Finne jobber", 0), term(ABOUT_SERVICE_GOAL_ID, "Om tjenesten", 1)],
+                },
+            },
+        });
+
+        const result = await buildOnboardingModule(client, GOALS_PARENT_ID);
+
+        expect(result.ok && result.data.module.steps[2]?.questions[0]?.options.map((option) => option.label)).toEqual([
+            "Finne jobber",
         ]);
     });
 

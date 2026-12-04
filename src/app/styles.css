@@ -393,10 +393,6 @@ skyra-survey {
 }
 
 @media (max-width: 767px) {
-    .responsive-cards {
-        flex-direction: column;
-    }
-
     .mb-responsive {
         margin-bottom: var(--ax-space-40);
     }
