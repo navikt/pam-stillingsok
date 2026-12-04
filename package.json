@@ -104,6 +104,10 @@
             "pnpm run generate:page-info-config",
             "git add src/app/(artikler)/pageInfoConfig.generated.ts"
         ],
+        "src/app/ung/artikler/**/page.tsx": [
+            "pnpm run generate:page-info-config",
+            "git add src/app/(artikler)/pageInfoConfig.generated.ts"
+        ],
         "./*/**/*.{js,jsx,ts,tsx,json}": [
             "pnpm biome check --write --no-errors-on-unmatched"
         ],
