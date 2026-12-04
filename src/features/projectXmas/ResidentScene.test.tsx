@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import PromotedSearchFilters from "@/app/stillinger/(sok)/_components/searchBox/PromotedSearchFilters";
 import { ProjectXmasCard } from "./ProjectXmasCard";
 import { ProjectXmasProvider } from "./ProjectXmasProvider";
@@ -44,6 +44,11 @@ function Fixture({ enabled = true }: Readonly<{ enabled?: boolean }>) {
         </ProjectXmasProvider>
     );
 }
+
+// Warm the lazy chunk so the first waitFor does not time out on slow CI runners.
+beforeAll(async () => {
+    await import("./ResidentScene");
+});
 
 beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"] });
