@@ -35,8 +35,6 @@ scenekoden. Søkekortet ser ut som før.
 | `ProjectXmasFilterStack.tsx` | Ekstra, fungerende filterknapper bare 2. desember |
 | `SnowballScene.tsx` og `snowballMotion.ts` | Kastet og snøballflekken 17. desember |
 | `*Art.generated.tsx` | Genererte SVG-komponenter |
-| `art-source/` | Redigerbare SVG-kilder som generatorene bruker |
-| `__fixtures__/scenes/` | 48 statiske SVG-er som generatorene bygger videre på, ikke public-filer |
 
 Featuren finner selv søkefeltet, hovedinnholdet, headerne og åpne dialoger.
 Scenene lastes først når pynten er aktiv. Feilet lasting utelater pynten uten å
@@ -47,29 +45,15 @@ Det vanlige Julejobb-filteret beholder plasseringen og oppførselen sin.
 Bare én fil i `public/projectXmas/props/` brukes av nettsiden:
 `wrapping-pattern.svg`. Selve figurene rendres som inline SVG.
 
-## Endre og generere scener
+## Endre scener
 
-Endre SVG-kildene i `art-source/` eller generatorene, ikke
-`*Art.generated.tsx` eller testdataene for hånd:
-
-```bash
-pnpm exec tsx scripts/generate-project-xmas.ts
-pnpm exec biome check --write src/features/projectXmas
-```
-
-Hovedgeneratoren lager de godkjente komposisjonene for 23. og 24. desember og
-kjører deretter `generate-project-xmas-resident.ts` for resten. Den skriver
-SVG-komponenter, statiske testdata og de to public-teksturene.
-
-Kildetegningene ligger i [`art-source/`](art-source/), fordelt på `characters/`,
-`props/` og `scenes/`. Bare SVG-ene generatorene bruker er beholdt.
-`scenes/` inneholder utgangspunktet for gaveboksen 23. desember.
-Generatorene trenger ingen eksterne designpakker eller dokumentasjonsbilder.
+Generatoren og SVG-kildene er fjernet fra repoet for å holde PR-en liten.
+Endre `*Art.generated.tsx` direkte ved små justeringer.
 
 ```bash
 pnpm test src/features/projectXmas 'src/app/stillinger/(sok)/_components/searchBox'
 pnpm compileTS
-pnpm exec biome check src/features/projectXmas scripts/generate-project-xmas.ts scripts/generate-project-xmas-resident.ts
+pnpm exec biome check src/features/projectXmas
 pnpm exec stylelint src/features/projectXmas/ResidentScene.module.css
 ```
 
@@ -83,9 +67,8 @@ To eksisterende UI-filer har direkte koblinger til featuren:
    maksbredden og klassene `search-container bg-brand-green-subtle` fra
    `ProjectXmasCard.tsx`, men ikke scenehåndteringen.
 
-Slett deretter denne featuremappen, `src/app/dev/project-xmas/`,
-`scripts/generate-project-xmas.ts`, `scripts/generate-project-xmas-resident.ts`
-og `public/projectXmas/`. Fjern flagget fra miljøene der det er satt.
+Slett deretter denne featuremappen, `src/app/dev/project-xmas/` og
+`public/projectXmas/`. Fjern flagget fra miljøene der det er satt.
 
 Behold det vanlige Julejobb-filteret og søkets ordinære `xmasJob`-filter. De har
 ingen featureavhengighet.
