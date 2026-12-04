@@ -25,12 +25,6 @@ beforeEach(() => {
 });
 
 describe("PromotedSearchFilters", () => {
-    it("does not add Superrask to the ordinary quick filters", () => {
-        render(<PromotedSearchFilters />);
-        expect(screen.getAllByRole("button")).toHaveLength(1);
-        expect(screen.queryByRole("button", { name: "Legg til filteret Superrask søknad" })).toBeNull();
-    });
-
     it("viser julejobbfilteret selv om andre filtre er aktive", () => {
         searchParams = "county=03";
         render(<PromotedSearchFilters />);

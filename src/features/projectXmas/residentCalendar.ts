@@ -4,8 +4,26 @@ export type ResidentScene = Readonly<{
     day: Day;
     pose: string;
     tool: string;
-    motion: "carry" | "work" | "peek" | "rest" | "chimney" | "tree" | "sled" | "checklist" | "throw";
-    frame?: "paper" | "yarn" | "lights" | "gift" | "icing";
+    motion:
+        | "carry"
+        | "work"
+        | "peek"
+        | "rest"
+        | "hire"
+        | "wrap"
+        | "sled"
+        | "checklist"
+        | "throw"
+        | "chain"
+        | "slide"
+        | "bake"
+        | "snowman"
+        | "tower"
+        | "ladder"
+        | "haul"
+        | "jobs"
+        | "lights-on";
+    frame?: "paper" | "yarn" | "lights" | "gift";
     width: number;
     height: number;
     compactWidth: number;
@@ -42,18 +60,18 @@ export const residentCalendar: readonly ResidentScene[] = [
     scene(2, "elf-pull", "packing-label", "carry"),
     scene(3, "elf-reach", "paint-roller", "work"),
     scene(4, "elf-pull", "paper-tail", "work", { frame: "paper" }),
-    scene(5, "elf-wave", "chimney", "chimney", { width: 88, height: 104, compactWidth: 58, compactHeight: 72 }),
+    scene(5, "elf-bake", "snowball", "snowman", wide),
     scene(6, "elf-reach", "light-string", "work", { frame: "lights" }),
-    scene(7, "elf-reach", "toilet-roll", "tree", { width: 152 }),
-    scene(8, "elf-reach", "glue-tube", "work"),
-    scene(9, "elf-bake", "rolling-pin", "work"),
+    scene(7, "elf-bake", "gift", "wrap", wide),
+    scene(8, "elf-bake", "gift", "jobs", wide),
+    scene(9, "elf-rest", "glue-tube", "chain", wide),
     scene(10, "elf-pull", "sled", "sled", wide),
-    scene(11, "elf-front", "broom", "work"),
+    scene(11, "elf-rest", "sled", "slide", wide),
     scene(12, "elf-pull", "yarn-ball", "work", { frame: "yarn" }),
     scene(13, "elf-front", "lucia-crown", "peek"),
-    scene(14, "elf-reach", "ribbon-tails", "work"),
+    scene(14, "elf-bake", "tree", "haul", wide),
     scene(15, "elf-rest", "pencil", "checklist", wide),
-    scene(16, "elf-front", "sticky-plan", "carry"),
+    scene(16, "elf-bake", "cookie-pepperkake", "bake", wide),
     scene(17, "elf-wave", "snowball", "throw", {
         width: 72,
         height: 104,
@@ -61,11 +79,11 @@ export const residentCalendar: readonly ResidentScene[] = [
         compactHeight: 72,
         contact: 0.99,
     }),
-    scene(18, "elf-front", "plug", "work", { frame: "lights" }),
-    scene(19, "elf-bake", "sponge", "work"),
+    scene(18, "elf-bake", "light-string", "lights-on", { ...wide, frame: "lights" }),
+    scene(19, "elf-bake", "gift", "hire", wide),
     scene(20, "elf-pull", "ribbon-tails", "work", { frame: "gift" }),
-    scene(21, "elf-back", "candy-dots", "work", { frame: "icing" }),
-    scene(22, "elf-bake", "broom", "work"),
+    scene(21, "elf-bake", "gift", "tower", wide),
+    scene(22, "elf-bake", "tree", "ladder", wide),
     scene(23, "elf-front", "gift", "peek", approved),
     scene(24, "elf-rest", "light-string", "rest", approved),
 ];

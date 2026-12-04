@@ -48,7 +48,6 @@ function Fixture({ enabled = true }: Readonly<{ enabled?: boolean }>) {
 beforeEach(() => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date("2026-12-02T12:00:00Z"));
-    sessionStorage.clear();
     searchParams = "";
     replace.mockClear();
     disconnect.mockClear();
@@ -149,24 +148,24 @@ describe("resident scenes and real filters", () => {
         expect(screen.getAllByRole("button", { name: "Legg til filteret Julejobb" })).toHaveLength(1);
     });
 
-    it("keeps the decorated tree and laughing elf together on the card, without a separate cookie queue", async () => {
+    it("keeps the wrapped office and proud elf together on the card, without a separate cookie queue", async () => {
         vi.setSystemTime(new Date("2026-12-07T12:00:00Z"));
         const view = await renderFixture();
         expect(view.container.querySelector("[data-resident-scene]")).toHaveAttribute("data-placement", "card-top-end");
         const figure = view.container.querySelector('[data-resident-piece="figure"]');
         expect(figure).toHaveAttribute("data-visible", "true");
-        expect(figure?.querySelector("[data-tree-scene]")).not.toBeNull();
+        expect(figure?.querySelector("[data-office-wrap-scene]")).not.toBeNull();
         expect(view.container.querySelectorAll("[data-resident-piece]")).toHaveLength(1);
         expect(screen.getAllByRole("button", { name: "Legg til filteret Julejobb" })).toHaveLength(1);
     });
 
-    it("anchors the day 5 chimney to the card rather than leaving a hook beside the quick filters", async () => {
-        vi.setSystemTime(new Date("2026-12-05T12:00:00Z"));
+    it("anchors the day 19 hiring desk to the card rather than leaving a hook beside the quick filters", async () => {
+        vi.setSystemTime(new Date("2026-12-19T12:00:00Z"));
         const view = await renderFixture();
         expect(view.container.querySelector("[data-resident-scene]")).toHaveAttribute("data-placement", "card-top-end");
         const figure = view.container.querySelector('[data-resident-piece="figure"]');
         expect(figure).toHaveAttribute("data-visible", "true");
-        expect(figure?.querySelector("[data-chimney-scene]")).not.toBeNull();
+        expect(figure?.querySelector("[data-hiring-scene]")).not.toBeNull();
         expect(view.container.querySelectorAll("[data-resident-piece]")).toHaveLength(1);
         expect(screen.getAllByRole("button", { name: "Legg til filteret Julejobb" })).toHaveLength(1);
     });

@@ -2,10 +2,8 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import SearchCombobox from "@/app/stillinger/(sok)/_components/searchBox/SearchCombobox";
-import { PREFERENCE_KEY } from "./config";
 import { ProjectXmasCard } from "./ProjectXmasCard";
 import { ProjectXmasProvider } from "./ProjectXmasProvider";
-import { ProjectXmasSettings } from "./ProjectXmasSettings";
 
 const replace = vi.fn();
 vi.mock("@/app/_common/umami", () => ({ track: vi.fn() }));
@@ -23,7 +21,6 @@ function SearchContent() {
                 <ProjectXmasCard>
                     <SearchCombobox options={[]} />
                 </ProjectXmasCard>
-                <ProjectXmasSettings />
             </main>
         </>
     );
@@ -44,7 +41,6 @@ beforeEach(() => {
         "matchMedia",
         vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
     );
-    sessionStorage.clear();
     replace.mockClear();
 });
 
@@ -93,42 +89,10 @@ describe("the calendar in the existing search", () => {
         expect(screen.queryByRole("img")).not.toBeInTheDocument();
     });
 
-    it("toggles the setting with Space without moving focus and preserves the opt-out on remount", async () => {
-        const user = userEvent.setup();
-        const view = render(<Calendar />);
-        const toggle = screen.getByRole("checkbox", { name: "Vis julepynt" });
-        expect(toggle).toBeChecked();
-        toggle.focus();
-        await user.keyboard(" ");
-        expect(toggle).not.toBeChecked();
-        expect(toggle).toHaveFocus();
-        expect(view.container.querySelector("[data-project-xmas]")).toBeNull();
-        expect(sessionStorage.getItem(PREFERENCE_KEY)).toBe("true");
-        view.unmount();
-        const remounted = render(<Calendar />);
-        expect(screen.getByRole("checkbox", { name: "Vis julepynt" })).not.toBeChecked();
-        expect(remounted.container.querySelector("[data-project-xmas]")).toBeNull();
-        await user.click(screen.getByRole("checkbox", { name: "Vis julepynt" }));
-        expect(remounted.container.querySelector("[data-project-xmas]")).toBeInTheDocument();
-    });
-
-    it("loads neither decorations nor settings with the feature flag off", () => {
+    it("loads no decorations with the feature flag off", () => {
         const { container } = render(<Calendar enabled={false} />);
         expect(container.querySelector("[data-project-xmas]")).toBeNull();
-        expect(screen.queryByRole("checkbox", { name: "Vis julepynt" })).not.toBeInTheDocument();
         expect(screen.getByRole("combobox", { name: "Sted, yrke eller søkeord" })).toBeInTheDocument();
-    });
-
-    it("keeps the opt-out in memory when writing to storage fails", async () => {
-        vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-            throw new Error("Storage disabled");
-        });
-        const user = userEvent.setup();
-        const view = render(<Calendar />);
-        await user.click(screen.getByRole("checkbox", { name: "Vis julepynt" }));
-        view.rerender(<Calendar />);
-        expect(screen.getByRole("checkbox", { name: "Vis julepynt" })).not.toBeChecked();
-        expect(view.container.querySelector("[data-project-xmas]")).toBeNull();
     });
 
     it("hides the calendar after the campaign when the tab becomes visible", () => {

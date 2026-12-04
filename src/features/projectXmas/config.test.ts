@@ -1,11 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { parseDay } from "./calendar";
-import { getCampaignDate, PREFERENCE_KEY, readHiddenPreference } from "./config";
-
-afterEach(() => {
-    sessionStorage.clear();
-    vi.restoreAllMocks();
-});
+import { getCampaignDate } from "./config";
 
 describe("campaign boundaries in Oslo", () => {
     it.each([
@@ -22,24 +17,5 @@ describe("campaign boundaries in Oslo", () => {
 
     it.each([undefined, "day-24", "unknown", {}, 0, 25, 1.5, "6", NaN])("rejects invalid dev day %j", (value) => {
         expect(parseDay(value)).toBeNull();
-    });
-});
-
-describe("hidden preference", () => {
-    it("respects a saved opt-out", () => {
-        sessionStorage.setItem(PREFERENCE_KEY, "true");
-        expect(readHiddenPreference()).toBe(true);
-    });
-
-    it.each(["invalid JSON", "{}", '"true"', "null"])("ignores invalid stored data %s", (value) => {
-        sessionStorage.setItem(PREFERENCE_KEY, value);
-        expect(readHiddenPreference()).toBe(false);
-    });
-
-    it("tolerates unavailable storage", () => {
-        vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-            throw new Error("Storage disabled");
-        });
-        expect(readHiddenPreference()).toBe(false);
     });
 });

@@ -8,7 +8,7 @@ export type Rectangle = Readonly<{
 }>;
 export type Point = Readonly<{ x: number; y: number }>;
 
-export function intersects(decoration: Rectangle, content: Rectangle, clearance = 8): boolean {
+function intersects(decoration: Rectangle, content: Rectangle, clearance = 8): boolean {
     return (
         content.width > 0 &&
         content.height > 0 &&

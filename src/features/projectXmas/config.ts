@@ -1,7 +1,4 @@
-import { z } from "zod";
-
-export const CAMPAIGN_YEAR = 2026;
-export const PREFERENCE_KEY = `projectXmas:${CAMPAIGN_YEAR}:hidden`;
+const CAMPAIGN_YEAR = 2026;
 
 const osloDate = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Oslo",
@@ -19,13 +16,4 @@ export function getCampaignDate(now: Date): string | null {
         return null;
     }
     return date;
-}
-
-export function readHiddenPreference(): boolean {
-    try {
-        const parsed = z.boolean().safeParse(JSON.parse(sessionStorage.getItem(PREFERENCE_KEY) ?? "false"));
-        return parsed.success && parsed.data;
-    } catch {
-        return false;
-    }
 }

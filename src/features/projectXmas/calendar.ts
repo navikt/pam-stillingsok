@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { type ResidentScene, residentCalendar } from "./residentCalendar";
 
-export const daySchema = z.union([
+const daySchema = z.union([
     z.literal(1),
     z.literal(2),
     z.literal(3),

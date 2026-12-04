@@ -14,8 +14,6 @@ import Season from "@/app/stillinger/(sok)/_components/filters/Season";
 import Under18 from "@/app/stillinger/(sok)/_components/filters/Under18";
 import type { Postcode } from "@/app/stillinger/(sok)/_utils/fetchPostcodes";
 import type { FetchError } from "@/app/stillinger/(sok)/_utils/fetchTypes";
-import { useProjectXmas } from "@/features/projectXmas/ProjectXmasProvider";
-import { ProjectXmasSettings } from "@/features/projectXmas/ProjectXmasSettings";
 import EngagementType from "./Engagement";
 import Extent from "./Extent";
 import FilterAccordionItem from "./FilterAccordionItem";
@@ -39,7 +37,6 @@ export default function FiltersDesktop({
     searchResult,
     errors,
 }: FiltersDesktopProps) {
-    const xmas = useProjectXmas();
     return (
         <div>
             <Accordion>
@@ -125,14 +122,6 @@ export default function FiltersDesktop({
                 <FilterAccordionItem title="Hjemmekontor" watchKeys={["remote"]}>
                     <Remote initialValues={aggregations.remote} updatedValues={searchResult.aggregations.remote} />
                 </FilterAccordionItem>
-                {xmas?.available && (
-                    <Accordion.Item>
-                        <Accordion.Header>Visning</Accordion.Header>
-                        <Accordion.Content>
-                            <ProjectXmasSettings />
-                        </Accordion.Content>
-                    </Accordion.Item>
-                )}
             </Accordion>
         </div>
     );

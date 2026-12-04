@@ -17,10 +17,12 @@ På `/stillinger` vises dagens scene bare 1.–24. desember 2026 i `Europe/Oslo`
 `PROJECT_XMAS_ENABLED` er av med mindre verdien er nøyaktig `true`.
 År og datogrenser ligger i [config.ts](config.ts).
 
-Brukeren kan slå av «Vis julepynt» under **Visning** i desktopfiltrene og
-**Filter → Visning** på mobil. Valget gjelder fanens sesjon og lagres i
-`sessionStorage` med nøkkelen `projectXmas:2026:hidden`.
-Pynten forsvinner automatisk etter 24. desember. Flagget kan også settes til `false`.
+Pynten forsvinner automatisk etter 24. desember.
+
+## Skru av i produksjon
+
+Sett `PROJECT_XMAS_ENABLED=false` i `.env.production` og deploy. Da laster ikke
+scenekoden. Søkekortet ser ut som før.
 
 ## Kode og bilder
 
@@ -42,8 +44,8 @@ stoppe søket. Animasjonene er korte og endelige; redusert bevegelse gir statisk
 Dekorasjonen er skjult for skjermlesere. De interaktive ekstraknappene er ikke det.
 Det vanlige Julejobb-filteret beholder plasseringen og oppførselen sin.
 
-Bare to filer i `public/projectXmas/props/` brukes av nettsiden:
-`icing-edge.svg` og `wrapping-pattern.svg`. Selve figurene rendres som inline SVG.
+Bare én fil i `public/projectXmas/props/` brukes av nettsiden:
+`wrapping-pattern.svg`. Selve figurene rendres som inline SVG.
 
 ## Endre og generere scener
 
@@ -73,22 +75,18 @@ pnpm exec stylelint src/features/projectXmas/ResidentScene.module.css
 
 ## Fjerne featuren helt
 
-Fire eksisterende UI-filer har direkte koblinger til featuren:
+To eksisterende UI-filer har direkte koblinger til featuren:
 
 1. `src/app/App.tsx`: fjern provider og import, men behold innholdet i den.
 2. `src/app/stillinger/(sok)/_components/searchBox/SearchBox.tsx`: erstatt
    `ProjectXmasCard` med vanlig Aksel `Box`. Behold samme padding, radius,
    maksbredden og klassene `search-container bg-brand-green-subtle` fra
    `ProjectXmasCard.tsx`, men ikke scenehåndteringen.
-3. `src/app/stillinger/(sok)/_components/filters/FiltersDesktop.tsx`: fjern
-   juleinnstillingen og feature-hooken.
-4. `src/app/stillinger/(sok)/_components/filters/FiltersMobile.tsx`: fjern
-   juleinnstillingen, feature-hooken og det betingede «Visning»-valget.
 
 Slett deretter denne featuremappen, `src/app/dev/project-xmas/`,
 `scripts/generate-project-xmas.ts`, `scripts/generate-project-xmas-resident.ts`
 og `public/projectXmas/`. Fjern flagget fra miljøene der det er satt.
 
-Behold `PromotedSearchFilterButton.tsx` og det vanlige Julejobb-filteret. De har
-ingen featureavhengighet. Ikke fjern søkets ordinære `xmasJob`-filter.
+Behold det vanlige Julejobb-filteret og søkets ordinære `xmasJob`-filter. De har
+ingen featureavhengighet.
 Kjør testene og TypeScript-kompileringen etter at integrasjonene er fjernet.

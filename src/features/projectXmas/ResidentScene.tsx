@@ -108,10 +108,16 @@ export function ResidentScene({ day, card }: Readonly<{ day: Day; card: HTMLElem
                 let omit = false;
                 if (id.startsWith("edge-")) {
                     const edge = id.slice(5);
-                    const thickness = !desktop || scene.frame === "yarn" ? 4 : 8;
+                    const thickness =
+                        scene.frame === "lights" ? (desktop ? 20 : 10) : !desktop || scene.frame === "yarn" ? 4 : 8;
                     bounds =
                         edge === "top"
-                            ? rectangle(cardRect.left, cardRect.top, cardRect.width, thickness)
+                            ? rectangle(
+                                  cardRect.left,
+                                  cardRect.top - (scene.frame === "lights" ? thickness * 0.3 : 0),
+                                  cardRect.width,
+                                  thickness,
+                              )
                             : edge === "bottom"
                               ? rectangle(cardRect.left, cardRect.bottom - thickness, cardRect.width, thickness)
                               : edge === "left"
@@ -119,7 +125,7 @@ export function ResidentScene({ day, card }: Readonly<{ day: Day; card: HTMLElem
                                 : rectangle(cardRect.right - thickness, cardRect.top, thickness, cardRect.height);
                     omit =
                         (!desktop && scene.frame === "paper" && ["top", "right"].includes(edge)) ||
-                        (["lights", "icing"].includes(scene.frame ?? "") && edge !== "top") ||
+                        (scene.frame === "lights" && edge !== "top") ||
                         (scene.frame === "yarn" && ["left", "bottom"].includes(edge));
                 } else {
                     let width = desktop ? scene.width : scene.compactWidth;

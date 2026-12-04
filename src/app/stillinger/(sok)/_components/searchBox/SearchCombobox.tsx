@@ -263,35 +263,33 @@ function SearchCombobox({ options }: SearchComboboxProps) {
             {/** jeg har lagt til css klasser for å skjule chips med css istedenfor
             å bruke en hook som setter prop. dette for å unngå layout skift og blinking på mobil.
              Dette gjøres bare under 480 px fordi chipsene da vises separat i MobileActiveFilters*/}
-            <div>
-                <Combobox
-                    className="search-combobox"
-                    inputClassName="search-combobox-input"
-                    filteredOptions={filteredOptions}
-                    onChange={(value) => {
-                        setInputValue(value);
+            <Combobox
+                className="search-combobox"
+                inputClassName="search-combobox-input"
+                filteredOptions={filteredOptions}
+                onChange={(value) => {
+                    setInputValue(value);
 
-                        if (value.length > 0 && value.length < 100) {
-                            setShowComboboxList(undefined);
-                        } else if (selectedOptions.length > 0) {
-                            setShowComboboxList(false);
-                        } else {
-                            setShowComboboxList(undefined);
-                        }
-                    }}
-                    enterKeyHint="done"
-                    shouldAutocomplete
-                    allowNewValues
-                    isListOpen={showComboboxList}
-                    label={COMBOBOX_LABEL}
-                    hideLabel
-                    isMultiSelect
-                    onToggleSelected={onToggleSelected}
-                    selectedOptions={selectedOptions}
-                    options={optionList}
-                    error={errorMessage}
-                />
-            </div>
+                    if (value.length > 0 && value.length < 100) {
+                        setShowComboboxList(undefined);
+                    } else if (selectedOptions.length > 0) {
+                        setShowComboboxList(false);
+                    } else {
+                        setShowComboboxList(undefined);
+                    }
+                }}
+                enterKeyHint="done"
+                shouldAutocomplete
+                allowNewValues
+                isListOpen={showComboboxList}
+                label={COMBOBOX_LABEL}
+                hideLabel
+                isMultiSelect
+                onToggleSelected={onToggleSelected}
+                selectedOptions={selectedOptions}
+                options={optionList}
+                error={errorMessage}
+            />
             <SearchFilterAnnouncement selectedOptions={selectedOptions} />
         </VStack>
     );
