@@ -9,7 +9,7 @@ import { QueryNames } from "@/app/stillinger/(sok)/_utils/QueryNames";
 import { MAX_RESULT_WINDOW, SEARCH_CHUNK_SIZE } from "@/app/stillinger/(sok)/_utils/query";
 import FavouritesButton from "@/app/stillinger/favoritter/_components/FavouritesButton";
 import { SOKEHJELPER_SOURCE_PARAM, SOKEHJELPER_SOURCE_VALUE } from "@/features/sokehjelper/model/sokehjelperSource";
-import SokehjelperFeedbackCard from "@/features/sokehjelper/ui/SokehjelperFeedbackCard/SokehjelperFeedbackCard";
+import { SokehjelperFeedbackCard } from "@/features/sokehjelper/ui/SokehjelperFeedbackCard/SokehjelperFeedbackCard";
 import SearchResultItem from "./SearchResultItem";
 
 // TODO(ARB-386): Fjern tilbakemeldingskortet og kilde=sokehjelper når A/B-testen er avsluttet.
