@@ -29,7 +29,7 @@ const pausedExperiment: ExperimentDefinition = { ...activeExperiment, key: "paus
 function consentCookie(analytics: boolean): string {
     const consent = {
         version: 2,
-        timestamp: { createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() },
+        timestamp: { createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
         consent: { analytics, skyraSurveys: false },
         state: { userActionTaken: true },
     };
