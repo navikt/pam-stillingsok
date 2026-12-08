@@ -1,3 +1,4 @@
+import * as arbeidsplassenReact from "@navikt/arbeidsplassen-react";
 import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
 import { appLogger } from "@/app/_common/logging/appLogger";
@@ -29,7 +30,7 @@ const pausedExperiment: ExperimentDefinition = { ...activeExperiment, key: "paus
 function consentCookie(analytics: boolean): string {
     const consent = {
         version: 2,
-        timestamp: { createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() },
+        timestamp: { createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },
         consent: { analytics, skyraSurveys: false },
         state: { userActionTaken: true },
     };
@@ -247,6 +248,9 @@ describe("resolveExperimentRequest", () => {
     });
 
     it("behandler samtykke som kaster URIError som uten samtykke", async () => {
+        vi.spyOn(arbeidsplassenReact, "getConsentValues").mockImplementationOnce(() => {
+            throw new URIError("Ugyldig samtykke-cookie");
+        });
         const { changes } = await resolve(`arbeidsplassen-consent=%E0%A4%A; ab_uid=${TEST_ID}`);
         expect(changes).toEqual(["delete:ab_uid"]);
         expect(appLogger.warn).toHaveBeenCalledWith("Kunne ikke lese samtykke-cookie", { errorName: "URIError" });
