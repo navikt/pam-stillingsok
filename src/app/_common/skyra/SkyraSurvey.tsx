@@ -1,7 +1,7 @@
 "use client";
 
 import { BodyShort, Button, Loader, Popover } from "@navikt/ds-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSkyra } from "@/app/_common/hooks/useSkyra";
 
@@ -22,6 +22,7 @@ export default function SkyraSurvey({
 }: SkyraSurveyProps) {
     const buttonRef = useRef<HTMLButtonElement>(null);
     const skyraSurveyRef = useRef<HTMLElement>(null);
+    const popoverContentRef = useRef<HTMLDivElement>(null);
     const [openState, setOpenState] = useState<boolean>(false);
 
     const status = useSkyra({
@@ -34,6 +35,22 @@ export default function SkyraSurvey({
     const isError = status === "error";
 
     const anchorEl = buttonRef.current ?? undefined;
+
+    const wasOpenRef = useRef(false);
+
+    // Flytter automatisk tastaturfokus inn i popoveren, og gjenoppretter det hvis undersøkelsen lukker seg selv
+    useEffect(() => {
+        if (openState) {
+            if (popoverContentRef.current) {
+                popoverContentRef.current.focus({ preventScroll: true });
+            }
+        } else if (wasOpenRef.current) {
+            if (document.activeElement === document.body || !document.activeElement) {
+                buttonRef.current?.focus({ preventScroll: true });
+            }
+        }
+        wasOpenRef.current = openState;
+    }, [openState]);
 
     return (
         <>
@@ -50,8 +67,25 @@ export default function SkyraSurvey({
             {openState &&
                 anchorEl &&
                 createPortal(
-                    <Popover placement="top" open={openState} onClose={() => setOpenState(false)} anchorEl={anchorEl}>
-                        <Popover.Content className="skyra-popover-content">
+                    <Popover
+                        placement="top"
+                        open={openState}
+                        onClose={() => {
+                            setOpenState(false);
+                            buttonRef.current?.focus({ preventScroll: true });
+                        }}
+                        anchorEl={anchorEl}
+                    >
+                        <Popover.Content
+                            ref={popoverContentRef}
+                            tabIndex={-1}
+                            className="skyra-popover-content"
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                    e.stopPropagation();
+                                }
+                            }}
+                        >
                             {isLoading && <Loader title="Laster undersøkelsen" />}
                             {isError && (
                                 <BodyShort size="small">Kunne ikke laste undersøkelsen. Prøv igjen senere.</BodyShort>

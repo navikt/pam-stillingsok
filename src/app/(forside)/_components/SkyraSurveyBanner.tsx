@@ -88,7 +88,6 @@ export default function SkyraSurveyBanner() {
                             ref={popoverContentRef}
                             tabIndex={-1}
                             className="skyra-popover-content"
-                            style={{ outline: "none" }}
                             onKeyDown={(e) => {
                                 // Hindrer at Enter/Mellomrom inni skjemaet bobler opp og stenger popoveren
                                 if (e.key === "Enter" || e.key === " ") {
