@@ -80,7 +80,6 @@ export default function SkyraSurvey({
                             ref={popoverContentRef}
                             tabIndex={-1}
                             className="skyra-popover-content"
-                            style={{ outline: "none" }}
                             onKeyDown={(e) => {
                                 if (e.key === "Enter" || e.key === " ") {
                                     e.stopPropagation();
