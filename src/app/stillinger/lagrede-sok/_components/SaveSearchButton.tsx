@@ -2,7 +2,7 @@
 import { FloppydiskIcon } from "@navikt/aksel-icons";
 import { Button, type ButtonProps } from "@navikt/ds-react";
 import { useSearchParams } from "next/navigation";
-import { useContext } from "react";
+import { useCallback, useContext, useEffect } from "react";
 import { track } from "@/app/_common/umami";
 import LoginModal from "@/app/stillinger/_common/auth/components/LoginModal";
 import {
@@ -21,17 +21,47 @@ import { FormModes } from "./modal/SaveSearchForm";
 import SaveSearchModal from "./modal/SaveSearchModal";
 import SearchIsEmptyModal from "./modal/SearchIsEmptyModal";
 
+const PENDING_SAVE_SEARCH_KEY = "pam_stillingsok_pending_save_search";
+
+function setPendingSaveSearch(): void {
+    try {
+        sessionStorage.setItem(PENDING_SAVE_SEARCH_KEY, "true");
+    } catch {
+        // Ignorer storage-feil
+    }
+}
+
+function clearPendingSaveSearch(): void {
+    try {
+        sessionStorage.removeItem(PENDING_SAVE_SEARCH_KEY);
+    } catch {
+        // Ignorer storage-feil
+    }
+}
+
+function consumePendingSaveSearch(): boolean {
+    try {
+        const pending = sessionStorage.getItem(PENDING_SAVE_SEARCH_KEY) === "true";
+        if (pending) {
+            sessionStorage.removeItem(PENDING_SAVE_SEARCH_KEY);
+        }
+        return pending;
+    } catch {
+        return false;
+    }
+}
+
 interface SaveSearchButtonProps extends ButtonProps {}
 
 /**
- * Displays the "Save search" button.
- * If user click the button, this view will open a modal where
- * user can define and save a search.
+ - Displays the "Save search" button.
+ - If user click the button, this view will open a modal where
+ - user can define and save a search.
  *
- * Before user can save a search, this view will ensure that user
- * - is logged in
- * - has checked one or more search criteria
- * - has accepted terms
+ - Before user can save a search, this view will ensure that user
+ - - is logged in
+ - - has checked one or more search criteria
+ - - has accepted terms
  */
 function SaveSearchButton({ size }: SaveSearchButtonProps) {
     const query = useQuery();
@@ -48,14 +78,8 @@ function SaveSearchButton({ size }: SaveSearchButtonProps) {
     const searchParams = useSearchParams();
     const savedSearchUuid = searchParams?.get("saved");
 
-    function handleClick(): void {
-        track("Klikk - Lagre søk", {
-            filterKeys: getSavedSearchFilterKeys(query.urlSearchParams),
-        });
-
-        if (authenticationStatus === AuthenticationStatus.NOT_AUTHENTICATED) {
-            openLoginModal();
-        } else if (savedSearchParamsWithoutVersion.size === 0) {
+    const openNextStepForAuthenticatedUser = useCallback((): void => {
+        if (savedSearchParamsWithoutVersion.size === 0) {
             openQueryIsEmptyModal();
         } else if (hasAcceptedTermsStatus === HasAcceptedTermsStatus.NOT_ACCEPTED) {
             openTermsModal();
@@ -65,6 +89,46 @@ function SaveSearchButton({ size }: SaveSearchButtonProps) {
         ) {
             openSaveSearchModal();
         }
+    }, [
+        authenticationStatus,
+        hasAcceptedTermsStatus,
+        openQueryIsEmptyModal,
+        openSaveSearchModal,
+        openTermsModal,
+        savedSearchParamsWithoutVersion.size,
+    ]);
+
+    useEffect(() => {
+        const isTermsStatusResolved =
+            hasAcceptedTermsStatus === HasAcceptedTermsStatus.HAS_ACCEPTED ||
+            hasAcceptedTermsStatus === HasAcceptedTermsStatus.NOT_ACCEPTED;
+
+        if (
+            authenticationStatus === AuthenticationStatus.IS_AUTHENTICATED &&
+            isTermsStatusResolved &&
+            consumePendingSaveSearch()
+        ) {
+            closeLoginModal();
+            openNextStepForAuthenticatedUser();
+        }
+    }, [authenticationStatus, closeLoginModal, hasAcceptedTermsStatus, openNextStepForAuthenticatedUser]);
+
+    function handleClick(): void {
+        track("Klikk - Lagre søk", {
+            filterKeys: getSavedSearchFilterKeys(query.urlSearchParams),
+        });
+
+        if (authenticationStatus === AuthenticationStatus.NOT_AUTHENTICATED) {
+            setPendingSaveSearch();
+            openLoginModal();
+        } else {
+            openNextStepForAuthenticatedUser();
+        }
+    }
+
+    function handleLoginModalClose(): void {
+        clearPendingSaveSearch();
+        closeLoginModal();
     }
 
     function handleTermsAccepted(): void {
@@ -86,7 +150,7 @@ function SaveSearchButton({ size }: SaveSearchButtonProps) {
 
             {shouldShowQueryIsEmptyModal && <SearchIsEmptyModal onClose={closeQueryIsEmptyModal} />}
 
-            {shouldShowLoginModal && <LoginModal onLoginClick={login} onCloseClick={closeLoginModal} />}
+            {shouldShowLoginModal && <LoginModal onLoginClick={login} onCloseClick={handleLoginModalClose} />}
 
             {shouldShowTermsModal && (
                 <UserConsentModal onClose={closeTermsModal} onTermsAccepted={handleTermsAccepted} />
