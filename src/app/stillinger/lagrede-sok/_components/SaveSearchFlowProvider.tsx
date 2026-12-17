@@ -11,7 +11,10 @@ import useToggle from "@/app/stillinger/_common/hooks/useToggle";
 import UserConsentModal from "@/app/stillinger/_common/user/UserConsentModal";
 import { HasAcceptedTermsStatus, UserContext } from "@/app/stillinger/_common/user/UserProvider";
 import useQuery from "@/app/stillinger/(sok)/_components/QueryProvider";
-import { createSavedSearchParamsWithoutVersion } from "@/app/stillinger/(sok)/_components/searchBox/searchParamsUtils";
+import {
+    createSavedSearchParamsWithoutVersion,
+    createSavedSearchUrlSearchParams,
+} from "@/app/stillinger/(sok)/_components/searchBox/searchParamsUtils";
 import { FormModes } from "./modal/SaveSearchForm";
 import SaveSearchModal from "./modal/SaveSearchModal";
 import SearchIsEmptyModal from "./modal/SearchIsEmptyModal";
@@ -148,7 +151,7 @@ export function SaveSearchFlowProvider({ children }: { readonly children: ReactN
                 <SaveSearchModal
                     formData={{
                         title: "",
-                        searchQuery: `?${savedSearchParamsWithoutVersion.toString()}`,
+                        searchQuery: `?${createSavedSearchUrlSearchParams(query.urlSearchParams).toString()}`,
                     }}
                     onClose={closeSaveSearchModal}
                     defaultFormMode={savedSearchUuid ? FormModes.UPDATE_QUERY_ONLY : FormModes.ADD}
