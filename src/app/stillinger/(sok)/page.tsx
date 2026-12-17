@@ -25,6 +25,7 @@ import {
 } from "@/app/stillinger/(sok)/_utils/fetchTypes";
 import { QueryNames } from "@/app/stillinger/(sok)/_utils/QueryNames";
 import { createQuery, SEARCH_CHUNK_SIZE, type SearchQuery, toApiQuery } from "@/app/stillinger/(sok)/_utils/query";
+import { SaveSearchFlowProvider } from "@/app/stillinger/lagrede-sok/_components/SaveSearchFlowProvider";
 import type { UrlSearchParams } from "@/types/routing";
 
 const MAX_QUERY_SIZE = 10000;
@@ -229,7 +230,7 @@ export default async function Page(props: PageProps) {
     const savedSearchUrlSearchParams = toSavedSearchUrlSearchParams(searchParams);
 
     return (
-        <>
+        <SaveSearchFlowProvider>
             <SearchBox
                 globalAggregationsResult={globalAggregationsResult}
                 locationsResult={locationsResult}
@@ -248,6 +249,6 @@ export default async function Page(props: PageProps) {
                     resultsPerPage={resultsPerPage}
                 />
             </Suspense>
-        </>
+        </SaveSearchFlowProvider>
     );
 }
