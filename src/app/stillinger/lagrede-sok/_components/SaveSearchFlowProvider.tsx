@@ -21,9 +21,9 @@ import SearchIsEmptyModal from "./modal/SearchIsEmptyModal";
 
 const PENDING_SAVE_SEARCH_KEY = "pam_stillingsok_pending_save_search";
 
-function setPendingSaveSearch(): void {
+function setPendingSaveSearch(searchKey: string): void {
     try {
-        sessionStorage.setItem(PENDING_SAVE_SEARCH_KEY, "true");
+        sessionStorage.setItem(PENDING_SAVE_SEARCH_KEY, searchKey);
     } catch {
         // Ignorer storage-feil
     }
@@ -37,13 +37,15 @@ function clearPendingSaveSearch(): void {
     }
 }
 
-function consumePendingSaveSearch(): boolean {
+function consumePendingSaveSearchIfMatching(currentSearchKey: string): boolean {
     try {
-        const pending = sessionStorage.getItem(PENDING_SAVE_SEARCH_KEY) === "true";
-        if (pending) {
-            sessionStorage.removeItem(PENDING_SAVE_SEARCH_KEY);
+        const pendingSearchKey = sessionStorage.getItem(PENDING_SAVE_SEARCH_KEY);
+        if (pendingSearchKey === null) {
+            return false;
         }
-        return pending;
+
+        sessionStorage.removeItem(PENDING_SAVE_SEARCH_KEY);
+        return pendingSearchKey === currentSearchKey;
     } catch {
         return false;
     }
@@ -63,7 +65,7 @@ export function useSaveSearchFlow(): SaveSearchFlowContextValue | null {
  * Coordinates the "Save search" flow and modal state across the search page.
  *
  * Before a search can be saved, this flow ensures that the user:
- * - is logged in (and resumes via sessionStorage after login)
+ * - is logged in (and resumes via sessionStorage after login for the same search)
  * - has checked one or more search criteria
  * - has accepted terms
  */
@@ -78,6 +80,7 @@ export function SaveSearchFlowProvider({ children }: { readonly children: ReactN
     const [shouldShowQueryIsEmptyModal, openQueryIsEmptyModal, closeQueryIsEmptyModal] = useToggle();
 
     const savedSearchParamsWithoutVersion = createSavedSearchParamsWithoutVersion(query.urlSearchParams);
+    const currentSearchKey = savedSearchParamsWithoutVersion.toString();
     const searchParams = useSearchParams();
     const savedSearchUuid = searchParams?.get("saved");
 
@@ -109,21 +112,27 @@ export function SaveSearchFlowProvider({ children }: { readonly children: ReactN
         if (
             authenticationStatus === AuthenticationStatus.IS_AUTHENTICATED &&
             isTermsStatusResolved &&
-            consumePendingSaveSearch()
+            consumePendingSaveSearchIfMatching(currentSearchKey)
         ) {
             closeLoginModal();
             openNextStepForAuthenticatedUser();
         }
-    }, [authenticationStatus, closeLoginModal, hasAcceptedTermsStatus, openNextStepForAuthenticatedUser]);
+    }, [
+        authenticationStatus,
+        closeLoginModal,
+        currentSearchKey,
+        hasAcceptedTermsStatus,
+        openNextStepForAuthenticatedUser,
+    ]);
 
     const triggerSaveSearch = useCallback((): void => {
         if (authenticationStatus === AuthenticationStatus.NOT_AUTHENTICATED) {
-            setPendingSaveSearch();
+            setPendingSaveSearch(currentSearchKey);
             openLoginModal();
         } else {
             openNextStepForAuthenticatedUser();
         }
-    }, [authenticationStatus, openLoginModal, openNextStepForAuthenticatedUser]);
+    }, [authenticationStatus, currentSearchKey, openLoginModal, openNextStepForAuthenticatedUser]);
 
     function handleLoginModalClose(): void {
         clearPendingSaveSearch();
