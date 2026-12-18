@@ -38,60 +38,47 @@ function consentCookie(analytics: boolean): string {
 }
 
 describe("planConsentCookieChanges", () => {
+    const retiredCookies = ["delete:ab_qualifications_soek_superrask_cta", "delete:ab_forside-sokehjelper"];
+
     it.each<[string, string | null, ReadonlyArray<ExperimentDefinition>, string[]]>([
-        [
-            "samtykke, tomt register: ingen ny ID",
-            consentCookie(true),
-            [],
-            ["delete:ab_qualifications_soek_superrask_cta"],
-        ],
-        [
-            "samtykke, kun pauset eksperiment: ingen ny ID",
-            consentCookie(true),
-            [pausedExperiment],
-            ["delete:ab_qualifications_soek_superrask_cta"],
-        ],
+        ["samtykke, tomt register: ingen ny ID", consentCookie(true), [], retiredCookies],
+        ["samtykke, kun pauset eksperiment: ingen ny ID", consentCookie(true), [pausedExperiment], retiredCookies],
         [
             "samtykke, aktivt eksperiment, mangler ID: ny ID",
             consentCookie(true),
             [activeExperiment],
-            ["delete:ab_qualifications_soek_superrask_cta", "delete:ab_ny-cta", "set:ab_uid"],
+            [...retiredCookies, "delete:ab_ny-cta", "set:ab_uid"],
         ],
         [
             "samtykke, aktivt eksperiment, gyldig ID: beholder ID",
             `${consentCookie(true)}; ab_uid=${VALID_ID}`,
             [activeExperiment],
-            ["delete:ab_qualifications_soek_superrask_cta"],
+            retiredCookies,
         ],
         [
             "samtykke, ugyldig ID: erstattes",
             `${consentCookie(true)}; ab_uid=ugyldig`,
             [activeExperiment],
-            ["delete:ab_qualifications_soek_superrask_cta", "delete:ab_ny-cta", "set:ab_uid"],
+            [...retiredCookies, "delete:ab_ny-cta", "set:ab_uid"],
         ],
         [
             "samtykke, to ulike ID-er: erstattes",
             `${consentCookie(true)}; ab_uid=${VALID_ID}; ab_uid=${"f".repeat(32)}`,
             [activeExperiment],
-            ["delete:ab_qualifications_soek_superrask_cta", "delete:ab_ny-cta", "set:ab_uid"],
+            [...retiredCookies, "delete:ab_ny-cta", "set:ab_uid"],
         ],
         [
             "uten samtykke: sletter alle eide navn",
             consentCookie(false),
             [activeExperiment, pausedExperiment],
-            ["delete:ab_uid", "delete:ab_ny-cta", "delete:ab_pauset", "delete:ab_qualifications_soek_superrask_cta"],
+            ["delete:ab_uid", "delete:ab_ny-cta", "delete:ab_pauset", ...retiredCookies],
         ],
-        [
-            "ingen cookie-header: sletter eide navn",
-            null,
-            [],
-            ["delete:ab_uid", "delete:ab_qualifications_soek_superrask_cta"],
-        ],
+        ["ingen cookie-header: sletter eide navn", null, [], ["delete:ab_uid", ...retiredCookies]],
         [
             "samtykke-cookie som kaster URIError: tolkes som uten samtykke",
             "arbeidsplassen-consent=%E0%A4%A",
             [],
-            ["delete:ab_uid", "delete:ab_qualifications_soek_superrask_cta"],
+            ["delete:ab_uid", ...retiredCookies],
         ],
     ])("%s", (_name, cookieHeader, registry, expected) => {
         const changes = planConsentCookieChanges(cookieHeader, registry, NOW);
@@ -169,6 +156,15 @@ async function resolve(
 
 describe("resolveExperimentRequest", () => {
     const withId = `${consentCookie(true)}; ab_uid=${TEST_ID}`;
+
+    it("sletter den gamle søkehjelpertildelingen uten å gi ny tildeling på forsiden", async () => {
+        const requestHeaders = new Headers({ cookie: `${withId}; ab_forside-sokehjelper=1.test` });
+        const changes = await resolveExperimentRequest({ ...pageDefaults, pathname: "/", requestHeaders });
+
+        expect(changes).toEqual([{ action: "delete", name: "ab_forside-sokehjelper" }]);
+        expect(requestHeaders.get("cookie")).not.toContain("ab_forside-sokehjelper");
+        expect(requestHeaders.get("x-ab-new")).toBeNull();
+    });
 
     it("tildeler ved første request og markerer tildelingen som ny", async () => {
         const { changes, requestHeaders } = await resolve(withId);
