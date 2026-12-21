@@ -35,8 +35,8 @@ importers:
         specifier: ^8.24.0
         version: 8.24.0
       '@navikt/ds-react':
-        specifier: ^8.23.1
-        version: 8.23.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^8.24.0
+        version: 8.24.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@navikt/ds-tokens':
         specifier: ^8.24.0
         version: 8.24.0
@@ -927,6 +927,9 @@ packages:
   '@navikt/aksel-icons@8.23.2':
     resolution: {integrity: sha512-xeDJGv3KirGHu81ia2SCQ3unA198f0JuOUgyYVD+XYP2L9e82GsTNmC10CUjksLjK6JZgcrdJmYY7yOTJIRx2g==, tarball: https://npm.pkg.github.com/download/@navikt/aksel-icons/8.23.2/5e08ff39bcc83b9c5da45941c483c4b2b485b0a2}
 
+  '@navikt/aksel-icons@8.24.0':
+    resolution: {integrity: sha512-Idx1iSyyzP1cvc0p6bNo/aAMN23gdj1CBvP3OTbUSfy/PFJNCrd9B9PMpz5V+FMDtc4Ii1oH8TGtuUuZP3psSQ==, tarball: https://npm.pkg.github.com/download/@navikt/aksel-icons/8.24.0/428b0c6f7dd71d6014b3152ce86d389b88a912be}
+
   '@navikt/aksel-stylelint@8.24.0':
     resolution: {integrity: sha512-11s+W8obnIK0mEGe5mYUbr6JLIesxYS1imSBnyoqDaORI181MANNskujY4Fm+lN7Oh3Op0ZkatbmWGuGnztnCw==, tarball: https://npm.pkg.github.com/download/@navikt/aksel-stylelint/8.24.0/99606a5468edd943610c21a169519b2dd71b3704}
     engines: {node: '>=18.12.0'}
@@ -945,8 +948,8 @@ packages:
   '@navikt/ds-css@8.24.0':
     resolution: {integrity: sha512-3ZOiD48WtJ7pXQopVN2KSYDREY5qO1D7xWFj6X8vNRDTYHgw51N2Oq07OEe9sNcDjvJd/sk5rD3NET+Hq/4bBw==, tarball: https://npm.pkg.github.com/download/@navikt/ds-css/8.24.0/cf2dd5efd2a710d99e55b9796e81f881661ed5e7}
 
-  '@navikt/ds-react@8.23.2':
-    resolution: {integrity: sha512-w0cYhoJRaBqaCN8mruQNAb6tR2bRbbCA+JhSUe0BK3Yj1xWoYVAGOo0gO9wApe30eU4q2qaq1Kons01BjbudmA==, tarball: https://npm.pkg.github.com/download/@navikt/ds-react/8.23.2/7a0cf077cc0520434f86189286111d2c95e44555}
+  '@navikt/ds-react@8.24.0':
+    resolution: {integrity: sha512-WHdw1SmYVKZxZzI7ybVszk/DcQn4lDSVqNQ5n94I2fY2ewCzpZUDgEzjtG82kSVdi6Eoe/CNYCmYbL7evYQLCw==, tarball: https://npm.pkg.github.com/download/@navikt/ds-react/8.24.0/ab253d5e8c337ed7eb30a24a66339204b15dc825}
     peerDependencies:
       '@types/react': 19.3.0
       react: ^17 || ^18 || ^19
@@ -3229,8 +3232,8 @@ packages:
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==, tarball: https://registry.npmjs.org/symbol-tree/-/symbol-tree-3.2.4.tgz}
 
-  tabbable@6.5.2:
-    resolution: {integrity: sha512-XgdnB1nGU6KU4VgMnZPaZCx7M1hBrLyEiZYau2G2gq9UT0d7d4FUBlNX7vvPlm/B1vk1PjrzJBx9Lbv4fsqS9g==, tarball: https://registry.npmjs.org/tabbable/-/tabbable-6.5.2.tgz}
+  tabbable@6.5.3:
+    resolution: {integrity: sha512-j4SIctxVKG30ZFqT+NETm1f6NS5fiE6WGCXvwvwnUTKB1GptoRzY1oHbBroG2B7aAalbCOVwXZouUXqgbwnEAQ==, tarball: https://registry.npmjs.org/tabbable/-/tabbable-6.5.3.tgz}
 
   table@6.9.0:
     resolution: {integrity: sha512-9kY+CygyYM6j02t5YFHbNz2FN5QmYGv9zAjVp4lCDjlCw7amdckXlEt/bjMhUIfj4ThGRE4gCUH5+yGnNuPo5A==, tarball: https://registry.npmjs.org/table/-/table-6.9.0.tgz}
@@ -3942,7 +3945,7 @@ snapshots:
       '@floating-ui/utils': 0.2.12
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      tabbable: 6.5.2
+      tabbable: 6.5.3
 
   '@floating-ui/utils@0.2.12': {}
 
@@ -4201,6 +4204,8 @@ snapshots:
 
   '@navikt/aksel-icons@8.23.2': {}
 
+  '@navikt/aksel-icons@8.24.0': {}
+
   '@navikt/aksel-stylelint@8.24.0': {}
 
   '@navikt/arbeidsplassen-css@10.1.0': {}
@@ -4215,11 +4220,11 @@ snapshots:
 
   '@navikt/ds-css@8.24.0': {}
 
-  '@navikt/ds-react@8.23.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@navikt/ds-react@8.24.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@floating-ui/react': 0.27.20(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@navikt/aksel-icons': 8.23.2
+      '@navikt/aksel-icons': 8.24.0
       '@navikt/ds-tokens': 8.24.0
       '@types/react': 19.3.0
       date-fns: 4.4.0
@@ -6520,7 +6525,7 @@ snapshots:
 
   symbol-tree@3.2.4: {}
 
-  tabbable@6.5.2: {}
+  tabbable@6.5.3: {}
 
   table@6.9.0:
     dependencies:
