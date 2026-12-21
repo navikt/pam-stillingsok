@@ -915,9 +915,6 @@ packages:
   '@navikt/aksel-icons@8.24.0':
     resolution: {integrity: sha512-Idx1iSyyzP1cvc0p6bNo/aAMN23gdj1CBvP3OTbUSfy/PFJNCrd9B9PMpz5V+FMDtc4Ii1oH8TGtuUuZP3psSQ==, tarball: https://npm.pkg.github.com/download/@navikt/aksel-icons/8.24.0/428b0c6f7dd71d6014b3152ce86d389b88a912be}
 
-  '@navikt/aksel-icons@8.24.0':
-    resolution: {integrity: sha512-Idx1iSyyzP1cvc0p6bNo/aAMN23gdj1CBvP3OTbUSfy/PFJNCrd9B9PMpz5V+FMDtc4Ii1oH8TGtuUuZP3psSQ==, tarball: https://npm.pkg.github.com/download/@navikt/aksel-icons/8.24.0/428b0c6f7dd71d6014b3152ce86d389b88a912be}
-
   '@navikt/aksel-stylelint@8.24.0':
     resolution: {integrity: sha512-11s+W8obnIK0mEGe5mYUbr6JLIesxYS1imSBnyoqDaORI181MANNskujY4Fm+lN7Oh3Op0ZkatbmWGuGnztnCw==, tarball: https://npm.pkg.github.com/download/@navikt/aksel-stylelint/8.24.0/99606a5468edd943610c21a169519b2dd71b3704}
     engines: {node: '>=18.12.0'}
@@ -4095,8 +4092,6 @@ snapshots:
       react-router-dom: 7.18.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - supports-color
-
-  '@navikt/aksel-icons@8.24.0': {}
 
   '@navikt/aksel-icons@8.24.0': {}
 
