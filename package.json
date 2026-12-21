@@ -33,7 +33,7 @@
     "license": "ISC",
     "dependencies": {
         "@fortedigital/nextjs-cache-handler": "^3.4.0",
-        "@nais/apm": "0.7.3",
+        "@nais/apm": "0.7.5",
         "@navikt/aksel-icons": "^8.23.1",
         "@navikt/arbeidsplassen-css": "^10.1.0",
         "@navikt/arbeidsplassen-react": "^12.1.2",
