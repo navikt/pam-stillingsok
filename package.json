@@ -71,7 +71,7 @@
         }
     },
     "devDependencies": {
-        "@axe-core/react": "4.14.0",
+        "@axe-core/react": "4.14.1",
         "@biomejs/biome": "^2.6.8",
         "@navikt/aksel-stylelint": "^8.24.0",
         "@testing-library/jest-dom": "6.9.1",
