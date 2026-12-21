@@ -55,7 +55,7 @@ const baseConfig = {
     // Uten crossorigin skjuler nettleseren detaljer om ufangede feil fra CDN-skript («Script error.»).
     crossOrigin: "anonymous",
     output: "standalone",
-    serverExternalPackages: ["canvas", "jsdom", "@navikt/next-logger", "next-logger", "pino"],
+    serverExternalPackages: ["canvas", "jsdom", "isomorphic-dompurify", "@navikt/next-logger", "next-logger", "pino"],
     env: {
         STILLINGSREGISTRERING_PATH: "/stillingsregistrering",
     },
