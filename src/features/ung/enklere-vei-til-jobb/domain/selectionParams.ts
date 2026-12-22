@@ -20,10 +20,7 @@ const VALUE_PATTERN =
     /^(age|experience|audiences):([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/;
 
 export type SelectionParamsErrorReason =
-    | "too-many-values"
-    | "value-too-long"
-    | "malformed-value"
-    | "multiple-values-for-single-choice";
+    "too-many-values" | "value-too-long" | "malformed-value" | "multiple-values-for-single-choice";
 
 export type SelectionParamsResult =
     | Readonly<{

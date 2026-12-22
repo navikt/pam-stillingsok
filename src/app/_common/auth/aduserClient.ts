@@ -15,8 +15,7 @@ const personaliaFailSchema = z.object({
 });
 
 export type PersonaliaResult =
-    | Readonly<z.infer<typeof personaliaSchema>>
-    | Readonly<z.infer<typeof personaliaFailSchema>>;
+    Readonly<z.infer<typeof personaliaSchema>> | Readonly<z.infer<typeof personaliaFailSchema>>;
 
 export async function fetchPersonalia(): Promise<PersonaliaResult> {
     const res = await fetch(`${ADUSER_ENDPOINT_BASE}/personalia`, {

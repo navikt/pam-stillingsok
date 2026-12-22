@@ -15,8 +15,7 @@ export const BUCKETING_COOKIE = "ab_uid";
 export const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 90;
 
 export type CookieChange =
-    | Readonly<{ action: "set"; name: string; value: string }>
-    | Readonly<{ action: "delete"; name: string }>;
+    Readonly<{ action: "set"; name: string; value: string }> | Readonly<{ action: "delete"; name: string }>;
 
 export function assignmentCookieName(key: string): string {
     return `ab_${key}`;
