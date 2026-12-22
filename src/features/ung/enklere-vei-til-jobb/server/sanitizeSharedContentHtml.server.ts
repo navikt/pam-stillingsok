@@ -25,5 +25,5 @@ export function sanitizeSharedContentArticleHtml(dirtyHtml: string): SanitizedHt
 
 export function toPlainText(dirtyHtml: string): string {
     const body = DOMPurify.sanitize(dirtyHtml, { ALLOWED_TAGS: [], ALLOWED_ATTR: [], RETURN_DOM: true });
-    return (body.textContent ?? "").replace(/\s+/gu, " ").trim();
+    return (body?.textContent ?? "").replace(/\s+/gu, " ").trim();
 }
