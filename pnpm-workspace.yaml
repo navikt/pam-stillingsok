@@ -7,10 +7,10 @@ overrides:
   '@types/react-dom': 19.3.0
   postcss: ^8.5.12
 
-# Vent minst 4 døgn før pnpm får installere helt ny-publiserte pakkeversjoner.
+# Vent minst 3 døgn før pnpm får installere helt ny-publiserte pakkeversjoner.
 # Dette reduserer risikoen for å ta inn kompromitterte eller ondsinnede releases
 # før de rekker å bli oppdaget og fjernet fra npm-registeret.
-minimumReleaseAge: 5760
+minimumReleaseAge: 4320
 
 lockfileIncludeTarballUrl: true
 
