@@ -53,8 +53,8 @@ jobs:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
       - name: Auto-merge changes from Dependabot
         if: >-
-          (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-          steps.metadata.outputs.update-type == 'version-update:semver-minor') &&
+          (steps.metadata.outputs.update-type != 'version-update:semver-major' ||
+          steps.metadata.outputs.package-ecosystem == 'github_actions') &&
           steps.metadata.outputs.package-ecosystem != 'docker'
         run: gh pr merge --auto --squash "$PR_URL"
         env:
