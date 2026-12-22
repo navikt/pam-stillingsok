@@ -667,6 +667,9 @@ packages:
   '@grafana/faro-core@2.16.0':
     resolution: {integrity: sha512-uXYi+R3sgO1pwy738Pi7rLBs8cDUw9NNvUKd5vF5E5KpqcBe3gXxdacbElYD7un6ufOJx8wE0Dn9pRC9Byp66g==, tarball: https://registry.npmjs.org/@grafana/faro-core/-/faro-core-2.16.0.tgz}
 
+  '@grafana/faro-core@2.16.1':
+    resolution: {integrity: sha512-Zrgm7vIcV7D2Uz/O1kLtgN6yk3LwjxTG803QO2LIJLF4wqG2bhNkPIhEsoFTjeVBGW4tIfzzqcO+Ogi4AGtTtg==, tarball: https://registry.npmjs.org/@grafana/faro-core/-/faro-core-2.16.1.tgz}
+
   '@grafana/faro-react@2.14.0':
     resolution: {integrity: sha512-2Iy/tSr8+qp6pioOH9k12/JrAf3z81me4kg+FFkRJTQxJSMIHaZyGZQcrMjgdFLJA6lZCiw9jhQFEvThWBhStA==, tarball: https://registry.npmjs.org/@grafana/faro-react/-/faro-react-2.14.0.tgz}
     peerDependencies:
@@ -688,11 +691,14 @@ packages:
   '@grafana/faro-web-sdk@2.16.0':
     resolution: {integrity: sha512-j97AqmFqDIcs8su4Jxuh/+TfJ2/HNRw9YDxAGUzHbapcjPSwpfwCUW28oagdOtu5gJxpAMv6MKiWhKYFvSQDkw==, tarball: https://registry.npmjs.org/@grafana/faro-web-sdk/-/faro-web-sdk-2.16.0.tgz}
 
+  '@grafana/faro-web-sdk@2.16.1':
+    resolution: {integrity: sha512-uRTWA16u2eQ/suNVe00jfEA8oZyX/ABb9EAzmpmrq8mSfd5Alik8cxn1rSIed3Au2In/yn4O3l0ONdK70NueKA==, tarball: https://registry.npmjs.org/@grafana/faro-web-sdk/-/faro-web-sdk-2.16.1.tgz}
+
   '@grafana/faro-web-tracing@2.12.1':
     resolution: {integrity: sha512-m9TEjPsEc8kJVeKnHoHCEPz7eDVpn/etZqMc2louYCWZsXIH4v2hlfT8ZY3MAIKCzBPBgoxVFqOOjvSwtOKRfw==, tarball: https://registry.npmjs.org/@grafana/faro-web-tracing/-/faro-web-tracing-2.12.1.tgz}
 
-  '@grafana/faro-web-tracing@2.16.0':
-    resolution: {integrity: sha512-9CVuyzc049Q9YA9uQ3m32JJc7QK7eYOgX8cP7wcAjpaUHkhS5u5WFrftV8ESSjEzXNzU7Q1D0L/pQbxhqrTanA==, tarball: https://registry.npmjs.org/@grafana/faro-web-tracing/-/faro-web-tracing-2.16.0.tgz}
+  '@grafana/faro-web-tracing@2.16.1':
+    resolution: {integrity: sha512-IBAuuxE9N3GA9gyha4026xNIQVokN01T0zY0nH1bCXsKDbi2f20LhbzFxOReL6dNjH6pH2KccR0W8kkAwq6p9Q==, tarball: https://registry.npmjs.org/@grafana/faro-web-tracing/-/faro-web-tracing-2.16.1.tgz}
 
   '@grafana/rrdom@2.0.0-grafana.3':
     resolution: {integrity: sha512-IYij1aF1MZDU4v8dVKhvn0/oLNVDIzA+RLVvjYc4zfPXLEwEA2LN2LQMaO4bxU6wOUDrFqjrfsn2iQpwlDF5TQ==, tarball: https://registry.npmjs.org/@grafana/rrdom/-/rrdom-2.0.0-grafana.3.tgz}
@@ -3252,6 +3258,10 @@ packages:
     resolution: {integrity: sha512-LbBDqdIC5s8iROCUjMbW1f5dJQTEFB1+KO9ogbvlb3nm9n4YHa5p4KTvFPWvh2Hs8gZMBuiB1/8+pdfe/tDPug==, tarball: https://registry.npmjs.org/ua-parser-js/-/ua-parser-js-1.0.41.tgz}
     hasBin: true
 
+  ua-parser-js@1.0.42:
+    resolution: {integrity: sha512-aJEnHmvqbgJ9BB5LNNApWxdALWqKVLqCJI5hYeDTO63gGhcHbS9dPcn77WoaFE6vkXTX/5P21yuM/G39p3r4Pg==, tarball: https://registry.npmjs.org/ua-parser-js/-/ua-parser-js-1.0.42.tgz}
+    hasBin: true
+
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==, tarball: https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz}
 
@@ -3855,10 +3865,15 @@ snapshots:
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/otlp-transformer': 0.223.2(@opentelemetry/api@1.10.0)
 
+  '@grafana/faro-core@2.16.1':
+    dependencies:
+      '@opentelemetry/api': 1.10.0
+      '@opentelemetry/otlp-transformer': 0.223.2(@opentelemetry/api@1.10.0)
+
   '@grafana/faro-react@2.14.0(react-dom@19.3.1(react@19.3.1))(react-router-dom@7.18.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-router@8.5.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@grafana/faro-web-sdk': 2.16.0
-      '@grafana/faro-web-tracing': 2.16.0
+      '@grafana/faro-web-sdk': 2.16.1
+      '@grafana/faro-web-tracing': 2.16.1
       hoist-non-react-statics: 3.3.2
       react: 19.3.1
     optionalDependencies:
@@ -3880,6 +3895,12 @@ snapshots:
       ua-parser-js: 1.0.41
       web-vitals: 6.2.3
 
+  '@grafana/faro-web-sdk@2.16.1':
+    dependencies:
+      '@grafana/faro-core': 2.16.1
+      ua-parser-js: 1.0.42
+      web-vitals: 6.2.3
+
   '@grafana/faro-web-tracing@2.12.1':
     dependencies:
       '@grafana/faro-web-sdk': 2.16.0
@@ -3896,9 +3917,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@grafana/faro-web-tracing@2.16.0':
+  '@grafana/faro-web-tracing@2.16.1':
     dependencies:
-      '@grafana/faro-web-sdk': 2.16.0
+      '@grafana/faro-web-sdk': 2.16.1
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/core': 2.12.1(@opentelemetry/api@1.10.0)
       '@opentelemetry/exporter-trace-otlp-http': 0.223.2(@opentelemetry/api@1.10.0)
@@ -6447,6 +6468,8 @@ snapshots:
   typescript@5.9.3: {}
 
   ua-parser-js@1.0.41: {}
+
+  ua-parser-js@1.0.42: {}
 
   undici-types@6.21.0: {}
 
