@@ -2,10 +2,7 @@ import type { ExperimentConversion, ExperimentKey } from "@/app/_experiments/con
 import type { ExperimentVariant } from "@/app/_experiments/core/experiments";
 
 export type FavorittPlassering =
-    | "stillingsøk-resultatliste"
-    | "min-side-favoritter"
-    | "lignende-annonser"
-    | "annonse-side";
+    "stillingsøk-resultatliste" | "min-side-favoritter" | "lignende-annonser" | "annonse-side";
 
 /**
  * Her definerer vi alle event-typer som kan sendes til Umami.

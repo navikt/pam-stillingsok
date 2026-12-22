@@ -6,8 +6,7 @@ const authStatusOkSchema = z.object({
 });
 
 export type AuthStatusClientResult =
-    | Readonly<{ ok: true; isAuthenticated: boolean }>
-    | Readonly<{ ok: false; status?: number }>;
+    Readonly<{ ok: true; isAuthenticated: boolean }> | Readonly<{ ok: false; status?: number }>;
 
 async function fetchAuthStatus(): Promise<AuthStatusClientResult> {
     const res = await fetch("/api/auth/status", { method: "GET", cache: "no-store" }).catch(() => null);
